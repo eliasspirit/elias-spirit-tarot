@@ -4,844 +4,750 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080706">
-<title>ELIAS SPIRIT | Spirituelle Welt</title>
-
+<meta name="theme-color" content="#080808">
+<title>ELIAS SPIRIT – Dein Weg zu Licht und Klarheit</title>
 <style>
 :root{
- --black:#080706;
- --panel:#15110c;
- --gold:#c9a34e;
- --gold2:#f3dda0;
- --cream:#f6edda;
- --muted:#c0ae87;
- --line:rgba(216,178,95,.55);
+ --black:#080808;--panel:#11100e;--gold:#c9a45b;--gold2:#f0d99b;
+ --muted:#b9ad96;--line:#574426;--white:#f7f0e2;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
- margin:0;color:var(--cream);
- background:
- radial-gradient(ellipse at 10% 15%,rgba(180,137,53,.13),transparent 35%),
- radial-gradient(ellipse at 90% 80%,rgba(190,151,72,.12),transparent 34%),
- linear-gradient(135deg,#050505,#17130d 45%,#050505);
- font-family:Georgia,"Times New Roman",serif;
+ margin:0;background:
+ radial-gradient(ellipse at 50% 20%,#292015 0%,#100e0b 38%,#050505 80%);
+ color:var(--white);font-family:Georgia,"Times New Roman",serif;
  min-height:100vh;
 }
 body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
- opacity:.24;
- background:
- repeating-linear-gradient(127deg,transparent 0 110px,rgba(218,180,99,.13) 111px,transparent 113px 190px),
- repeating-linear-gradient(35deg,transparent 0 150px,rgba(255,255,255,.025) 151px,transparent 153px 260px);
+ content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+ background-image:
+ linear-gradient(115deg,transparent 47%,#c9a45b 48%,transparent 49%),
+ linear-gradient(25deg,transparent 47%,#80632e 48%,transparent 49%);
+ background-size:330px 270px;background-position:center;
 }
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
 header{
- text-align:center;padding:35px 15px 25px;
- background:linear-gradient(180deg,#050505,#100d08);
- border-bottom:1px solid var(--gold);
+ position:sticky;top:0;z-index:20;background:#080808ed;
+ border-bottom:1px solid var(--line);backdrop-filter:blur(12px);
 }
-.brand-eye{font-size:44px;color:var(--gold2);text-shadow:0 0 20px #b58b3e}
-.brand{
- font-size:clamp(35px,7vw,65px);letter-spacing:7px;
- color:var(--gold2);text-shadow:0 0 18px #6d5121;margin:7px 0;
+.top{max-width:1200px;margin:auto;padding:13px 18px;display:flex;
+ align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:clamp(23px,4vw,34px);letter-spacing:4px;
+ color:var(--gold2);text-shadow:0 0 16px #a77c36}
+.brand small{display:block;font:10px Arial;letter-spacing:4px;
+ color:var(--muted);margin-top:5px}
+.flag{font-size:24px;margin-left:8px}
+.menuBtn,.langBtn,.goldBtn,.subBtn{
+ border:1px solid var(--gold);background:linear-gradient(145deg,#241c10,#0d0b08);
+ color:var(--gold2);padding:10px 15px;border-radius:8px;
 }
-.tagline{color:var(--muted);letter-spacing:3px;font-size:12px}
-.flag{font-size:34px;margin:12px}
-.tree{width:125px;height:125px;margin:10px auto;display:block}
-.language{margin-top:12px}
+.menuBtn{font-size:22px;padding:5px 12px}
+.langBtn{font:13px Arial}
 nav{
- display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
- padding:13px;position:sticky;top:0;z-index:20;
- background:rgba(5,5,5,.96);border-bottom:1px solid var(--line);
- backdrop-filter:blur(12px);
+ display:none;position:absolute;right:15px;top:75px;width:min(330px,92vw);
+ max-height:80vh;overflow:auto;background:#100e0b;
+ border:1px solid var(--gold);border-radius:12px;padding:10px;
+ box-shadow:0 15px 50px #000;
 }
-nav a{
- color:var(--gold2);text-decoration:none;font-size:13px;
- border:1px solid #705629;padding:9px 12px;border-radius:20px;
+nav.show{display:block}
+nav button{
+ display:block;width:100%;text-align:left;background:transparent;
+ border:0;border-bottom:1px solid #342a19;color:var(--white);
+ padding:14px 12px;font-size:16px;
 }
-nav a:hover{background:#745a29;color:white}
-main{max-width:1120px;margin:auto;padding:20px}
-section{
- scroll-margin-top:100px;margin:28px 0;padding:25px;
- background:linear-gradient(145deg,rgba(27,22,15,.97),rgba(8,7,6,.98));
- border:1px solid var(--line);border-radius:16px;
- box-shadow:0 12px 35px #0009,inset 0 0 25px #c59c4810;
+nav button:hover{background:#2a2114;color:var(--gold2)}
+main{max-width:1100px;margin:auto;padding:25px 16px 70px}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{
+ min-height:490px;display:flex;flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;padding:35px 15px;
+ border:1px solid #71572d;border-radius:18px;
+ background:
+ radial-gradient(ellipse at center,#3b2b16aa,transparent 58%),
+ linear-gradient(135deg,#100e0b,#080808 60%,#1d160c);
+ box-shadow:inset 0 0 60px #000,0 15px 45px #000;
  position:relative;overflow:hidden;
 }
-section:before{
- content:"";position:absolute;inset:6px;border:1px solid #9a773b30;
- border-radius:11px;pointer-events:none;
+.hero:before,.hero:after{
+ content:"";position:absolute;inset:12px;border:1px solid #98763b;
+ pointer-events:none;border-radius:12px;
 }
-h2{text-align:center;color:var(--gold2);font-size:29px;letter-spacing:1px}
-h3{color:var(--gold2)}
-p{line-height:1.75}
-.intro{text-align:center;color:var(--muted);max-width:760px;margin:10px auto 22px}
+.hero:after{inset:19px;border-color:#55401f}
+.eye{font-size:62px;color:var(--gold2);text-shadow:0 0 25px #c79c4e}
+.tree{font-size:55px;margin:12px;color:var(--gold)}
+h1,h2,h3{font-weight:normal;color:var(--gold2)}
+h1{font-size:clamp(32px,7vw,58px);letter-spacing:5px;margin:10px 0}
+h2{font-size:30px;text-align:center;margin:15px 0}
+h3{font-size:22px}
+p{line-height:1.75;color:#e4dac7}
+.lead{max-width:700px;color:var(--muted);font-size:17px}
+.sectionIntro{text-align:center;max-width:760px;margin:0 auto 25px}
+.panel{
+ background:linear-gradient(145deg,#17130d,#0d0c0a);
+ border:1px solid var(--line);border-radius:14px;padding:20px;
+ margin:18px 0;box-shadow:0 10px 35px #0007;
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{
+ min-height:145px;text-align:center;padding:23px 15px;
+ border:1px solid var(--line);border-radius:12px;
+ background:linear-gradient(145deg,#20190f,#0c0b09);
+ color:var(--white);transition:.2s;
+}
+.tile:hover{border-color:var(--gold2);transform:translateY(-3px)}
+.tile .symbol{font-size:30px;color:var(--gold);display:block;margin-bottom:12px}
+label{display:block;color:var(--gold2);margin:13px 0 7px}
 input,select,textarea{
- display:block;width:100%;max-width:680px;margin:12px auto;
- padding:13px 15px;border:1px solid var(--gold);
- border-radius:8px;background:#090806;color:var(--cream);
- font:inherit;
+ width:100%;padding:13px;border-radius:8px;border:1px solid #725a32;
+ background:#080807;color:var(--white);outline:none;
 }
-textarea{min-height:120px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:1px solid var(--gold2)}
-button{
- cursor:pointer;border:1px solid var(--gold2);border-radius:25px;
- padding:12px 19px;margin:6px;
- color:#171006;font-weight:bold;font-family:inherit;
- background:linear-gradient(135deg,#f6dfa0,#b88b38);
-}
-button:hover{filter:brightness(1.13);box-shadow:0 0 16px #c49a48}
-.center{text-align:center}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2)}
+.goldBtn{margin:12px 5px 5px;font-size:15px;padding:12px 20px}
+.goldBtn:hover,.subBtn:hover{background:#49371b}
+.subBtn{font-size:14px;margin:5px}
 .result{
- display:none;max-width:900px;margin:20px auto;padding:20px;
- border:1px solid var(--gold);border-radius:12px;
- background:rgba(5,5,5,.8);line-height:1.8;
- white-space:pre-line;overflow-wrap:anywhere;
+ border:1px solid var(--gold);border-radius:12px;padding:18px;
+ background:linear-gradient(135deg,#21190e,#0b0a08);margin-top:18px;
+ line-height:1.8;white-space:pre-line;
 }
-.result.show{display:block}
-.cards{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:13px;margin:22px 0;
+.muted{color:var(--muted);font-size:13px}
+.tarotStage{
+ border:1px solid var(--line);border-radius:16px;padding:20px 10px;
+ background:radial-gradient(ellipse,#292012,#090807 70%);
+ text-align:center;overflow:hidden;
 }
-.tarot-card{
- min-height:220px;padding:12px;border-radius:12px;
- border:2px solid #b78c3c;
- background:
- radial-gradient(circle at center,#5d4726 0%,#21190e 45%,#080706 100%);
- color:var(--gold2);display:flex;flex-direction:column;
- align-items:center;justify-content:center;text-align:center;
- cursor:pointer;position:relative;overflow:hidden;
- box-shadow:inset 0 0 0 4px #0a0907,inset 0 0 0 5px #b88d40;
- transition:transform .2s,box-shadow .2s;
+.deckBack{
+ width:130px;height:205px;margin:15px auto;border:3px double var(--gold);
+ border-radius:12px;background:
+ repeating-linear-gradient(45deg,#21190e 0 5px,#120f0a 5px 10px);
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 12px 30px #000;
 }
-.tarot-card:before{
- content:"✧ 𓂀 ✧";font-size:20px;color:#e9cf8c;
- position:absolute;top:12px;left:0;right:0;
+.deckBack .seal{width:90px;height:160px;border:1px solid var(--gold);
+ display:flex;align-items:center;justify-content:center;
+ color:var(--gold2);font-size:38px;text-align:center}
+.fan{display:flex;justify-content:center;align-items:center;
+ flex-wrap:wrap;gap:7px;margin:24px auto;max-width:900px}
+.cardBack{
+ width:68px;height:112px;border:2px solid var(--gold);border-radius:8px;
+ background:repeating-linear-gradient(45deg,#251b0e 0 4px,#0b0a08 4px 8px);
+ box-shadow:0 5px 14px #000;position:relative;color:var(--gold2);
+ display:flex;align-items:center;justify-content:center;font-size:22px;
+ transition:.2s;cursor:pointer;
 }
-.tarot-card:after{
- content:"ELIAS SPIRIT  •  🇱🇧";font-size:9px;
- letter-spacing:2px;color:#d9bd7a;position:absolute;bottom:12px;
+.cardBack:after{content:"";position:absolute;inset:5px;border:1px solid #9a7639;border-radius:5px}
+.cardBack.selected{transform:translateY(-13px);border-color:#fff0b0;box-shadow:0 0 18px #d5a74e}
+.cardBack:disabled{opacity:.35;cursor:default}
+.tarotReveal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:20px}
+.tarotFace{
+ border:1px solid var(--gold);border-radius:12px;padding:16px;
+ background:linear-gradient(145deg,#282012,#0a0907);
 }
-.tarot-card:hover{transform:translateY(-5px);box-shadow:0 0 20px #b88d40}
-.tarot-card.selected{background:radial-gradient(circle,#9b7436,#171006 70%)}
-.card-symbol{font-size:42px;margin:12px}
-.card-title{font-size:16px;line-height:1.4}
-.reading{
- padding:15px;margin:14px 0;border-left:2px solid var(--gold);
- background:#100d08;border-radius:5px;
-}
-.reading h3{margin-top:0}
-.month{
- padding:15px;margin:12px 0;border-left:2px solid var(--gold);
- background:#100d08;border-radius:5px;
-}
-.small{font-size:12px;color:var(--muted)}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;
-}
-.tile{border:1px solid #72592d;padding:15px;border-radius:10px;background:#0d0a07}
-footer{text-align:center;padding:35px 15px;border-top:1px solid var(--line);color:var(--muted)}
-.arabic{direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif}
-.arabic nav{direction:rtl}
-.arabic .reading,.arabic .month{border-left:0;border-right:2px solid var(--gold)}
-[hidden]{display:none!important}
+.tarotFace h3{text-align:center;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tarotFace .cardArt{height:115px;display:grid;place-items:center;
+ font-size:48px;color:var(--gold2);border:1px solid #6f542b;
+ margin:10px;border-radius:8px;background:#100e0a}
+footer{text-align:center;padding:28px 15px;color:var(--gold2);
+ border-top:1px solid var(--line);line-height:1.8}
+body.ar{direction:rtl}
+body.ar nav button{text-align:right}
+body.ar .brand{letter-spacing:2px}
+body.ar .tile{text-align:center}
 @media(max-width:600px){
- main{padding:9px}section{padding:17px}
- nav a{font-size:11px;padding:8px}
- .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
- .tarot-card{min-height:190px}
+ main{padding:18px 11px 50px}.panel{padding:15px}
+ .cardBack{width:53px;height:88px}.hero{min-height:410px}
 }
 </style>
 </head>
-
 <body>
 <header>
- <div class="brand-eye">𓂀</div>
- <div class="brand">ELIAS SPIRIT</div>
- <div class="tagline" data-de="DEINE SPIRITUELLE WELT" data-ar="عالمك الروحاني">DEINE SPIRITUELLE WELT</div>
- <svg class="tree" viewBox="0 0 140 140" aria-label="Lebensbaum">
-  <g fill="none" stroke="#d8b45e" stroke-width="2">
-   <path d="M70 125V55 M70 82L42 55 M70 82L98 55 M70 65L52 35 M70 65L88 35 M70 100L48 88 M70 100L92 88"/>
-   <path d="M70 125Q55 130 40 125 M70 125Q85 130 100 125"/>
-   <circle cx="70" cy="24" r="13"/><circle cx="44" cy="43" r="10"/>
-   <circle cx="96" cy="43" r="10"/><circle cx="27" cy="65" r="8"/>
-   <circle cx="113" cy="65" r="8"/><circle cx="70" cy="53" r="8"/>
-   <path d="M70 10V0 M30 40L20 30 M110 40L120 30"/>
-  </g>
- </svg>
- <div class="flag">🇱🇧</div>
- <div class="language">
-  <button onclick="setLang('de')">Deutsch 🇩🇪</button>
-  <button onclick="setLang('ar')">لبناني 🇱🇧</button>
+ <div class="top">
+  <div>
+   <div class="brand">ELIAS SPIRIT <span class="flag">🇱🇧</span></div>
+   <small style="color:#b9ad96;font:10px Arial;letter-spacing:3px">نور • أمل • سلام</small>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+   <button class="langBtn" id="langBtn" onclick="toggleLanguage()">العربية</button>
+   <button class="menuBtn" aria-label="Menü öffnen" onclick="toggleMenu()">☰</button>
+  </div>
+  <nav id="nav"></nav>
  </div>
 </header>
 
-<nav>
- <a href="#home" data-de="Start" data-ar="الرئيسية">Start</a>
- <a href="#tarot">Tarot</a>
- <a href="#oracle" data-de="Orakel" data-ar="الأوراكل">Orakel</a>
- <a href="#pendulum" data-de="Pendel" data-ar="البندول">Pendel</a>
- <a href="#numerology" data-de="Numerologie" data-ar="علم الأرقام">Numerologie</a>
- <a href="#dreams" data-de="Traumdeutung" data-ar="تفسير الأحلام">Traumdeutung</a>
- <a href="#astrology" data-de="Sternzeichen" data-ar="الأبراج">Sternzeichen</a>
- <a href="#year">2027</a>
-</nav>
-
 <main>
-<section id="home">
- <h2 data-de="Willkommen bei ELIAS SPIRIT" data-ar="أهلا وسهلا في ELIAS SPIRIT">Willkommen bei ELIAS SPIRIT</h2>
- <p class="intro" data-de="Ein Ort für Inspiration, Selbsterkenntnis und neue Perspektiven." data-ar="مكان للإلهام واكتشاف الذات ووجهات نظر جديدة.">Ein Ort für Inspiration, Selbsterkenntnis und neue Perspektiven.</p>
- <input id="visitor" placeholder="Dein Name">
- <div class="center"><button onclick="welcome()" data-de="Eintreten" data-ar="فوت">Eintreten</button></div>
- <div id="welcomeResult" class="result"></div>
- <div class="center"><p class="small">✧ 𓂀 ✧ 🌳 ✧ 🇱🇧</p></div>
-</section>
-
-<section id="tarot">
- <h2 data-de="Das Tarot – 100 Karten" data-ar="التاروت – ١٠٠ ورقة">Das Tarot – 100 Karten</h2>
- <p class="intro" data-de="Mische die Karten. Wähle bis zu drei verdeckte Karten und entdecke ihre ausführliche Botschaft." data-ar="اخلط الورقات واختار لحد تلات ورقات مقلوبين واكتشف رسالتن بالتفصيل.">Mische die Karten. Wähle bis zu drei verdeckte Karten und entdecke ihre ausführliche Botschaft.</p>
- <div class="center">
-  <button onclick="shuffleDeck()" data-de="Karten mischen" data-ar="اخلط الورقات">Karten mischen</button>
-  <button onclick="revealCards()" data-de="Auswahl aufdecken" data-ar="اكشف الورقات">Auswahl aufdecken</button>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="eye">𓂀</div>
+  <div class="tree">♧</div>
+  <h1>ELIAS SPIRIT</h1>
+  <p class="lead" data-de="Entdecke die Symbole, Fragen und Geschichten, die dich auf deinem persönlichen Weg begleiten." data-ar="اكتشف الرموز والأسئلة والحكايات اللي ممكن ترافقك بطريقك الشخصي.">Entdecke die Symbole, Fragen und Geschichten, die dich auf deinem persönlichen Weg begleiten.</p>
+  <p style="color:#d8b45e;letter-spacing:4px">🇱🇧 LEBANON • LIGHT • HOPE</p>
+  <button class="goldBtn" onclick="showPage('tarot')" data-de="Meine Reise beginnen" data-ar="بلّش رحلتك">Meine Reise beginnen</button>
  </div>
- <p class="small center" id="cardCount"></p>
- <div id="cardDeck" class="cards"></div>
- <div id="tarotResult" class="result"></div>
+ <div class="panel">
+  <h2 data-de="Willkommen bei ELIAS SPIRIT" data-ar="أهلاً وسهلاً في ELIAS SPIRIT">Willkommen bei ELIAS SPIRIT</h2>
+  <label data-de="Wie dürfen wir dich nennen?" data-ar="شو بتحب نناديك؟">Wie dürfen wir dich nennen?</label>
+  <input id="visitor" placeholder="Dein Name">
+  <button class="goldBtn" onclick="greet()" data-de="Begrüßung anzeigen" data-ar="فرجيني الترحيب">Begrüßung anzeigen</button>
+  <div id="greeting" class="result" hidden></div>
+ </div>
+ <div class="grid" id="homeTiles"></div>
 </section>
 
-<section id="oracle">
- <h2 data-de="Das große Orakel" data-ar="الأوراكل الكبير">Das große Orakel</h2>
- <p class="intro" data-de="Wähle deinen Lebensbereich und erhalte eine Botschaft." data-ar="اختار مجال من حياتك وخد رسالة إلك.">Wähle deinen Lebensbereich und erhalte eine Botschaft.</p>
- <select id="oracleTopic">
-  <option value="love" data-de="Liebe und Gefühle" data-ar="الحب والمشاعر">Liebe und Gefühle</option>
-  <option value="relationship" data-de="Beziehung und Ex-Partner" data-ar="العلاقة والشريك السابق">Beziehung und Ex-Partner</option>
-  <option value="future" data-de="Zukunft" data-ar="المستقبل">Zukunft</option>
-  <option value="career" data-de="Beruf und Berufung" data-ar="الشغل والمستقبل المهني">Beruf und Berufung</option>
-  <option value="money" data-de="Geld und Sicherheit" data-ar="المصاري والأمان">Geld und Sicherheit</option>
-  <option value="family" data-de="Familie" data-ar="العيلة">Familie</option>
-  <option value="self" data-de="Persönliche Entwicklung" data-ar="تطوير الذات">Persönliche Entwicklung</option>
- </select>
- <div class="center"><button onclick="oracleReading()" data-de="Orakel befragen" data-ar="اسأل الأوراكل">Orakel befragen</button></div>
- <div id="oracleResult" class="result"></div>
- <h3 data-de="Ja oder Nein?" data-ar="إيه أو لأ؟">Ja oder Nein?</h3>
- <input id="oracleQuestion" placeholder="Deine Frage (optional)">
- <div class="center"><button onclick="oracleYesNo()" data-de="Antwort erhalten" data-ar="اعرف الجواب">Antwort erhalten</button></div>
- <div id="yesNoResult" class="result"></div>
+<section class="page" id="tarot">
+ <div class="sectionIntro"><h2 data-de="Die Welt des Tarot" data-ar="عالم التاروت">Die Welt des Tarot</h2>
+ <p data-de="Mische das Deck, öffne die Karten und wähle deine persönliche Legung." data-ar="اخلط الورق، افتح الكروت واختار القراءة اللي بتناسبك.">Mische das Deck, öffne die Karten und wähle deine persönliche Legung.</p></div>
+ <div class="panel">
+  <label data-de="Welche Legung möchtest du?" data-ar="أي قراءة بتحب؟">Welche Legung möchtest du?</label>
+  <select id="tarotCount">
+   <option value="1" data-de="Eine Karte – ein Impuls" data-ar="كرت واحد – رسالة إلك">Eine Karte – ein Impuls</option>
+   <option value="3" selected data-de="Drei Karten – Vergangenheit, Gegenwart, Zukunft" data-ar="تلات كروت – الماضي والحاضر والمستقبل">Drei Karten – Vergangenheit, Gegenwart, Zukunft</option>
+   <option value="5" data-de="Fünf Karten – ein umfassender Blick" data-ar="خمس كروت – نظرة أوسع">Fünf Karten – ein umfassender Blick</option>
+  </select>
+  <label data-de="Deine Frage (optional)" data-ar="سؤالك (اختياري)">Deine Frage (optional)</label>
+  <input id="tarotQuestion" placeholder="Worüber möchtest du Klarheit?">
+  <div class="tarotStage">
+   <p data-de="Dein Kartendeck wartet auf dich" data-ar="ورقك ناطر اختيارك">Dein Kartendeck wartet auf dich</p>
+   <div class="deckBack"><div class="seal">𓂀<br>✦<br>♧</div></div>
+   <button class="goldBtn" onclick="openDeck()" data-de="Karten mischen und auffächern" data-ar="اخلط وافتح الكروت">Karten mischen und auffächern</button>
+   <div id="deckMessage" class="muted" data-de="Drücke auf den Stapel, um die Karten zu öffnen." data-ar="اكبس على الورق لتفتح الكروت.">Drücke auf den Stapel, um die Karten zu öffnen.</div>
+   <div id="fan" class="fan"></div>
+   <button class="goldBtn" id="revealBtn" hidden onclick="revealTarot()" data-de="Karten zusammenführen und aufdecken" data-ar="لمّ الكروت واكشفها">Karten zusammenführen und aufdecken</button>
+  </div>
+  <div id="tarotResults"></div>
+ </div>
 </section>
 
-<section id="pendulum">
- <h2 data-de="Das Pendel" data-ar="البندول">Das Pendel</h2>
- <p class="intro" data-de="Stelle deine Frage und erhalte eine symbolische Antwort." data-ar="اسأل سؤالك وخد جواب رمزي.">Stelle deine Frage und erhalte eine symbolische Antwort.</p>
- <input id="pendulumQuestion" placeholder="Deine Frage ...">
- <div class="center"><button onclick="pendulum()" data-de="Pendel befragen" data-ar="اسأل البندول">Pendel befragen</button></div>
- <div id="pendulumResult" class="result"></div>
+<section class="page" id="oracle">
+ <div class="sectionIntro"><h2 data-de="Das Orakel" data-ar="الأوراكل">Das Orakel</h2>
+ <p data-de="Wähle ein Lebensthema und empfange eine Botschaft." data-ar="اختار موضوع من حياتك وخد رسالة إلك.">Wähle ein Lebensthema und empfange eine Botschaft.</p></div>
+ <div class="panel">
+  <label data-de="Thema auswählen" data-ar="اختار الموضوع">Thema auswählen</label>
+  <select id="oracleTopic">
+   <option value="love">Liebe und Gefühle</option><option value="future">Zukunft und Entscheidungen</option>
+   <option value="career">Beruf und Berufung</option><option value="money">Geld und Möglichkeiten</option>
+   <option value="family">Familie und Zuhause</option><option value="self">Persönlicher Weg</option>
+  </select>
+  <label data-de="Welche Art Botschaft möchtest du?" data-ar="أي نوع رسالة بدك؟">Welche Art Botschaft möchtest du?</label>
+  <select id="oracleType">
+   <option value="message">Eine Botschaft</option><option value="yesno">Ja oder Nein</option>
+   <option value="advice">Ein persönlicher Rat</option>
+  </select>
+  <button class="goldBtn" onclick="drawOracle()" data-de="Meine Botschaft ziehen" data-ar="اسحب رسالتي">Meine Botschaft ziehen</button>
+  <div id="oracleResult" class="result" hidden></div>
+ </div>
 </section>
 
-<section id="numerology">
- <h2 data-de="Numerologie" data-ar="علم الأرقام">Numerologie</h2>
- <p class="intro" data-de="Berechne deine Lebenszahl und Namenszahl." data-ar="احسب رقم مسار حياتك ورقم اسمك.">Berechne deine Lebenszahl und Namenszahl.</p>
- <input id="numName" placeholder="Vollständiger Name">
- <label for="numBirth" data-de="Geburtsdatum" data-ar="تاريخ الميلاد">Geburtsdatum</label>
- <input id="numBirth" type="date">
- <div class="center"><button onclick="numerology()" data-de="Zahlen berechnen" data-ar="احسب الأرقام">Zahlen berechnen</button></div>
- <div id="numResult" class="result"></div>
+<section class="page" id="pendulum">
+ <div class="sectionIntro"><h2 data-de="Das Pendel" data-ar="البندول">Das Pendel</h2>
+ <p data-de="Formuliere eine klare Frage, die sich mit Ja, Nein oder Vielleicht beantworten lässt." data-ar="اسأل سؤال واضح جوابه ممكن يكون إيه أو لأ أو يمكن.">Formuliere eine klare Frage, die sich mit Ja, Nein oder Vielleicht beantworten lässt.</p></div>
+ <div class="panel">
+  <div style="font-size:70px;text-align:center;color:#d9b45e">◉</div>
+  <label data-de="Deine Frage" data-ar="سؤالك">Deine Frage</label>
+  <input id="pendulumQuestion" placeholder="Was möchtest du wissen?">
+  <button class="goldBtn" onclick="askPendulum()" data-de="Pendel befragen" data-ar="اسأل البندول">Pendel befragen</button>
+  <div id="pendulumResult" class="result" hidden></div>
+ </div>
 </section>
 
-<section id="dreams">
- <h2 data-de="Die Traumwelt" data-ar="عالم الأحلام">Die Traumwelt</h2>
- <p class="intro" data-de="Beschreibe deinen Traum. Die Deutung sucht nach mehreren passenden Symbolen." data-ar="اوصف حلمك. التفسير بيدوّر على أكتر من رمز مناسب.">Beschreibe deinen Traum. Die Deutung sucht nach mehreren passenden Symbolen.</p>
- <textarea id="dreamText" placeholder="Was hast du geträumt?"></textarea>
- <div class="center"><button onclick="dreamReading()" data-de="Traum interpretieren" data-ar="فسّر الحلم">Traum interpretieren</button></div>
- <div id="dreamResult" class="result"></div>
+<section class="page" id="numerology">
+ <div class="sectionIntro"><h2 data-de="Numerologie" data-ar="علم الأرقام">Numerologie</h2>
+ <p data-de="Berechne deine Lebenszahl aus deinem Geburtsdatum." data-ar="احسب رقم درب حياتك من تاريخ ميلادك.">Berechne deine Lebenszahl aus deinem Geburtsdatum.</p></div>
+ <div class="panel">
+  <label data-de="Dein Geburtsdatum" data-ar="تاريخ ميلادك">Dein Geburtsdatum</label>
+  <input type="date" id="birthNumerology">
+  <label data-de="Dein Name (optional)" data-ar="اسمك (اختياري)">Dein Name (optional)</label>
+  <input id="numberName" placeholder="Vor- und Nachname">
+  <button class="goldBtn" onclick="calculateNumerology()" data-de="Meine Zahlen berechnen" data-ar="احسب أرقامي">Meine Zahlen berechnen</button>
+  <div id="numerologyResult" class="result" hidden></div>
+ </div>
 </section>
 
-<section id="astrology">
- <h2 data-de="Die zwölf Sternzeichen" data-ar="الأبراج الاثنا عشر">Die zwölf Sternzeichen</h2>
- <p class="intro" data-de="Gib deinen Geburtstag ein. Dein Sternzeichen wird automatisch erkannt." data-ar="حط تاريخ ميلادك وبرجك بيتحدد لحالو.">Gib deinen Geburtstag ein. Dein Sternzeichen wird automatisch erkannt.</p>
- <input id="astroBirth" type="date">
- <div class="center"><button onclick="showAstrology()" data-de="Mein Sternzeichen erkennen" data-ar="اعرف برجي">Mein Sternzeichen erkennen</button></div>
- <div id="astroResult" class="result"></div>
- <div class="grid" id="signGrid"></div>
+<section class="page" id="dreams">
+ <div class="sectionIntro"><h2 data-de="Traumdeutung" data-ar="تفسير الأحلام">Traumdeutung</h2>
+ <p data-de="Beschreibe deinen Traum. Du kannst auch ein Symbol aus der Sammlung auswählen." data-ar="وصف حلمك، أو اختار رمز من مجموعة الرموز.">Beschreibe deinen Traum. Du kannst auch ein Symbol aus der Sammlung auswählen.</p></div>
+ <div class="panel">
+  <label data-de="Was hast du geträumt?" data-ar="شو حلمت؟">Was hast du geträumt?</label>
+  <textarea id="dreamInput" placeholder="Beschreibe deinen Traum und deine Gefühle dabei ..."></textarea>
+  <button class="goldBtn" onclick="interpretDream()" data-de="Traum deuten" data-ar="فسّر حلمي">Traum deuten</button>
+  <h3 data-de="Traumsymbol-Sammlung" data-ar="مجموعة رموز الأحلام">Traumsymbol-Sammlung</h3>
+  <div id="dreamSymbols" class="grid"></div>
+  <div id="dreamResult" class="result" hidden></div>
+ </div>
 </section>
 
-<section id="year">
- <h2 data-de="Dein persönliches Jahr 2027" data-ar="سنتك الشخصية ٢٠٢٧">Dein persönliches Jahr 2027</h2>
- <p class="intro" data-de="Dein Geburtstag ist erforderlich. Das System erkennt dein Sternzeichen automatisch und erstellt deine Monatsübersicht." data-ar="لازم تحط تاريخ ميلادك. النظام بيحدد برجك تلقائياً وبيعطيك توقعات كل شهر.">Dein Geburtstag ist erforderlich. Das System erkennt dein Sternzeichen automatisch und erstellt deine Monatsübersicht.</p>
- <input id="yearBirth" type="date">
- <div class="center"><button onclick="yearReading()" data-de="Meine 2027-Vorschau anzeigen" data-ar="فرجيني توقعاتي لسنة ٢٠٢٧">Meine 2027-Vorschau anzeigen</button></div>
- <div id="yearResult" class="result"></div>
+<section class="page" id="zodiac">
+ <div class="sectionIntro"><h2 data-de="Die zwölf Sternzeichen" data-ar="الأبراج الاثنا عشر">Die zwölf Sternzeichen</h2>
+ <p data-de="Wähle dein Sternzeichen und entdecke Eigenschaften, Liebe, Beruf und Lebensbereiche." data-ar="اختار برجك واكتشف صفاتك والحب والشغل ومجالات الحياة.">Wähle dein Sternzeichen und entdecke Eigenschaften, Liebe, Beruf und Lebensbereiche.</p></div>
+ <div class="panel">
+  <label data-de="Geburtsdatum" data-ar="تاريخ الميلاد">Geburtsdatum</label>
+  <input type="date" id="zodiacBirth">
+  <button class="goldBtn" onclick="findZodiac()" data-de="Mein Sternzeichen erkennen" data-ar="اعرف برجي">Mein Sternzeichen erkennen</button>
+  <div id="zodiacResult" class="result" hidden></div>
+ </div>
+ <div class="grid" id="zodiacGrid"></div>
+</section>
+
+<section class="page" id="year">
+ <div class="sectionIntro"><h2>2027</h2>
+ <p data-de="Deine persönliche symbolische Jahresübersicht. Gib zuerst deinen Geburtstag ein, damit dein Sternzeichen automatisch erkannt wird." data-ar="نظرة رمزية على سنتك. حط تاريخ ميلادك أول شي لنتعرّف على برجك تلقائياً.">Deine persönliche symbolische Jahresübersicht. Gib zuerst deinen Geburtstag ein, damit dein Sternzeichen automatisch erkannt wird.</p></div>
+ <div class="panel">
+  <label data-de="Dein Geburtsdatum – erforderlich" data-ar="تاريخ ميلادك – ضروري">Dein Geburtsdatum – erforderlich</label>
+  <input type="date" id="yearBirth">
+  <button class="goldBtn" onclick="makeYear()" data-de="Meine Prognose für 2027 öffnen" data-ar="افتح توقعاتي لسنة ٢٠٢٧">Meine Prognose für 2027 öffnen</button>
+  <div id="yearResult" hidden></div>
+ </div>
 </section>
 </main>
 
 <footer>
- <div class="brand-eye">𓂀</div>
- <div class="brand">ELIAS SPIRIT</div>
- <div>🇱🇧 LEBANON</div>
- <p class="small" data-de="Spirituelle Unterhaltung und Selbstreflexion. Keine garantierten Vorhersagen und kein Ersatz für professionelle Beratung." data-ar="للتسلية والتأمل الروحي. مش تنبؤات مضمونة ومش بديل عن استشارة المختصين.">Spirituelle Unterhaltung und Selbstreflexion. Keine garantierten Vorhersagen und kein Ersatz für professionelle Beratung.</p>
- <p class="small">© 2026 ELIAS SPIRIT</p>
+ <div style="font-size:25px;color:#d9b45e">✦ ELIAS SPIRIT ✦</div>
+ <p data-de="Möge dein Weg von Licht begleitet sein, dein Herz seinen Frieden finden und jeder neue Morgen dir Hoffnung schenken." data-ar="ينعاد عليك النور بكل خطوة، ويرتاح قلبك بالسلام، ويكون كل صباح جديد مليان أمل.">Möge dein Weg von Licht begleitet sein, dein Herz seinen Frieden finden und jeder neue Morgen dir Hoffnung schenken.</p>
+ <div>🇱🇧 نور • أمل • سلام</div>
 </footer>
 
 <script>
-"use strict";
-
-// ---------------------------------------------
-// GRUNDLEGENDE FUNKTIONEN UND SPRACHUMSCHALTUNG
-// ---------------------------------------------
-
-let lang="de";
-const $=id=>document.getElementById(id);
-function result(id,text){
- const el=$(id);el.textContent=text;el.classList.add("show");
-}
-function clearResult(id){$(id).classList.remove("show");}
-function pick(list){return list[Math.floor(Math.random()*list.length)]}
-function welcome(){
- const n=$("visitor").value.trim();
- result("welcomeResult",lang==="de"
-  ? (n?"Willkommen bei ELIAS SPIRIT, "+n+". Möge dein Besuch dir Inspiration und Klarheit schenken.":"Willkommen bei ELIAS SPIRIT. Schön, dass du hier bist.")
-  : (n?"أهلا وسهلا فيك بـ ELIAS SPIRIT يا "+n+". إنشالله تلاقي هون إلهام وراحة ووضوح.":"أهلا وسهلا فيك بـ ELIAS SPIRIT. منوّر."));
-}
-function setLang(value){
- lang=value;
- document.documentElement.lang=value==="de"?"de":"ar";
- document.documentElement.dir=value==="ar"?"rtl":"ltr";
- document.body.classList.toggle("arabic",value==="ar");
- document.querySelectorAll("[data-de][data-ar]").forEach(el=>{
-  el.textContent=el.getAttribute("data-"+value);
- });
- $("visitor").placeholder=value==="de"?"Dein Name":"شو اسمك؟";
- $("numName").placeholder=value==="de"?"Vollständiger Name":"اسمك الكامل";
- $("dreamText").placeholder=value==="de"?"Was hast du geträumt?":"شو حلمت؟";
- $("pendulumQuestion").placeholder=value==="de"?"Deine Frage ...":"سؤالك...";
- $("oracleQuestion").placeholder=value==="de"?"Deine Frage (optional)":"سؤالك (اختياري)";
- renderDeck();
- renderSigns();
-}
-
-// ---------------------------------------------
-// TAROT: 100 EIGENE KARTEN UND DEUTUNGEN
-// Jede Karte hat ein eigenes Thema und eine eigene
-// Bedeutung. Die Bereiche werden daraus abgeleitet.
-// ---------------------------------------------
-
-const tarotData=[
-["Der Narr","المهرّج","🦋","Neuanfang","Du stehst an einer Schwelle. Ein Teil von dir möchte losgehen, während ein anderer noch Sicherheit sucht. Deine Gefühle schwanken zwischen Vorfreude und Unsicherheit. In der Liebe darfst du offen sein, ohne Versprechen zu erzwingen. In Beziehungen hilft ein ehrlicher erster Schritt. Beim Ex-Partner solltest du unterscheiden, ob du die Person vermisst oder nur die vertraute Vergangenheit. Beruflich lohnt es sich, eine Idee auszuprobieren. Beim Geld brauchst du Mut mit Augenmaß. In der Familie darfst du deinen eigenen Weg vertreten. Deine Entwicklung beginnt, wenn du dir selbst etwas zutraust.","إنت على باب بداية جديدة. في جزء منك متحمّس وجزء بعده بدّه أمان. بالحب خليك منفتح بس ما تستعجل الوعود. بالعلاقات خطوة صريحة بتفيد. مع الشريك السابق اسأل حالك إذا مشتاق للشخص أو للماضي. بالشغل جرّب فكرة جديدة، وبالمصاري خليك جريء بس بحساب. نصيحتك: بلّش بخطوة صغيرة وما تخاف من التجربة."],
-["Der Magier","الساحر","✨","Willenskraft","Du hast mehr Einfluss auf deine Situation, als du gerade glaubst. Deine Gefühle können sich sammeln, wenn du deine Aufmerksamkeit bündelst. In der Liebe zählt klare Kommunikation. In einer Beziehung solltest du Wünsche konkret aussprechen. Beim Ex-Partner ist eine ehrliche Klärung wichtiger als Spielchen. Beruflich kannst du Fähigkeiten sichtbar machen. Geldthemen brauchen einen Plan statt bloßer Hoffnung. In der Familie kannst du vermitteln, ohne alles allein lösen zu müssen. Dein Tipp: Wähle ein Ziel und setze heute eine konkrete Handlung um.","معك قدرة تأثّر بوضعك أكتر ما مفكّر. بالحب التواصل الواضح مهم. بالعلاقة عبّر عن طلباتك بصراحة. مع الشريك السابق الوضوح أحسن من الألعاب. بالشغل فرجي قدراتك، وبالمصاري اعمل خطة. بالعيلة فيك تساعد بس مش لازم تحل كل شي لحالك. نصيحتك: اختار هدف واعمل خطوة فعلية اليوم."],
-["Die Hohepriesterin","الكاهنة","🌙","Intuition","Du spürst möglicherweise mehr, als du erklären kannst. Deine Gefühle brauchen Ruhe, damit du sie von Angst und Wunschdenken unterscheiden kannst. In der Liebe beobachte, ob Worte und Verhalten zusammenpassen. In einer Partnerschaft ist Zuhören jetzt besonders wertvoll. Beim Ex-Partner solltest du nicht jede Stille als geheime Botschaft deuten. Beruflich sammle Informationen, bevor du entscheidest. Finanziell prüfe Details. Familie braucht Verständnis, aber auch Grenzen. Tipp: Schlafe eine Nacht über eine wichtige Entscheidung.","يمكن حاسس بأمور مش قادر تفسّرها. خُد وقتك لتفرّق بين الحدس والخوف. بالحب راقب إذا الأفعال بتشبه الكلام. بالعلاقة اسمع منيح. مع الشريك السابق ما تفسّر كل سكوت كأنه رسالة. بالشغل اجمع معلومات قبل القرار. بالمصاري دقّق بالتفاصيل. نصيحتك: ما تستعجل، وخلي القرار لبكرا إذا الموضوع مهم."],
-["Die Herrscherin","الإمبراطورة","🌹","Wachstum","Etwas in deinem Leben möchte wachsen: eine Beziehung, ein Vorhaben oder dein Selbstwertgefühl. Du sehnst dich nach Wärme und Verlässlichkeit. In der Liebe darf Zuneigung sichtbar werden. In einer Beziehung sind kleine Gesten wichtiger als große Versprechen. Beim Ex-Partner frage dich, ob sich die alte Verbindung wirklich entwickeln könnte. Beruflich nähre deine Fähigkeiten. Geld sollte auch für Wohlbefinden und Zukunft eingeplant werden. Familie kann Nähe schenken, wenn du dich nicht überforderst. Tipp: Gib dem Wert, was dich stärkt.","في شي بحياتك بدّه يكبر: علاقة أو مشروع أو ثقتك بحالك. بالحب خلّي الحنية تبين. بالعلاقة التفاصيل الصغيرة أهم من الوعود الكبيرة. مع الشريك السابق اسأل حالك إذا العلاقة فعلاً ممكن تتغيّر. بالشغل طوّر مهاراتك. بالمصاري خطّط للمستقبل وراحتك. نصيحتك: اهتم بالأشياء اللي بتقوّيك وما تهمل حالك."],
-["Der Herrscher","الإمبراطور","🛡️","Stabilität","Du brauchst klare Verhältnisse und möchtest wissen, woran du bist. Gefühle werden leichter, wenn du Sicherheit nicht mit Kontrolle verwechselst. In der Liebe sind Verlässlichkeit und Respekt entscheidend. In Beziehungen helfen klare Absprachen. Beim Ex-Partner achte darauf, ob alte Machtkämpfe zurückkehren. Beruflich ist Struktur deine Stärke. Beim Geld sind Budget und langfristige Planung sinnvoll. In der Familie darfst du Verantwortung teilen. Tipp: Setze Grenzen ruhig und deutlich.","بدّك الأمور تكون واضحة ومستقرة. انتبه ما تخلط بين الأمان والسيطرة. بالحب الاحترام والالتزام أساس. بالعلاقة الاتفاقات الواضحة بتريح. مع الشريك السابق انتبه من رجعة نفس صراعات السيطرة. بالشغل النظام نقطة قوة، وبالمصاري الميزانية بتفيدك. بالعيلة وزّع المسؤولية. نصيحتك: حط حدود بهدوء وبوضوح."],
-["Der Hierophant","الكاهن","📜","Werte","Du suchst Orientierung und möchtest Entscheidungen mit deinen Überzeugungen vereinbaren. In der Liebe geht es um gemeinsame Werte, nicht nur um Anziehung. In einer Beziehung kann ein offenes Gespräch über Erwartungen helfen. Beim Ex-Partner prüfe, ob ihr wirklich dieselben Vorstellungen vom Leben habt. Beruflich kann Lernen oder Beratung sinnvoll sein. Geldentscheidungen sollten zu deinen langfristigen Prinzipien passen. Familie und Tradition verdienen Respekt, aber nicht blinden Gehorsam. Tipp: Höre Rat an und entscheide selbst.","عم تفتّش عن اتجاه يناسب مبادئك. بالحب القيم المشتركة أهم من الانجذاب وحده. بالعلاقة احكوا عن توقعاتكن. مع الشريك السابق شوف إذا عندكن نفس النظرة للحياة. بالشغل التعلّم أو الاستشارة ممكن يفيدوك. احترم تقاليد العيلة بس مش على حساب قرارك. نصيحتك: اسمع النصيحة وبالأخير قرّر بنفسك."],
-["Die Liebenden","العشّاق","❤️","Entscheidung","Eine Herzensfrage verlangt Ehrlichkeit. Vielleicht stehst du zwischen zwei Wegen oder zwischen Sehnsucht und Vernunft. In der Liebe zählt eine freie, gegenseitige Entscheidung. In einer Beziehung solltest du Bedürfnisse nicht verschweigen. Beim Ex-Partner frage dich, ob du eine echte Zukunft oder nur eine vertraute Erinnerung suchst. Beruflich wähle, was zu deinen Werten passt. Geldentscheidungen sollten nicht aus emotionalem Druck entstehen. In der Familie ist respektvoller Austausch wichtig. Tipp: Entscheide nicht aus Angst vor Einsamkeit.","في سؤال من القلب بدّه صراحة. يمكن واقف بين طريقين أو بين الشوق والمنطق. بالحب القرار لازم يكون متبادل. بالعلاقة ما تخبّي احتياجاتك. مع الشريك السابق اسأل حالك إذا بدك مستقبل حقيقي أو بس ذكرى مألوفة. بالشغل اختار اللي بيشبه قيمك. نصيحتك: ما تقرر خوفاً من الوحدة."],
-["Der Wagen","العربة","🏇","Entschlossenheit","Du möchtest vorankommen und nicht länger auf der Stelle stehen. Deine Gefühle brauchen eine Richtung. In der Liebe ist Initiative gut, solange sie Gegenseitigkeit respektiert. In Beziehungen könnt ihr ein gemeinsames Ziel festlegen. Beim Ex-Partner vermeide es, jemanden zu verfolgen, der keine Nähe möchte. Beruflich hilft ein klarer Zeitplan. Bei Geldfragen brauchst du Disziplin. Familie sollte deinen Fortschritt unterstützen, ohne dich zu lenken. Tipp: Konzentriere dich auf einen nächsten Schritt.","بدّك تتقدّم وما تضل بمحلّك. بالحب خُد المبادرة بس احترم رغبة الطرف التاني. بالعلاقة حطّوا هدف مشترك. مع الشريك السابق ما تركض ورا حدا مش راغب بالقرب. بالشغل نظّم وقتك. بالمصاري بدك انضباط. نصيحتك: ركّز على الخطوة الجاية بدل ما تشتّت حالك."],
-["Die Kraft","القوة","🦁","Innere Stärke","Du musst nicht laut werden, um stark zu sein. Deine Gefühle brauchen Geduld und einen freundlichen Umgang mit dir selbst. In der Liebe ist Sanftheit keine Schwäche. In einer Beziehung kann ein ruhiges Gespräch einen Streit entschärfen. Beim Ex-Partner solltest du nicht aus Stolz handeln. Beruflich bringt Ausdauer mehr als ein schneller Kraftakt. Finanziell hilft ein besonnener Umgang. In der Familie kannst du Stärke zeigen, indem du zuhörst. Tipp: Reagiere nicht sofort, wenn du verletzt bist.","مش ضروري تعلّي صوتك لتكون قوي. الصبر واللطف مع حالك مهمّين. بالحب الحنية مش ضعف. بالعلاقة الحكي الهادي ممكن يخفف الخلاف. مع الشريك السابق ما تتصرّف من باب الكبرياء. بالشغل الاستمرار أحسن من الاندفاع. نصيحتك: إذا انجرحت، ما تردّ فوراً."],
-["Der Eremit","الناسك","🕯️","Innenschau","Du brauchst Abstand von Lärm und fremden Erwartungen. Einsamkeit und bewusste Ruhe sind nicht dasselbe. In der Liebe darfst du Zeit zum Nachdenken verlangen. In einer Beziehung erkläre deinen Rückzug, statt einfach zu verschwinden. Beim Ex-Partner prüfe, ob Abstand dir Heilung bringt. Beruflich hilft konzentriertes Arbeiten. Geldthemen solltest du in Ruhe ordnen. Familie kann Verständnis lernen, wenn du klar kommunizierst. Tipp: Nimm dir bewusst Zeit für dich.","بدّك تبعد شوي عن الضجة وتوقعات الناس. بالحب من حقك تاخد وقت للتفكير. بالعلاقة وضّح إنك بحاجة لمساحة بدل ما تختفي. مع الشريك السابق شوف إذا البعد بيساعدك تتعافى. بالشغل التركيز بيفيدك. نصيحتك: خصّص وقت لحالك من دون شعور بالذنب."],
-["Das Rad des Schicksals","عجلة الحظ","🎡","Wandel","Eine Phase verändert sich, auch wenn du nicht alles steuern kannst. Deine Gefühle können zwischen Hoffnung und Unsicherheit wechseln. In der Liebe bleibe offen, aber bewerte Menschen nach ihrem Verhalten. In Beziehungen braucht Veränderung gemeinsame Bereitschaft. Beim Ex-Partner wiederholen sich Muster nur, wenn niemand etwas verändert. Beruflich kann Flexibilität helfen. Geld verlangt Vorsorge. In der Familie können neue Umstände neue Rollen schaffen. Tipp: Halte an deinen Werten fest und bleibe beweglich.","مرحلة عم تتغيّر حتى لو مش كل شي بإيدك. بالحب خليك منفتح بس قيّم الناس من أفعالها. بالعلاقة التغيير بده رغبة من الطرفين. مع الشريك السابق نفس المشاكل بترجع إذا ما تغيّر شي. بالشغل المرونة بتفيد. نصيحتك: تمسّك بمبادئك وخليك مرن."],
-["Die Gerechtigkeit","العدالة","⚖️","Klarheit","Du möchtest Fairness und eine ehrliche Antwort. Sieh dir auch deinen eigenen Anteil an einer Situation an. In der Liebe sind klare Erwartungen wichtig. In Beziehungen müssen beide Verantwortung übernehmen. Beim Ex-Partner ist eine nüchterne Bilanz hilfreicher als Idealisierung. Beruflich dokumentiere Absprachen. Finanziell lies Bedingungen genau. In der Familie sprich respektvoll über Ungleichgewicht. Tipp: Suche Wahrheit, nicht bloß Bestätigung.","بدّك عدل وجواب صريح. شوف كمان دورك بالموضوع. بالحب التوقعات الواضحة مهمة. بالعلاقة كل طرف يتحمّل مسؤوليته. مع الشريك السابق قيّم العلاقة بواقعية مش بمثالية. بالشغل وثّق الاتفاقات، وبالمصاري اقرأ الشروط. نصيحتك: فتّش عن الحقيقة مش بس عن جواب بيرضيك."],
-["Der Gehängte","المعلّق","🪢","Neue Perspektive","Du kommst möglicherweise nicht weiter, weil du dieselbe Frage immer gleich betrachtest. Eine Pause kann produktiver sein als Druck. In der Liebe solltest du nicht dauerhaft auf unklare Versprechen warten. In einer Beziehung hilft ein Perspektivwechsel. Beim Ex-Partner erkenne, ob du an einer Hoffnung festhältst. Beruflich kann eine Umstellung nötig sein. Geldentscheidungen dürfen warten, wenn Informationen fehlen. Familie braucht Geduld. Tipp: Ändere den Blickwinkel, nicht deine Würde.","يمكن مش عم تتقدّم لأنك عم تطالع الموضوع من نفس الزاوية. الاستراحة أوقات أفيد من الضغط. بالحب ما تنتظر وعود غامضة للأبد. مع الشريك السابق شوف إذا عم تتمسّك بأمل قديم. بالشغل يمكن بدك طريقة جديدة. نصيحتك: غيّر نظرتك، بس ما تتنازل عن كرامتك."],
-["Der Tod","الموت","🦋","Abschluss","Diese Karte steht symbolisch für Ende und Wandlung, nicht für einen tatsächlichen Todesfall. Ein alter Abschnitt darf auslaufen. In der Liebe kann eine ehrliche Veränderung nötig sein. In Beziehungen müssen überholte Muster gehen. Beim Ex-Partner darfst du Abschied nehmen, wenn die Verbindung vorbei ist. Beruflich kann ein Kapitel enden und Platz schaffen. Geld braucht Neuordnung. Familie sollte Veränderungen nicht als Ablehnung verstehen. Tipp: Lass los, was dich dauerhaft klein hält.","هالورقة بترمز لنهاية وتغيير، مش لموت حقيقي. مرحلة قديمة ممكن تخلص. بالحب يمكن لازم يتغيّر شي. بالعلاقة لازم تتركوا العادات اللي عم تأذيكن. مع الشريك السابق ممكن يكون وقت الوداع. بالشغل نهاية مرحلة ممكن تفتح مجال. نصيحتك: اترك الشي اللي عم يصغّرك وعم يمنعك تتقدّم."],
-["Die Mäßigkeit","الاعتدال","⚗️","Ausgleich","Du suchst nach einem gesunden Maß. Übertreibung und völliger Rückzug helfen dir wenig. In der Liebe braucht Nähe auch Freiraum. In einer Beziehung ist Kompromiss keine Selbstaufgabe. Beim Ex-Partner prüfe, ob eine Annäherung wirklich ausgewogen wäre. Beruflich verteile deine Kräfte. Finanziell vermeide Extreme. Familie profitiert von ruhiger Vermittlung. Tipp: Finde einen Rhythmus, den du dauerhaft halten kannst.","عم تفتّش عن التوازن. بالحب القرب بده مساحة كمان. بالعلاقة التنازل مش معناته تلغي حالك. مع الشريك السابق شوف إذا الرجعة متوازنة فعلاً. بالشغل وزّع طاقتك. بالمصاري تجنّب التطرف. نصيحتك: لاقي إيقاع حياة فيك تكفّي فيه."],
-["Der Teufel","الشيطان","⛓️","Bindung und Freiheit","Eine Gewohnheit, Abhängigkeit oder Versuchung könnte mehr Raum einnehmen, als dir guttut. Prüfe, ob du aus Liebe oder aus Angst festhältst. In Beziehungen sind Kontrolle und Eifersucht Warnzeichen. Beim Ex-Partner kann eine starke Anziehung alte Probleme verdecken. Beruflich erkenne ungesunde Verpflichtungen. Geld darf nicht zum Maß deines Selbstwerts werden. Familie braucht Grenzen. Tipp: Benenne ehrlich, was dich bindet.","يمكن عادة أو تعلّق عم ياخد مساحة أكبر من اللازم. اسأل حالك إذا عم تتمسّك حبّاً أو خوفاً. بالعلاقات السيطرة والغيرة إشارات لازم تنتبهلها. مع الشريك السابق الانجذاب القوي ممكن يغطّي المشاكل القديمة. نصيحتك: سمّي الشي اللي عم يقيّدك وبلّش فكّ ارتباطك فيه."],
-["Der Turm","البرج","⚡","Erschütterung","Eine bisherige Vorstellung könnte ins Wanken geraten. Das ist unangenehm, kann aber wichtige Wahrheit sichtbar machen. In der Liebe hilft kein Festhalten an einer Fassade. In Beziehungen sollte ein Konflikt ehrlich angesprochen werden. Beim Ex-Partner idealisiere nicht, was bereits zerbrochen ist. Beruflich plane Alternativen. Finanziell vermeide unnötige Risiken. Familie braucht klare, ruhige Worte. Tipp: Sichere zuerst das Wesentliche und handle dann Schritt für Schritt.","يمكن فكرة كنت معتبرها ثابتة تهتز. هالشي صعب بس ممكن يفرجيك الحقيقة. بالحب ما تتمسّك بالمظاهر. بالعلاقة احكوا عن المشكلة بصراحة. مع الشريك السابق ما تجمّل شي انتهى. بالشغل حضّر بدائل. نصيحتك: ثبّت الأساسيات وبعدها تحرّك خطوة خطوة."],
-["Der Stern","النجم","⭐","Hoffnung","Nach einer belastenden Zeit darf wieder Hoffnung entstehen. Du musst nicht sofort alles lösen. In der Liebe öffne dich langsam und achte auf Gegenseitigkeit. In einer Beziehung kann gemeinsame Zukunftsplanung guttun. Beim Ex-Partner frage, ob Hoffnung auf echten Veränderungen beruht. Beruflich lohnt sich langfristiges Lernen. Geld braucht Zuversicht plus realistische Planung. Familie kann Kraft geben. Tipp: Pflege eine kleine Hoffnung durch tägliche Handlung.","بعد فترة متعبة فيك تسمح للأمل يرجع. مش لازم تحل كل شي فوراً. بالحب افتح قلبك شوي شوي وانتبه للتبادل. بالعلاقة التخطيط للمستقبل ممكن يفيد. مع الشريك السابق شوف إذا الأمل مبني على تغيير حقيقي. نصيحتك: حافظ على أمل صغير بخطوة يومية."],
-["Der Mond","القمر","🌙","Ungewissheit","Nicht jede Sorge ist eine Vorahnung. Ängste und unklare Informationen können deine Wahrnehmung färben. In der Liebe frage nach, statt Vermutungen zu sammeln. In Beziehungen braucht Unsicherheit ein ehrliches Gespräch. Beim Ex-Partner vermeide das Deuten jedes Zeichens. Beruflich überprüfe Fakten. Finanziell lies das Kleingedruckte. Familie sollte nicht zum Ort für unausgesprochene Verdächtigungen werden. Tipp: Warte auf Klarheit, bevor du urteilst.","مش كل خوف هو إحساس مسبق. القلق والمعلومات الناقصة ممكن يغيّروا نظرتك. بالحب اسأل بدل التخمين. بالعلاقة الصراحة بتخفف الشك. مع الشريك السابق ما تفسّر كل إشارة. بالشغل تأكد من المعلومات. نصيحتك: استنى الوضوح قبل الحكم."],
-["Die Sonne","الشمس","☀️","Freude","Du darfst Erfolge und gute Momente annehmen, ohne sie kleinzureden. In der Liebe ist Wärme sichtbar und ehrlich. In Beziehungen helfen gemeinsame Erlebnisse. Beim Ex-Partner erkenne, ob du wirklich zurück möchtest oder nur schöne Erinnerungen vermisst. Beruflich zeige deine Leistung. Geldthemen können sich leichter anfühlen, wenn du Überblick hast. Familie kann Freude teilen. Tipp: Erlaube dir, einen Fortschritt bewusst zu feiern."],
-["Das Gericht","الحُكم","📯","Erkenntnis","Eine frühere Entscheidung oder Erfahrung verlangt eine neue Bewertung. Du kannst aus der Vergangenheit lernen, ohne dich von ihr bestimmen zu lassen. In der Liebe ist ein klärendes Gespräch möglich, wenn beide ehrlich sind. Beim Ex-Partner zählen veränderte Taten mehr als Entschuldigungen. Beruflich erkenne, welche Aufgabe wirklich zu dir passt. Geld braucht einen ehrlichen Rückblick. Familie kann alte Themen ansprechen. Tipp: Übernimm Verantwortung, aber bestrafe dich nicht endlos."],
-["Die Welt","العالم","🌍","Vollendung","Ein längerer Weg kann einen wichtigen Abschluss erreichen. Du darfst anerkennen, wie weit du gekommen bist. In der Liebe ist Reife wichtiger als perfekte Romantik. In Beziehungen kann ein gemeinsamer Abschnitt gefestigt werden. Beim Ex-Partner darf ein Kreis geschlossen werden. Beruflich kannst du Ergebnisse präsentieren. Finanziell ist langfristige Übersicht hilfreich. Familie profitiert von deinem gewachsenen Selbstvertrauen. Tipp: Schließe bewusst ab und nimm deine Erfahrung mit."],
-["Ass der Stäbe","آس العصي","🔥","Kreativer Funke","Eine Idee oder Begegnung kann neue Energie wecken. Du fühlst vielleicht wieder Lust, etwas zu beginnen. In der Liebe darfst du Interesse zeigen. In einer Beziehung bringt gemeinsame Aktivität frischen Schwung. Beim Ex-Partner verwechsel Leidenschaft nicht mit Verlässlichkeit. Beruflich teste eine neue Idee. Beim Geld investiere nicht impulsiv. Familie kann deine Begeisterung unterstützen. Tipp: Gib deiner Inspiration einen konkreten Termin."],
-["Zwei der Stäbe","اتنين العصي","🧭","Planung","Du blickst über deine aktuelle Situation hinaus und erwägst Alternativen. In der Liebe solltest du wissen, welche Art Verbindung du suchst. In einer Beziehung hilft ein gemeinsamer Zukunftsplan. Beim Ex-Partner vergleiche Wunsch und Wirklichkeit. Beruflich recherchiere neue Wege. Geldentscheidungen brauchen Szenarien. Familie sollte deine Entwicklung respektieren. Tipp: Schreibe zwei realistische Möglichkeiten auf und vergleiche sie."],
-["Drei der Stäbe","تلاتة العصي","⛵","Horizont","Deine bisherigen Schritte können erste Perspektiven eröffnen. Geduld ist nötig, während du auf Ergebnisse wartest. In der Liebe lohnt sich Offenheit für neue Erfahrungen. In Beziehungen könnt ihr gemeinsame Ziele erweitern. Beim Ex-Partner dränge keine Entwicklung. Beruflich denke langfristig. Finanziell plane vorausschauend. Familie kann deine Pläne aus der Ferne unterstützen. Tipp: Bleib dran, ohne jeden Tag ein sofortiges Ergebnis zu verlangen."],
-["Vier der Stäbe","أربعة العصي","🏡","Ankommen","Du sehnst dich nach Zugehörigkeit und einem sicheren Ort. In der Liebe sind Verbindlichkeit und Freude wichtig. In Beziehungen darf ein gemeinsamer Erfolg gefeiert werden. Beim Ex-Partner frage, ob das frühere Zuhausegefühl heute noch realistisch wäre. Beruflich erkenne erreichte Meilensteine. Geld sollte auch Stabilität schaffen. Familie kann Anlass für Versöhnung sein. Tipp: Pflege die Menschen und Orte, bei denen du aufatmen kannst."],
-["Fünf der Stäbe","خمسة العصي","🥊","Reibung","Unterschiedliche Meinungen erzeugen Spannung. Nicht jeder Konflikt ist ein Angriff auf dich. In der Liebe braucht Streit faire Regeln. In Beziehungen geht es darum, zuzuhören statt zu gewinnen. Beim Ex-Partner wiederhole keine alten Machtkämpfe. Beruflich nutze Wettbewerb als Ansporn, nicht als Selbstwertmaßstab. Geldfragen sollten sachlich bleiben. Familie braucht klare Gesprächsregeln. Tipp: Wähle den Konflikt, der wirklich gelöst werden muss."],
-["Sechs der Stäbe","ستة العصي","🏆","Anerkennung","Du möchtest gesehen werden und darfst deine Leistung anerkennen. In der Liebe tut Wertschätzung beiden Seiten gut. In Beziehungen ist ehrliches Lob wichtig. Beim Ex-Partner suche Anerkennung nicht um jeden Preis. Beruflich präsentiere deine Ergebnisse. Finanziell bleib trotz Erfolg vernünftig. Familie darf stolz auf dich sein, ohne über dich zu bestimmen. Tipp: Feiere deinen Fortschritt und bleib zugleich lernbereit."],
-["Sieben der Stäbe","سبعة العصي","🛡️","Standhaftigkeit","Du musst möglicherweise deine Position verteidigen. Prüfe, welche Grenze wirklich wichtig ist. In der Liebe darfst du deine Bedürfnisse aussprechen. In Beziehungen ist gegenseitiger Respekt unverzichtbar. Beim Ex-Partner lass dich nicht in alte Rechtfertigungen ziehen. Beruflich stehe zu deiner Arbeit. Geldentscheidungen brauchen Selbstschutz. Familie sollte deine Grenzen kennen. Tipp: Bleib standhaft, aber vermeide unnötige Härte."],
-["Acht der Stäbe","تمنية العصي","💨","Bewegung","Nach einer Verzögerung kann vieles gleichzeitig in Bewegung kommen. In der Liebe hilft direkte Kommunikation. In Beziehungen klärt ein zeitnahes Gespräch Missverständnisse. Beim Ex-Partner antworte nicht aus Hast. Beruflich nutze gute Zeitfenster. Geldtransaktionen prüfe sorgfältig. Familie braucht klare Absprachen. Tipp: Reagiere zügig, aber lies wichtige Nachrichten zweimal."],
-["Neun der Stäbe","تسعة العصي","🧱","Ausdauer","Du bist vielleicht müde, aber nicht ohne Erfahrung. Deine Vorsicht hat Gründe; sie sollte dich jedoch nicht vollständig verschließen. In der Liebe darf Vertrauen langsam wachsen. In Beziehungen erkläre, was dich verletzt hat. Beim Ex-Partner achte auf wiederholte Muster. Beruflich teile deine Kräfte ein. Finanziell baue Reserven auf. Familie kann dich entlasten. Tipp: Schütze deine Energie und bitte rechtzeitig um Hilfe."],
-["Zehn der Stäbe","عشرة العصي","🎒","Überlastung","Du trägst möglicherweise mehr, als fair verteilt ist. Deine Gefühle können durch Erschöpfung schwerer werden. In der Liebe solltest du nicht alle Beziehungsarbeit allein leisten. In Beziehungen Aufgaben teilen. Beim Ex-Partner musst du nicht die Verantwortung für beide übernehmen. Beruflich priorisiere. Geldfragen brauchen einen realistischen Plan. Familie sollte Unterstützung nicht als selbstverständlich betrachten. Tipp: Lege eine Aufgabe ab oder bitte um konkrete Hilfe."],
-["Bube der Stäbe","ولد العصي","🪶","Entdeckung","Neugier bringt Bewegung in deinen Alltag. Du darfst Anfänger sein und Fragen stellen. In der Liebe kann eine spielerische Begegnung Freude machen. In Beziehungen probiert gemeinsam etwas Neues. Beim Ex-Partner suche keine Ablenkung durch impulsive Nachrichten. Beruflich lerne eine neue Fähigkeit. Finanziell bleib bei kleinen Tests. Familie kann deine Ideen ermutigen. Tipp: Folge deiner Neugier mit gesundem Menschenverstand."],
-["Ritter der Stäbe","فارس العصي","🐎","Abenteuer","Du willst schnell handeln und spürst starke Energie. Achte darauf, andere nicht zu überrollen. In der Liebe ist Begeisterung schön, wenn sie respektvoll bleibt. In Beziehungen braucht Leidenschaft auch Verlässlichkeit. Beim Ex-Partner vermeide spontane Rückkehrversprechen. Beruflich nutze Mut, aber prüfe Risiken. Geldentscheidungen nicht aus Aufregung treffen. Tipp: Verbinde Tempo mit Verantwortung."],
-["Königin der Stäbe","ملكة العصي","🌻","Ausstrahlung","Du darfst Raum einnehmen und dich zeigen. Selbstvertrauen wächst, wenn du dich nicht ständig vergleichst. In der Liebe ziehe Nähe an, die deine Eigenständigkeit respektiert. In Beziehungen teile Wünsche klar. Beim Ex-Partner musst du niemandem etwas beweisen. Beruflich ist sichtbare Initiative hilfreich. Geld sollte deine Unabhängigkeit stärken. Tipp: Zeige dich, ohne dich zu verstellen."],
-["König der Stäbe","ملك العصي","🦅","Vision","Du kannst andere mit einer klaren Idee inspirieren. Achte darauf, nicht nur zu führen, sondern auch zuzuhören. In der Liebe braucht Stärke Wärme. In Beziehungen teile Entscheidungen. Beim Ex-Partner erkenne, ob Stolz echte Nähe verhindert. Beruflich setze eine Vision in Etappen um. Finanziell denke langfristig. Tipp: Führe zuerst dein eigenes Verhalten bewusst."],
-["Ass der Kelche","آس الكؤوس","💧","Offenes Herz","Ein neues Gefühl oder eine emotionale Erleichterung kann Raum bekommen. In der Liebe darfst du Zuneigung zeigen, ohne dich zu verlieren. In Beziehungen ist Verletzlichkeit ein Zeichen von Vertrauen. Beim Ex-Partner prüfe, ob dein Herz Heilung oder Wiederholung sucht. Beruflich kann ein menschliches Umfeld wichtig sein. Familie braucht ehrliche Nähe. Tipp: Nimm deine Gefühle ernst und gib ihnen einen sicheren Ausdruck."],
-["Zwei der Kelche","اتنين الكؤوس","🥂","Gegenseitigkeit","Eine Verbindung lebt von Balance. In der Liebe sollten Interesse und Einsatz von beiden Seiten kommen. In Beziehungen ist ein offenes Gespräch über Bedürfnisse hilfreich. Beim Ex-Partner frage, ob beide Verantwortung übernehmen. Beruflich kann eine gute Zusammenarbeit entstehen. Geldabsprachen brauchen Klarheit. Familie profitiert von Versöhnung auf Augenhöhe. Tipp: Achte darauf, ob Geben und Nehmen ausgeglichen sind."],
-["Drei der Kelche","تلاتة الكؤوس","🎉","Freundschaft","Gemeinschaft und Unterstützung können deine Stimmung heben. In der Liebe ist Freundschaft eine wertvolle Grundlage. In Beziehungen helfen gemeinsame soziale Erlebnisse. Beim Ex-Partner lass dich nicht von Gruppendruck beeinflussen. Beruflich kann Teamarbeit gelingen. Geld für Feiern sollte im Rahmen bleiben. Familie und Freunde dürfen Freude teilen. Tipp: Suche Menschen, bei denen du authentisch sein kannst."],
-["Vier der Kelche","أربعة الكؤوس","☁️","Unzufriedenheit","Vielleicht übersiehst du Möglichkeiten, weil Enttäuschung deinen Blick verengt. In der Liebe prüfe, was dir wirklich fehlt. In Beziehungen sprich über Routine statt innerlich abzuschalten. Beim Ex-Partner idealisiere nicht das, was unerreichbar ist. Beruflich erkenne kleine Chancen. Finanziell vermeide Frustkäufe. Tipp: Frage dich, was du verändern kannst, bevor du alles ablehnst."],
-["Fünf der Kelche","خمسة الكؤوس","🥀","Enttäuschung","Du darfst traurig sein, ohne dich dauerhaft auf den Verlust zu reduzieren. In der Liebe braucht Heilung Zeit. In Beziehungen sollte Schmerz gehört werden. Beim Ex-Partner erlaube dir Trauer, aber halte dein Leben nicht an. Beruflich lerne aus Rückschlägen. Geldverluste brauchen nüchterne Schritte statt Selbstvorwürfe. Familie kann Trost bieten. Tipp: Nimm wahr, was noch da ist."],
-["Sechs der Kelche","ستة الكؤوس","🧸","Erinnerung","Vergangenheit und Erinnerungen können Wärme schenken, aber auch Sehnsucht verstärken. In der Liebe frage, ob du den Menschen von heute kennst. In Beziehungen können alte gemeinsame Werte verbinden. Beim Ex-Partner unterscheide Nostalgie von Veränderung. Beruflich hilft Erfahrung. Familie kann alte Geschichten teilen. Tipp: Bewahre schöne Erinnerungen, ohne in ihnen wohnen zu bleiben."],
-["Sieben der Kelche","سبعة الكؤوس","🌈","Möglichkeiten","Viele Wünsche konkurrieren um deine Aufmerksamkeit. In der Liebe solltest du Fantasie und tatsächliche Verfügbarkeit unterscheiden. In Beziehungen klärt ein realistischer Blick Erwartungen. Beim Ex-Partner achte auf Taten statt Möglichkeiten. Beruflich priorisiere. Geldanlagen und Versprechen genau prüfen. Familie braucht klare Aussagen. Tipp: Wähle eine Möglichkeit, die du konkret umsetzen kannst."],
-["Acht der Kelche","تمانية الكؤوس","🚶","Weitergehen","Du erkennst möglicherweise, dass etwas emotional nicht mehr erfüllt. In der Liebe darfst du eine unpassende Situation verlassen. In Beziehungen braucht Distanz eine ehrliche Erklärung. Beim Ex-Partner darfst du einen Schlussstrich ziehen. Beruflich suche Sinn statt bloßer Gewohnheit. Geld und Sicherheit sollten beim Wechsel mitgeplant werden. Tipp: Gehe nicht aus Trotz, sondern aus Klarheit."],
-["Neun der Kelche","تسعة الكؤوس","🍇","Zufriedenheit","Du darfst genießen, was du erreicht hast. In der Liebe ist Selbstzufriedenheit eine gute Basis, solange Nähe willkommen bleibt. In Beziehungen teile Freude und Dankbarkeit. Beim Ex-Partner suche nicht nach Bestätigung für deinen Wert. Beruflich erkenne deine Fähigkeiten. Finanziell genieße bewusst statt maßlos. Tipp: Benenne drei Dinge, die bereits gut sind."],
-["Zehn der Kelche","عشرة الكؤوس","🌈","Gemeinschaft","Du sehnst dich nach emotionalem Zuhause und Zugehörigkeit. In der Liebe zählt ein gemeinsames Verständnis von Glück. In Beziehungen können Familienpläne offen besprochen werden. Beim Ex-Partner prüfe, ob eure Zukunftsvorstellungen zusammenpassen. Beruflich ist ein gesundes Umfeld wichtig. Finanziell plane für gemeinsame Verantwortung. Tipp: Baue Nähe durch Verlässlichkeit und ehrliche Gespräche."],
-["Bube der Kelche","ولد الكؤوس","🐚","Zarte Gefühle","Eine sensible Botschaft oder ein neuer emotionaler Impuls kann dich berühren. In der Liebe darfst du vorsichtig Interesse zeigen. In Beziehungen entschuldige dich ehrlich, wenn nötig. Beim Ex-Partner prüfe, ob eine Nachricht wirklich hilfreich wäre. Beruflich kann Kreativität neue Wege öffnen. Tipp: Drücke Gefühle aus, ohne eine bestimmte Reaktion zu verlangen."],
-["Ritter der Kelche","فارس الكؤوس","🕊️","Romantik","Du wünschst dir eine liebevolle Geste oder eine tiefere Begegnung. In der Liebe verbinde Romantik mit Realität. In Beziehungen zählt, ob schöne Worte durch Verhalten getragen werden. Beim Ex-Partner lass dich nicht nur von Versprechen bewegen. Beruflich folge deiner Kreativität. Tipp: Zeige Zuneigung konkret und achte auf Gegenseitigkeit."],
-["Königin der Kelche","ملكة الكؤوس","🐚","Mitgefühl","Du nimmst Stimmungen anderer stark wahr. Achte darauf, fremde Gefühle nicht zu deinen Aufgaben zu machen. In der Liebe sind Empathie und Grenzen gleich wichtig. In Beziehungen darfst du Unterstützung annehmen. Beim Ex-Partner rette niemanden auf Kosten deiner Ruhe. Beruflich hilft Menschenkenntnis. Tipp: Sei mitfühlend, aber bleibe bei dir."],
-["König der Kelche","ملك الكؤوس","🌊","Emotionale Reife","Du kannst Gefühle ernst nehmen, ohne von ihnen überrollt zu werden. In der Liebe sind Verlässlichkeit und emotionale Präsenz entscheidend. In Beziehungen bleib auch in schwierigen Gesprächen respektvoll. Beim Ex-Partner bewerte emotionale Reife an Taten. Beruflich ist Besonnenheit hilfreich. Tipp: Antworte erst, wenn du deine Gefühle sortiert hast."],
-["Ass der Schwerter","آس السيوف","🗡️","Wahrheit","Ein klarer Gedanke kann Verwirrung lösen. In der Liebe ist Ehrlichkeit besser als Andeutungen. In Beziehungen sprecht aus, was unausgesprochen bleibt. Beim Ex-Partner suche Klarheit statt endloser Spekulation. Beruflich formuliere Ziele präzise. Geldverträge sorgfältig lesen. Tipp: Schreibe die Fakten auf und trenne sie von deinen Befürchtungen."],
-["Zwei der Schwerter","اتنين السيوف","⚔️","Unentschlossenheit","Du könntest eine Entscheidung aufschieben, weil beide Wege Konsequenzen haben. In der Liebe darfst du widersprüchliche Gefühle anerkennen. In Beziehungen hilft ein ruhiges Gespräch. Beim Ex-Partner entscheide nicht nur, um Unsicherheit zu beenden. Beruflich sammle fehlende Informationen. Tipp: Benenne, welche Information dir zur Entscheidung fehlt."],
-["Drei der Schwerter","تلاتة السيوف","💔","Herzschmerz","Eine Enttäuschung braucht Anerkennung und Zeit. In der Liebe zwinge dich nicht, sofort wieder zu vertrauen. In Beziehungen kann ein schmerzhaftes Thema ausgesprochen werden. Beim Ex-Partner darfst du verletzt sein und trotzdem Grenzen setzen. Beruflich lass persönliche Sorgen nicht unbeachtet. Tipp: Suche Unterstützung bei einer vertrauenswürdigen Person."],
-["Vier der Schwerter","أربعة السيوف","🛏️","Erholung","Dein Geist braucht eine Pause. Du musst nicht jede Frage heute beantworten. In der Liebe hilft eine ruhige Phase, wenn sie offen kommuniziert wird. In Beziehungen vereinbart bewusst Zeit zum Auftanken. Beim Ex-Partner vermeide nächtliches Grübeln und impulsive Nachrichten. Beruflich plane Erholung ein. Tipp: Gönne dir eine echte Pause ohne schlechtes Gewissen."],
-["Fünf der Schwerter","خمسة السيوف","🗯️","Konflikt","Ein Streit kann einen Preis haben, selbst wenn du recht behältst. In der Liebe vermeide verletzende Worte. In Beziehungen ist eine faire Lösung wichtiger als ein Sieg. Beim Ex-Partner steig nicht in Provokationen ein. Beruflich wahre Professionalität. Familie braucht Respekt. Tipp: Frage dich, ob du lösen oder nur gewinnen möchtest."],
-["Sechs der Schwerter","ستة السيوف","⛵","Übergang","Du bewegst dich aus einer belastenden Phase heraus. Der nächste Abschnitt muss noch nicht perfekt sein. In der Liebe darf Heilung langsam gehen. In Beziehungen kann ein neuer Umgang mit Problemen entstehen. Beim Ex-Partner ist Abstand möglicherweise hilfreich. Beruflich kann ein Wechsel Entlastung bringen. Tipp: Nimm das Gelernte mit, nicht die ganze Last."],
-["Sieben der Schwerter","سبعة السيوف","🦊","Vorsicht","Nicht jede Information ist vollständig. Prüfe deine Annahmen und handle nicht heimlich gegen deine eigenen Werte. In der Liebe braucht Vertrauen Transparenz. In Beziehungen sollten heikle Themen direkt angesprochen werden. Beim Ex-Partner vermeide Tests und Spielchen. Beruflich sichere wichtige Absprachen. Tipp: Sei klug, ohne unehrlich zu werden."],
-["Acht der Schwerter","تمانية السيوف","🕸️","Selbstbegrenzung","Du könntest dich machtlos fühlen, obwohl es kleine Handlungsspielräume gibt. In der Liebe darfst du Bedürfnisse äußern. In Beziehungen ist Hilfe annehmen kein Versagen. Beim Ex-Partner erkenne, ob Schuldgefühle dich festhalten. Beruflich zerlege ein großes Problem in Schritte. Tipp: Suche den kleinsten Schritt, den du heute selbst bestimmen kannst."],
-["Neun der Schwerter","تسعة السيوف","🌑","Sorgen","Gedanken können nachts größer wirken als am Tag. Nimm Belastung ernst, ohne jede Befürchtung als Tatsache zu behandeln. In der Liebe sprich Ängste an, statt sie zu verstecken. In Beziehungen kann Verständnis entlasten. Beruflich sortiere Aufgaben. Tipp: Schreibe Sorgen auf und unterscheide, was du beeinflussen kannst."],
-["Zehn der Schwerter","عشرة السيوف","🌅","Tiefpunkt und Neubeginn","Eine Grenze ist erreicht und etwas muss sich ändern. Diese Karte verspricht kein leichtes Ende, aber sie erinnert daran, dass ein schmerzhafter Abschnitt nicht dein ganzes Leben ist. In der Liebe darfst du dich schützen. Beim Ex-Partner akzeptiere klare Abschiede. Beruflich suche neue Optionen. Tipp: Konzentriere dich zuerst auf Erholung und Unterstützung."],
-["Bube der Schwerter","ولد السيوف","🪶","Neugier und Fragen","Du möchtest verstehen und hinterfragst vieles. Achte darauf, dass Neugier nicht zu Misstrauen wird. In der Liebe frage offen. In Beziehungen höre die Antwort wirklich an. Beim Ex-Partner kontrolliere nicht ständig soziale Medien. Beruflich recherchiere gründlich. Tipp: Stelle eine klare Frage statt zehn Vermutungen zu sammeln."],
-["Ritter der Schwerter","فارس السيوف","🌪️","Schnelle Entscheidung","Du bist bereit, direkt vorzugehen. Achte auf Ton und Folgen deiner Worte. In der Liebe ist Klarheit gut, Härte nicht. In Beziehungen kann eine schnelle Reaktion eskalieren. Beim Ex-Partner antworte nicht im Affekt. Beruflich handle entschlossen mit Fakten. Tipp: Atme durch, bevor du eine Nachricht abschickst."],
-["Königin der Schwerter","ملكة السيوف","🦉","Unterscheidungsvermögen","Du kannst liebevoll sein und trotzdem klare Grenzen setzen. In der Liebe zählt Ehrlichkeit ohne Spielchen. In Beziehungen darfst du unbequeme Fragen stellen. Beim Ex-Partner hilft ein realistischer Blick. Beruflich ist präzise Kommunikation deine Stärke. Tipp: Bleib fair, aber verrate deine Bedürfnisse nicht."],
-["König der Schwerter","ملك السيوف","👑","Sachlichkeit","Du brauchst einen klaren Kopf und nachvollziehbare Entscheidungen. In der Liebe sollte Logik Gefühle nicht abwerten. In Beziehungen sind klare Vereinbarungen hilfreich. Beim Ex-Partner betrachte die Situation ohne Wunschdenken. Beruflich übernimm Verantwortung. Geldfragen brauchen Zahlen und Fakten. Tipp: Entscheide informiert und bleibe menschlich."],
-["Ass der Münzen","آس العملات","🌱","Neue Chance","Eine praktische Möglichkeit kann entstehen. In der Liebe zeigt sich Verlässlichkeit durch konkrete Gesten. In Beziehungen könnt ihr gemeinsame Grundlagen schaffen. Beruflich kann ein Lern- oder Arbeitsangebot interessant sein. Finanziell prüfe Chancen sorgfältig. Familie braucht langfristige Sicherheit. Tipp: Baue eine gute Gelegenheit Schritt für Schritt aus."],
-["Zwei der Münzen","اتنين العملات","⚖️","Balance","Du jonglierst mit mehreren Aufgaben. Achte darauf, dass Flexibilität nicht zur Dauerüberlastung wird. In der Liebe braucht Zeitmanagement Aufmerksamkeit. In Beziehungen teilt Verantwortung. Beruflich priorisiere. Beim Geld halte Einnahmen und Ausgaben im Blick. Tipp: Entscheide, was jetzt wirklich Vorrang hat."],
-["Drei der Münzen","تلاتة العملات","🛠️","Zusammenarbeit","Gute Ergebnisse entstehen durch Können und Kooperation. In der Liebe zählt, ob beide am Miteinander arbeiten. In Beziehungen erkennt gegenseitige Mühe an. Beruflich suche konstruktives Feedback. Finanziell kann Planung im Team sinnvoll sein. Tipp: Bitte um konkrete Rückmeldung und nutze sie zum Wachsen."],
-["Vier der Münzen","أربعة العملات","🔐","Sicherheit","Du möchtest bewahren, was du aufgebaut hast. Achte darauf, dass Schutz nicht in Angst vor jeder Veränderung umschlägt. In der Liebe darf Nähe nicht kontrolliert werden. Beim Geld ist Sparsamkeit hilfreich, solange du nicht aus Panik handelst. Familie braucht Vertrauen. Tipp: Halte fest, was wichtig ist, aber lass Luft zum Leben."],
-["Fünf der Münzen","خمسة العملات","❄️","Mangelgefühl","Du könntest dich allein oder finanziell unsicher fühlen. Suche Unterstützung, statt alles zu verbergen. In der Liebe darfst du deine Verletzlichkeit zeigen. In Beziehungen sollte niemand mit Sorgen allein bleiben. Beruflich prüfe Hilfsangebote. Geldprobleme brauchen einen konkreten Überblick. Tipp: Sprich mit einer vertrauenswürdigen Person über das, was dich belastet."],
-["Sechs der Münzen","ستة العملات","🤲","Geben und Nehmen","Hilfe und Großzügigkeit stehen im Mittelpunkt. Achte auf ein ausgewogenes Verhältnis. In der Liebe sollte Fürsorge nicht einseitig sein. In Beziehungen darfst du Unterstützung annehmen. Beruflich teile Wissen fair. Geld verleihen nur mit klaren Absprachen. Tipp: Hilf aus freiem Willen und wahre deine eigenen Grenzen."],
-["Sieben der Münzen","سبعة العملات","🌾","Geduldige Entwicklung","Du hast bereits investiert und wartest auf Ergebnisse. Prüfe, ob dein Einsatz noch zu deinen Zielen passt. In der Liebe wächst Vertrauen über Zeit. In Beziehungen braucht Entwicklung Pflege. Beruflich bewerte Fortschritte realistisch. Finanziell denke langfristig. Tipp: Miss Fortschritt nicht nur an sofortigen Ergebnissen."],
-["Acht der Münzen","تمانية العملات","🔨","Meisterschaft","Wiederholung und Übung können deine Fähigkeiten stärken. In der Liebe zählen verlässliche kleine Handlungen. In Beziehungen lernt ihr durch ehrliches Feedback. Beruflich lohnt sich Weiterbildung. Finanziell kann sorgfältige Arbeit Stabilität schaffen. Tipp: Wähle eine Fähigkeit und verbessere sie konsequent."],
-["Neun der Münzen","تسعة العملات","🦚","Unabhängigkeit","Du darfst stolz auf das sein, was du selbst aufgebaut hast. In der Liebe ist eine Partnerschaft auf Augenhöhe wichtig. In Beziehungen behalte eigene Interessen. Beruflich stärke deine Kompetenz. Finanziell plane für Freiheit und Sicherheit. Tipp: Genieße deine Unabhängigkeit, ohne dich von Nähe abzuschotten."],
-["Zehn der Münzen","عشرة العملات","🏛️","Vermächtnis","Langfristige Sicherheit und gemeinsame Werte beschäftigen dich. In der Liebe zählt Verlässlichkeit im Alltag. In Beziehungen können Zukunfts- und Familienthemen wichtig werden. Beruflich denke an nachhaltige Ergebnisse. Geldplanung braucht Weitsicht. Tipp: Baue etwas auf, das auch morgen noch Sinn ergibt."],
-["Bube der Münzen","ولد العملات","📚","Lernchance","Ein praktischer Lernschritt kann später viel bewirken. In der Liebe zeige Interesse durch Aufmerksamkeit. In Beziehungen lernt gemeinsam. Beruflich beginne mit soliden Grundlagen. Finanziell bilde dich weiter, bevor du Risiken eingehst. Tipp: Sei neugierig und geduldig mit deinem Lernprozess."],
-["Ritter der Münzen","فارس العملات","🐢","Verlässlichkeit","Langsamer Fortschritt ist immer noch Fortschritt. In der Liebe zählt Beständigkeit mehr als große Worte. In Beziehungen halte Vereinbarungen ein. Beruflich arbeite sorgfältig und realistisch. Finanziell bleib diszipliniert. Tipp: Wähle einen Schritt, den du regelmäßig wiederholen kannst."],
-["Königin der Münzen","ملكة العملات","🌿","Fürsorge und Alltag","Du kannst Geborgenheit schaffen, ohne dich selbst zu vergessen. In der Liebe sind praktische Fürsorge und Wärme wichtig. In Beziehungen sollten Aufgaben fair verteilt sein. Beruflich verbinde Kompetenz mit Menschlichkeit. Finanziell sorge für Übersicht. Tipp: Kümmere dich auch um deine eigenen Bedürfnisse."],
-["König der Münzen","ملك العملات","🪙","Beständiger Aufbau","Du möchtest Sicherheit schaffen und Verantwortung tragen. In der Liebe ist Verlässlichkeit wertvoll, aber emotionale Nähe ebenso. In Beziehungen teile Entscheidungen. Beruflich plane nachhaltig. Geld braucht Weitsicht statt Angeberei. Familie profitiert von Stabilität. Tipp: Miss Erfolg auch daran, wie gut dein Leben sich anfühlt."],
-["Der Phönix","العنقاء","🔥","Wiedergeburt","Du kannst dich nach einem schwierigen Abschnitt neu aufrichten. Deine Geschichte ist nicht auf einen Rückschlag beschränkt. In der Liebe darf Vertrauen langsam zurückkehren. Beim Ex-Partner muss Heilung nicht Versöhnung bedeuten. Beruflich starte mit dem, was du gelernt hast. Finanziell beginne mit kleinen stabilen Schritten. Tipp: Erkenne deine Widerstandskraft, ohne dich zum Starksein zu zwingen."],
-["Das Tor","البوابة","🚪","Übergang","Eine Möglichkeit steht vor dir, doch du musst prüfen, ob sie zu deinen Werten passt. In der Liebe öffne dich ohne deine Grenzen aufzugeben. Beruflich informiere dich über den nächsten Schritt. Finanziell lies Bedingungen. Familie darf deine Entscheidung begleiten, nicht übernehmen. Tipp: Entscheide bewusst, welche Tür du öffnen willst."],
-["Der Spiegel","المراية","🪞","Selbsterkenntnis","Eine Situation zeigt dir möglicherweise etwas über deine Bedürfnisse und Reaktionen. In der Liebe frage dich, was du wirklich suchst. In Beziehungen übernimm deinen Anteil, aber nicht die ganze Schuld. Beruflich erkenne Stärken und blinde Flecken. Tipp: Sei ehrlich mit dir, ohne dich abzuwerten."],
-["Die Brücke","الجسر","🌉","Versöhnung","Ein schwieriges Gespräch kann Verbindung wieder möglich machen, wenn beide Seiten mit Respekt teilnehmen. In der Liebe braucht Annäherung klare Grenzen. Beim Ex-Partner ist Kontakt nur sinnvoll, wenn er sicher und gewünscht ist. In der Familie höre beide Seiten. Tipp: Baue Verbindung nicht allein."],
-["Der Kompass","البوصلة","🧭","Richtung","Du brauchst nicht den gesamten Weg zu kennen, um den nächsten Schritt zu wählen. In der Liebe orientiere dich an Respekt und Verlässlichkeit. Beruflich prüfe deine Prioritäten. Geldentscheidungen sollten deinen langfristigen Zielen dienen. Tipp: Definiere, was dir wirklich wichtig ist."],
-["Die Quelle","النبع","💧","Erneuerung","Du brauchst neue Kraft und eine Umgebung, die dich nährt. In der Liebe darf Zärtlichkeit leicht sein. In Beziehungen helfen gemeinsame Ruhe und Ehrlichkeit. Beruflich gönne dir Erholung. Finanziell achte auf nachhaltige Gewohnheiten. Tipp: Finde heraus, was deine Energie wirklich zurückbringt."],
-["Der Schutz","الحماية","🛡️","Grenzen","Du darfst dich vor Situationen schützen, die dir schaden. In der Liebe bedeutet Nähe nicht grenzenlose Verfügbarkeit. In Beziehungen sprecht über persönliche Freiräume. Beim Ex-Partner musst du keinen Kontakt aufrechterhalten. Beruflich wahre deine Zeit. Tipp: Ein klares Nein kann ein Ja zu dir selbst sein."],
-["Der Schlüssel","المفتاح","🗝️","Lösung","Eine Lösung kann einfacher sein, als du denkst, sobald du die richtige Frage stellst. In der Liebe hilft eine konkrete Bitte. Beruflich zerlege ein Problem in überschaubare Aufgaben. Geldfragen brauchen Überblick. Familie profitiert von klaren Absprachen. Tipp: Suche nicht nach zehn Antworten, sondern nach dem nächsten brauchbaren Schritt."],
-["Die Maske","القناع","🎭","Authentizität","Du oder jemand in deinem Umfeld zeigt möglicherweise nur einen Teil der Wahrheit. In der Liebe darfst du du selbst sein. In Beziehungen sollte Ehrlichkeit sicher möglich sein. Beruflich musst du keine Rolle spielen, die dich erschöpft. Tipp: Achte darauf, wo du dich verstellen musst."],
-["Der Leuchtturm","المنارة","🗼","Orientierung","In unruhigen Zeiten helfen verlässliche Werte und Menschen. In der Liebe suche Beständigkeit statt dramatischer Signale. Beruflich halte dein Ziel im Blick. Familie kann Orientierung bieten, solange deine Entscheidung frei bleibt. Tipp: Wähle einen ruhigen Bezugspunkt für schwierige Tage."],
-["Der Garten","الحديقة","🌺","Pflege","Was du regelmäßig pflegst, kann wachsen. In der Liebe brauchen Vertrauen und Aufmerksamkeit Zeit. In Beziehungen sind gemeinsame Rituale hilfreich. Beruflich entwickle Fähigkeiten kontinuierlich. Finanziell kleine gute Gewohnheiten aufbauen. Tipp: Investiere regelmäßig in das, was dir wichtig ist."],
-["Die Krone","التاج","👑","Selbstachtung","Du darfst deinen Wert anerkennen, ohne dich über andere zu stellen. In der Liebe erwarte Respekt und gib ihn ebenso. Beim Ex-Partner suche keine Bestätigung um jeden Preis. Beruflich stehe zu deiner Leistung. Tipp: Handle so, dass du dich selbst ernst nehmen kannst."],
-["Der Sturm","العاصفة","🌩️","Emotionale Bewegung","Starke Gefühle können vieles aufwirbeln. Vermeide endgültige Entscheidungen im Höhepunkt eines Streits. In Beziehungen braucht es eine Pause und ein respektvolles Gespräch. Beruflich sortiere Dringendes von Lautem. Tipp: Beruhige zuerst die Situation und entscheide danach."],
-["Die Stille","الصمت","🤫","Innere Ruhe","Du brauchst Raum, um deine Gedanken zu ordnen. In der Liebe darf Stille erholsam sein, sollte aber nicht als Strafe eingesetzt werden. In Beziehungen erkläre deinen Rückzug. Beruflich hilft konzentrierte Zeit. Tipp: Suche Ruhe, ohne wichtige Gespräche dauerhaft zu vermeiden."],
-["Der Samen","البذرة","🌱","Anfang","Ein kleiner Schritt kann die Grundlage für etwas Größeres legen. In der Liebe beginnt Vertrauen mit Beständigkeit. Beruflich starte mit einer machbaren Aufgabe. Finanziell baue Gewohnheiten auf. Tipp: Unterschätze kleine Anfänge nicht."],
-["Die Flamme","اللهب","🕯️","Leidenschaft","Etwas bewegt dich stark. Achte darauf, Begeisterung nicht mit dauerhafter Eignung zu verwechseln. In der Liebe braucht Leidenschaft Respekt. Beruflich nutze Motivation, aber plane Pausen. Tipp: Gib deiner Energie eine Richtung."],
-["Der Adler","النسر","🦅","Weitblick","Du brauchst Abstand, um das Gesamtbild zu erkennen. In der Liebe betrachte nicht nur einzelne Nachrichten, sondern das Verhalten über Zeit. Beruflich denke strategisch. Geldfragen langfristig beurteilen. Tipp: Steige gedanklich etwas höher und betrachte das Ganze."],
-["Der Mondsee","بحيرة القمر","🌕","Gefühlstiefe","Deine Gefühle sind vielleicht vielschichtiger, als du zuerst erkennst. In der Liebe braucht Sensibilität auch klare Worte. In Beziehungen teile deine inneren Fragen. Tipp: Schreibe auf, was du fühlst, bevor du handelst."],
-["Die Rose","الوردة","🌹","Wertschätzung","Liebe und Schönheit brauchen Aufmerksamkeit, aber auch Respekt. In der Partnerschaft zählt Zuneigung im Alltag. Beim Ex-Partner erinnere dich auch an die schwierigen Seiten. Tipp: Zeige Wertschätzung, ohne dich selbst zu vergessen."],
-["Der Berg","الجبل","⛰️","Herausforderung","Ein Ziel verlangt Ausdauer und realistische Etappen. In der Liebe sollte Schwierigkeit nicht mit Unmöglichkeit verwechselt werden. Beruflich teile große Aufgaben auf. Tipp: Konzentriere dich auf den nächsten erreichbaren Abschnitt."],
-["Der Fluss","النهر","🌊","Loslassen","Du kannst nicht alles festhalten. Gefühle dürfen fließen, ohne jede Entscheidung zu bestimmen. In der Liebe braucht Entwicklung Bewegung. Beim Ex-Partner kann Loslassen Frieden bringen. Tipp: Erlaube Veränderung, statt sie ständig aufzuhalten."],
-["Die Waage","الميزان","⚖️","Gleichgewicht","Du suchst Fairness zwischen deinen Bedürfnissen und denen anderer. In Beziehungen sollte Rücksicht gegenseitig sein. Beruflich teile Verantwortung gerecht. Tipp: Prüfe, wo du zu viel gibst oder zu wenig annimmst."],
-["Der Sternenpfad","درب النجوم","🌌","Inspiration","Ein Wunsch kann dir Richtung geben, wenn du ihn mit konkreten Schritten verbindest. In der Liebe bleib offen für Begegnungen, aber realistisch. Beruflich verfolge eine Idee in kleinen Etappen. Tipp: Mach aus einem Wunsch einen Plan."],
-["Die Heimkehr","الرجعة عالبيت","🏠","Zugehörigkeit","Du suchst einen Ort, an dem du dich nicht erklären musst. In der Liebe sind Sicherheit und Akzeptanz wichtig. In der Familie kann ein ruhiges Gespräch Nähe schaffen. Tipp: Pflege Verbindungen, bei denen du du selbst sein kannst."],
-["Der Reisende","المسافر","🧳","Entdeckung","Du bist bereit, deinen Horizont zu erweitern. In der Liebe kann eine neue Erfahrung deine Sicht verändern. Beruflich lohnt sich Weiterbildung. Finanziell plane Veränderungen sorgfältig. Tipp: Bleibe neugierig und vergiss die Vorbereitung nicht."],
-["Das Herz","القلب","💗","Selbstliebe","Deine Bedürfnisse verdienen dieselbe Aufmerksamkeit wie die der anderen. In der Liebe beginnt gesunde Nähe mit Selbstachtung. Beim Ex-Partner musst du dich nicht beweisen. Tipp: Behandle dich so respektvoll, wie du es von einem geliebten Menschen erwartest."],
-["Der Kreis","الدائرة","⭕","Wiederholung","Ein wiederkehrendes Thema möchte verstanden werden. In Beziehungen erkenne Muster, statt nur einzelne Streitpunkte zu betrachten. Beim Ex-Partner prüfe, ob sich wirklich etwas verändert hat. Tipp: Unterbrich eine alte Reaktion durch eine neue Handlung."],
-["Die Feder","الريشة","🪶","Leichtigkeit","Du darfst nicht alles schwer nehmen. In der Liebe hilft Humor, solange Gefühle ernst genommen werden. Beruflich suche eine leichtere Methode. Tipp: Erlaube dir Freude, ohne Verantwortung zu vernachlässigen."],
-["Der Anker","المرساة","⚓","Beständigkeit","Du brauchst Halt und Verlässlichkeit. In der Liebe zählen konsequente Taten. Beruflich baue stabile Grundlagen. Finanziell hilft ein Notfallplan. Tipp: Erkenne, was dir echten Halt gibt und was dich nur festhält."],
-["Das Feuerwerk","الألعاب النارية","🎆","Plötzliche Begeisterung","Ein Ereignis kann dich aufwecken und neue Freude bringen. In der Liebe genieße den Moment, ohne Zukunft zu versprechen. Beruflich nutze Inspiration. Tipp: Lass Begeisterung entstehen und prüfe später die Nachhaltigkeit."],
-["Die Laterne","الفانوس","🏮","Kleine Klarheit","Du musst nicht alle Antworten kennen. Ein kleiner Hinweis kann für den nächsten Schritt reichen. In der Liebe frage nach statt zu raten. Beruflich suche Unterstützung. Tipp: Konzentriere dich auf das, was jetzt sichtbar ist."],
-["Der Wächter","الحارس","🗝️","Verantwortung","Du trägst Verantwortung, aber du musst nicht alles kontrollieren. In Beziehungen ist Vertrauen wichtiger als Überwachung. Beruflich delegiere. Familie braucht klare Rollen. Tipp: Schütze das Wichtige und gib den Rest frei."],
-["Die Melodie","اللحن","🎶","Ausdruck","Ein Gefühl möchte ausgesprochen oder kreativ verarbeitet werden. In der Liebe teile, was dich bewegt. Beruflich kann eine kreative Methode helfen. Tipp: Finde einen Ausdruck für das, was du noch nicht in Worte fassen kannst."],
-["Der Horizont","الأفق","🌅","Möglichkeit","Du erkennst neue Wege, wenn du deine bisherigen Grenzen hinterfragst. In der Liebe bleib offen und achte auf Werte. Beruflich erweitere dein Wissen. Tipp: Erlaube dir, größer zu denken und trotzdem praktisch zu bleiben."],
-["Das Licht","النور","💡","Erkenntnis","Eine Sache wird klarer. In der Liebe kann ein ehrliches Gespräch vieles ordnen. Beruflich erkenne, was funktioniert. Tipp: Handle nach der Erkenntnis, statt sie nur zu bewundern."],
-["Die Wurzeln","الجذور","🌳","Herkunft","Deine Geschichte prägt dich, aber sie muss deine Zukunft nicht bestimmen. In der Familie können alte Muster sichtbar werden. In der Liebe teile deine Bedürfnisse. Tipp: Bewahre deine Herkunft und wähle bewusst, was du weitertragen willst."],
-["Die Perle","اللؤلؤة","🐚","Innerer Wert","Dein Wert hängt nicht davon ab, wie schnell andere ihn erkennen. In der Liebe suche Anerkennung ohne Selbstaufgabe. Beruflich vertraue auf deine Entwicklung. Tipp: Behandle deine Fähigkeiten nicht als selbstverständlich."],
-["Der Regenbogen","قوس قزح","🌈","Versöhnung","Nach Spannungen kann wieder Verständigung entstehen, wenn beide Seiten mitwirken. In Beziehungen braucht Versöhnung Veränderung. In der Familie höre zu. Tipp: Suche einen ehrlichen Neubeginn statt so zu tun, als sei nichts geschehen."],
-["Die Glocke","الجرس","🔔","Aufmerksamkeit","Ein Thema verlangt, dass du nicht länger wegschiebst, was wichtig ist. In der Liebe sprich rechtzeitig. Beruflich kläre offene Aufgaben. Tipp: Nimm ein wiederkehrendes Signal ernst und handle konkret."],
-["Die Reise","الرحلة","🚢","Entwicklung","Du bist unterwegs und darfst unterwegs lernen. In der Liebe braucht Entwicklung Geduld. Beruflich können Erfahrungen neue Fähigkeiten bringen. Tipp: Vergleiche deinen Weg nicht ständig mit dem anderer."],
-["Die Morgenröte","الفجر","🌄","Neuer Mut","Ein neuer Tag beginnt auch nach einer schwierigen Nacht. In der Liebe darfst du wieder Vertrauen aufbauen. Beruflich beginne neu, wenn du vorbereitet bist. Tipp: Setze heute einen kleinen, freundlichen Anfang."],
-["Die Nacht","الليل","🌌","Unbewusstes","Nicht alles in dir ist bereits klar. Träume, Erinnerungen und Gefühle können Hinweise auf offene Themen geben. In Beziehungen frage nach, statt zu interpretieren. Tipp: Beobachte deine Gedanken ohne sie sofort als Wahrheit zu behandeln."],
-["Der Tänzer","الراقص","💃","Beweglichkeit","Du brauchst Spielraum und Freude. In der Liebe sollte Nähe lebendig bleiben. Beruflich probiere neue Abläufe. Tipp: Bewege dich mit Veränderungen, ohne deine Werte zu verlieren."],
-["Die Hand","الإيد","🤲","Unterstützung","Du musst nicht alles allein bewältigen. In der Liebe darfst du Hilfe annehmen. Beruflich bitte um klare Unterstützung. Familie kann ein Netzwerk sein, wenn Grenzen respektiert werden. Tipp: Formuliere konkret, wobei du Hilfe brauchst."],
-["Der Bergkristall","الكريستال","💎","Klarheit","Du möchtest deine Gedanken ordnen und das Wesentliche erkennen. In der Liebe hilft Ehrlichkeit. Beruflich vereinfache komplizierte Abläufe. Tipp: Entferne eine Ablenkung und richte deine Aufmerksamkeit neu aus."],
-["Die Libanon-Zeder","أرزة لبنان","🌲","Würde und Standhaftigkeit","Die Zeder steht für Verwurzelung und Widerstandskraft. Du darfst stolz auf deine Herkunft sein und zugleich deinen eigenen Weg gehen. In der Liebe braucht Stärke auch Zärtlichkeit. Beruflich bleib deinen Werten treu. Tipp: Bleib verwurzelt, aber wachse weiter."],
-["Das goldene Auge","العين الذهبية","𓂀","Wachsamkeit","Du sollst aufmerksam bleiben, ohne überall Gefahr zu vermuten. In der Liebe achte auf Respekt und klare Signale. Beruflich prüfe Fakten. Tipp: Vertraue deiner Wahrnehmung und überprüfe sie mit Ruhe."],
-["Der Lebensbaum","شجرة الحياة","🌳","Ganzheit","Deine verschiedenen Lebensbereiche gehören zusammen. Liebe, Arbeit, Familie und persönliche Entwicklung brauchen Balance. In Beziehungen darf jeder wachsen. Beruflich achte auf langfristige Gesundheit. Tipp: Pflege deine Wurzeln und deine Zukunft gleichzeitig."]
+const isArabic=()=>document.body.classList.contains('ar');
+const tr=(de,ar)=>isArabic()?ar:de;
+const pages=[
+ ['home','⌂','Startseite','الصفحة الرئيسية'],
+ ['tarot','✧','Tarot','التاروت'],
+ ['oracle','✦','Orakel','الأوراكل'],
+ ['pendulum','◉','Pendel','البندول'],
+ ['numerology','∞','Numerologie','علم الأرقام'],
+ ['dreams','☾','Traumdeutung','تفسير الأحلام'],
+ ['zodiac','☼','Sternzeichen','الأبراج'],
+ ['year','✧','Jahresprognose 2027','توقعات سنة ٢٠٢٧']
 ];
-
-// 100 Karten sicherstellen
-if(tarotData.length!==100){console.warn("Tarot-Daten:",tarotData.length);}
-
-let deck=[],chosen=[];
-function shuffleDeck(){
- deck=Array.from({length:tarotData.length},(_,i)=>i).sort(()=>Math.random()-.5);
- chosen=[];clearResult("tarotResult");renderDeck();
+function renderNav(){
+ const nav=document.getElementById('nav');
+ nav.innerHTML=pages.map(p=>`<button onclick="showPage('${p[0]}')">${p[1]}　${tr(p[2],p[3])}</button>`).join('');
 }
-function renderDeck(){
- const root=$("cardDeck");root.innerHTML="";
- deck.forEach(i=>{
-  const c=tarotData[i],b=document.createElement("button");
-  b.className="tarot-card"+(chosen.includes(i)?" selected":"");
-  const symbol=document.createElement("span");symbol.className="card-symbol";symbol.textContent=chosen.includes(i)?c[2]:"𓂀";
-  const title=document.createElement("span");title.className="card-title";
-  title.textContent=chosen.includes(i)?(lang==="de"?c[0]:c[1]):(lang==="de"?"Verdeckte Karte":"ورقة مقلوبة");
-  b.append(symbol,title);b.onclick=()=>toggleCard(i);root.appendChild(b);
+function toggleMenu(){document.getElementById('nav').classList.toggle('show')}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('nav').classList.remove('show');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleLanguage(){
+ document.body.classList.toggle('ar');
+ document.documentElement.lang=isArabic()?'ar':'de';
+ document.getElementById('langBtn').textContent=isArabic()?'Deutsch':'العربية';
+ document.querySelectorAll('[data-de][data-ar]').forEach(el=>{
+  if(el.tagName==='OPTION')el.textContent=tr(el.dataset.de,el.dataset.ar);
+  else el.textContent=tr(el.dataset.de,el.dataset.ar);
  });
- $("cardCount").textContent=lang==="de"?chosen.length+" von 3 Karten ausgewählt":"اختارت "+chosen.length+" من ٣ ورقات";
+ renderNav();renderHomeTiles();renderDreamSymbols();renderZodiac();
 }
-function toggleCard(i){
- if(chosen.includes(i))chosen=chosen.filter(x=>x!==i);
- else if(chosen.length<3)chosen.push(i);
- renderDeck();
+function greet(){
+ const name=document.getElementById('visitor').value.trim();
+ const box=document.getElementById('greeting');box.hidden=false;
+ box.textContent=name?tr(`Willkommen bei ELIAS SPIRIT, ${name}. Möge dein Weg von Hoffnung, Mut und innerer Ruhe begleitet sein.`,`أهلا ${name} بـ ELIAS SPIRIT. يا رب يكون دربك مليان أمل وقوة وراحة بال.`):
+ tr('Willkommen bei ELIAS SPIRIT. Schön, dass du hier bist.','أهلا وسهلا فيك بـ ELIAS SPIRIT.');
 }
-function revealCards(){
- if(!chosen.length){result("tarotResult",lang==="de"?"Wähle zuerst mindestens eine Karte.":"اختار ورقة عالأقل.");return;}
- const root=$("tarotResult");root.innerHTML="";
- chosen.forEach(i=>{
-  const c=tarotData[i],wrap=document.createElement("article");wrap.className="reading";
-  const title=document.createElement("h3");title.textContent=c[2]+" "+(lang==="de"?c[0]:c[1]);
-  const theme=document.createElement("p");theme.textContent=(lang==="de"?"Thema: ":"الموضوع: ")+c[3];
-  const meaning=document.createElement("p");meaning.textContent=lang==="de"?c[4]:c[5];
-  const advice=document.createElement("p");advice.textContent=lang==="de"?"Dein Tipp: Lies die Botschaft in Ruhe und prüfe, welcher Teil tatsächlich zu deiner Lebenssituation passt.":"نصيحتك: اقرأ الرسالة بهدوء وشوف أي جزء منها بيناسب وضعك الحقيقي.";
-  wrap.append(title,theme,meaning,advice);root.appendChild(wrap);
+function renderHomeTiles(){
+ document.getElementById('homeTiles').innerHTML=pages.slice(1).map(p=>`
+ <button class="tile" onclick="showPage('${p[0]}')"><span class="symbol">${p[1]}</span>${tr(p[2],p[3])}</button>`).join('');
+}
+renderNav();renderHomeTiles();
+
+/* 100 individuelle Karten: 78 Tarotkarten plus 22 zusätzliche Wegkarten */
+const tarotNames=[
+"Der Narr","Der Magier","Die Hohepriesterin","Die Herrscherin","Der Herrscher","Der Hierophant","Die Liebenden","Der Wagen","Die Kraft","Der Eremit","Das Rad des Schicksals","Die Gerechtigkeit","Der Gehängte","Der Tod","Die Mäßigkeit","Der Teufel","Der Turm","Der Stern","Der Mond","Die Sonne","Das Gericht","Die Welt",
+"Ass der Stäbe","Zwei der Stäbe","Drei der Stäbe","Vier der Stäbe","Fünf der Stäbe","Sechs der Stäbe","Sieben der Stäbe","Acht der Stäbe","Neun der Stäbe","Zehn der Stäbe","Bube der Stäbe","Ritter der Stäbe","Königin der Stäbe","König der Stäbe",
+"Ass der Kelche","Zwei der Kelche","Drei der Kelche","Vier der Kelche","Fünf der Kelche","Sechs der Kelche","Sieben der Kelche","Acht der Kelche","Neun der Kelche","Zehn der Kelche","Bube der Kelche","Ritter der Kelche","Königin der Kelche","König der Kelche",
+"Ass der Schwerter","Zwei der Schwerter","Drei der Schwerter","Vier der Schwerter","Fünf der Schwerter","Sechs der Schwerter","Sieben der Schwerter","Acht der Schwerter","Neun der Schwerter","Zehn der Schwerter","Bube der Schwerter","Ritter der Schwerter","Königin der Schwerter","König der Schwerter",
+"Ass der Münzen","Zwei der Münzen","Drei der Münzen","Vier der Münzen","Fünf der Münzen","Sechs der Münzen","Sieben der Münzen","Acht der Münzen","Neun der Münzen","Zehn der Münzen","Bube der Münzen","Ritter der Münzen","Königin der Münzen","König der Münzen",
+"Der innere Kompass","Die offene Tür","Der stille See","Die goldene Brücke","Der Neubeginn","Die verborgene Wahrheit","Das heilende Herz","Der mutige Schritt","Die Ernte","Der Schutzkreis","Die Befreiung","Der Seelenfrieden","Die zweite Chance","Das klare Wort","Die Geduld","Die Begegnung","Der Aufbruch","Das Zuhause","Die Inspiration","Das Vermächtnis","Die Hoffnung","Das Licht"
+];
+const tarotMeanings=[
+"Ein neuer Abschnitt beginnt. Du musst nicht alle Antworten kennen, bevor du den ersten Schritt wagst.",
+"Du hast mehr Möglichkeiten, als du gerade wahrnimmst. Richte deine Aufmerksamkeit auf das, was du beeinflussen kannst.",
+"Nicht jede Antwort liegt im Außen. Nimm dir Ruhe und höre auf deine leise innere Stimme.",
+"Fürsorge und Wachstum stehen im Mittelpunkt. Gib deinen Bedürfnissen Raum, ohne dich selbst zu vergessen.",
+"Ordnung und klare Grenzen können dir Sicherheit geben. Übernimm Verantwortung, ohne alles kontrollieren zu wollen.",
+"Prüfe, welche Werte wirklich deine eigenen sind. Du darfst Traditionen achten und trotzdem deinen Weg wählen.",
+"Eine wichtige Verbindung oder Entscheidung verlangt Ehrlichkeit. Wähle nicht aus Angst vor dem Alleinsein.",
+"Du kannst Gegensätze in eine Richtung führen. Ein klares Ziel hilft dir, deine Energie zu bündeln.",
+"Sanfte Beharrlichkeit ist stärker als Druck. Begegne dir und anderen mit Mut und Mitgefühl.",
+"Ein Rückzug kann dir helfen, deine Gedanken zu sortieren. Alleinsein darf eine bewusste Pause sein.",
+"Veränderung gehört zum Leben. Bleib beweglich und nutze neue Umstände als Gelegenheit zum Lernen.",
+"Schau auf eine Situation so fair wie möglich. Klare Absprachen und Verantwortung schaffen Orientierung.",
+"Ein Perspektivwechsel kann festgefahrene Gedanken lösen. Nicht jede Verzögerung ist ein Rückschritt.",
+"Ein Kapitel darf enden, damit etwas anderes wachsen kann. Loslassen bedeutet nicht, dass es bedeutungslos war.",
+"Finde ein gesundes Maß zwischen Geben und Nehmen. Geduld bringt unterschiedliche Bedürfnisse zusammen.",
+"Erkenne Gewohnheiten, die dich klein halten. Du kannst Bindungen prüfen und Schritt für Schritt freier entscheiden.",
+"Wenn etwas ins Wanken gerät, prüfe zuerst, was wirklich tragfähig ist. Ehrlichkeit kann einen notwendigen Wandel öffnen.",
+"Erlaube dir wieder Hoffnung. Kleine Schritte und Vertrauen in den Prozess können neue Kraft geben.",
+"Nicht alles ist im Moment klar. Unterscheide zwischen einer echten Wahrnehmung und einer Angst, die eine Geschichte erzählt.",
+"Freude, Offenheit und Wärme dürfen Platz bekommen. Zeige dich, ohne dich kleiner zu machen.",
+"Ein Rückblick kann dir helfen, aus Erfahrungen zu lernen. Beurteile dich nicht nur nach einem einzigen Moment.",
+"Ein größerer Kreis schließt sich. Würdige deinen Weg und nimm deine Erfahrung mit in das nächste Kapitel.",
+"Ein Funke möchte umgesetzt werden. Beginne klein und gib einer frischen Idee eine konkrete Form.",
+"Du stehst vor einer Wahl. Sammle Informationen und entscheide dann bewusst, statt endlos auf den perfekten Moment zu warten.",
+"Dein Blick reicht weiter als die aktuelle Situation. Plane mit Zuversicht und bleib offen für andere Wege.",
+"Gemeinschaft und ein sicherer Rahmen können gefeiert werden. Nimm dir Zeit, Erfolge mit anderen zu teilen.",
+"Reibung zeigt unterschiedliche Bedürfnisse. Suche nach einer fairen Lösung, statt jeden Konflikt gewinnen zu wollen.",
+"Ein Erfolg darf anerkannt werden. Nimm Lob an und erinnere dich daran, wie viel du beigetragen hast.",
+"Du darfst für das einstehen, was dir wichtig ist. Setze Grenzen ruhig und deutlich.",
+"Eine Entwicklung kann schneller Fahrt aufnehmen. Bleib aufmerksam und prüfe, welche Nachricht wirklich relevant ist.",
+"Du bist vielleicht müder, als du zugibst. Schütze deine Energie und wähle deine Kämpfe sorgfältig.",
+"Zu viele Pflichten können dich belasten. Teile Aufgaben auf und erlaube dir, Unterstützung anzunehmen.",
+"Neugier bringt Bewegung in eine festgefahrene Lage. Erforsche eine Idee, bevor du sie vorschnell bewertest.",
+"Begeisterung ist wertvoll, braucht aber Richtung. Handle mutig und achte zugleich auf die Folgen.",
+"Deine Ausstrahlung wächst, wenn du dich nicht versteckst. Teile deine Kreativität und bleib dir treu.",
+"Führung bedeutet auch Verantwortung. Gib eine klare Richtung vor und höre trotzdem auf andere Stimmen.",
+"Ein emotionaler Anfang ist möglich. Nimm deine Gefühle ernst und gib ihnen Zeit, sich zu entwickeln.",
+"Eine Begegnung kann von Gegenseitigkeit leben. Achte darauf, ob Worte und Handlungen zusammenpassen.",
+"Freundschaft, Unterstützung und gemeinsame Freude stärken dich. Lass andere an deinen guten Momenten teilhaben.",
+"Vielleicht übersiehst du eine Möglichkeit, weil du dich auf das konzentrierst, was fehlt. Prüfe, was dir bereits angeboten wird.",
+"Enttäuschung braucht Raum, aber sie muss nicht deine ganze Geschichte bestimmen. Erkenne auch, was noch da ist.",
+"Erinnerungen können Trost und Orientierung schenken. Verwechsle Vertrautheit jedoch nicht automatisch mit dem besten Weg.",
+"Viele Möglichkeiten können gleichzeitig locken. Sortiere deine Wünsche nach dem, was dir wirklich wichtig ist.",
+"Du bist bereit, dich von etwas zu lösen, das dich nicht mehr erfüllt. Gehe respektvoll und mit einem klaren Ziel weiter.",
+"Genuss und Zufriedenheit dürfen angenommen werden. Erkenne deine Bedürfnisse an, ohne dich von Erwartungen abhängig zu machen.",
+"Ein Gefühl von Zugehörigkeit kann wachsen, wenn Menschen ehrlich füreinander da sind. Pflege Verbindungen im Alltag.",
+"Eine sensible Nachricht oder ein zarter Impuls verdient Aufmerksamkeit. Bleib offen, aber wahre deine Grenzen.",
+"Romantik braucht neben schönen Worten auch Verlässlichkeit. Achte auf echtes Interesse und gegenseitigen Respekt.",
+"Mitgefühl ist eine Stärke, wenn du dich selbst dabei nicht vergisst. Höre zu und achte auf deine emotionalen Grenzen.",
+"Emotionale Reife zeigt sich in ruhiger Klarheit. Du kannst liebevoll sein und trotzdem eine deutliche Entscheidung treffen.",
+"Ein klares Gespräch kann Licht in eine unübersichtliche Lage bringen. Formuliere deine Gedanken sachlich und ehrlich.",
+"Du stehst zwischen zwei Möglichkeiten. Sammle die fehlenden Informationen und gib dir Zeit für eine bewusste Wahl.",
+"Ein Schmerz oder eine Enttäuschung möchte anerkannt werden. Heilung beginnt nicht mit Verdrängen, sondern mit Fürsorge.",
+"Erholung ist kein Stillstand. Gönne deinem Geist eine Pause, bevor du die nächste Entscheidung triffst.",
+"Ein Konflikt kann Spuren hinterlassen. Frage dich, ob Recht behalten wichtiger ist als eine tragfähige Lösung.",
+"Ein Übergang wird leichter, wenn du nicht alles mitnehmen musst. Lass alte Belastungen Schritt für Schritt zurück.",
+"Nicht jede Information ist vollständig. Prüfe Fakten und achte darauf, dich nicht von Misstrauen leiten zu lassen.",
+"Ein Gefühl der Enge kann durch kleine Entscheidungen gelockert werden. Suche nach dem nächsten machbaren Schritt.",
+"Grübeln verstärkt manchmal die Angst. Schreibe deine Sorgen auf und trenne das Beeinflussbare vom Ungewissen.",
+"Ein Ende kann schmerzhaft sein und trotzdem einen Abschluss ermöglichen. Gib dir Zeit, wieder Boden zu finden.",
+"Frage nach, statt Vermutungen zu sammeln. Gute Fragen schaffen mehr Klarheit als vorschnelle Urteile.",
+"Entschlossenheit hilft, wenn sie mit Umsicht verbunden bleibt. Handle zielgerichtet und höre auf begründete Hinweise.",
+"Dein scharfer Blick erkennt Widersprüche. Nutze diese Fähigkeit fair und vermeide unnötige Härte.",
+"Ein konkreter Anfang kann langfristige Stabilität fördern. Plane realistisch und kümmere dich um deine Grundlagen.",
+"Mehrere Aufgaben verlangen deine Aufmerksamkeit. Setze Prioritäten und halte deine Balance im Blick.",
+"Zusammenarbeit kann ein Ergebnis verbessern. Bitte um Rat und erkenne die Fähigkeiten anderer an.",
+"Du hältst vielleicht zu fest an Sicherheit. Prüfe, ob Teilen, Vertrauen oder Flexibilität neue Möglichkeiten eröffnet.",
+"Wenn du dich ausgeschlossen fühlst, suche nach konkreter Unterstützung. Du musst Belastungen nicht allein tragen.",
+"Ausgleich entsteht durch fairen Austausch. Gib und empfange, ohne ständig Buch über jede Geste zu führen.",
+"Geduldige Arbeit trägt Früchte, auch wenn Fortschritt langsam erscheint. Überprüfe deinen Plan und bleib dran.",
+"Übung und Sorgfalt stärken dein Können. Konzentriere dich auf Qualität statt auf schnelle Anerkennung.",
+"Selbstständigkeit kann wachsen, wenn du deine Fähigkeiten wertschätzt. Erlaube dir, Erfolge bewusst zu genießen.",
+"Deine Entscheidungen wirken über den Moment hinaus. Denke an langfristige Sicherheit und gemeinsame Verantwortung.",
+"Ein Lernschritt bringt dich weiter. Bleib neugierig und frage nach, wenn etwas noch unklar ist.",
+"Beständigkeit kann Vertrauen aufbauen. Setze dir erreichbare Etappen und halte deine Zusagen ein.",
+"Praktische Fürsorge ist eine Form von Liebe. Sorge für deinen Körper, deinen Alltag und deine finanziellen Grundlagen.",
+"Verantwortung und Weitblick gehören zusammen. Triff Entscheidungen, die auch morgen noch zu deinen Werten passen.",
+"Dein innerer Kompass erinnert dich an das, was dir wichtig ist. Nimm dir Zeit, deine Prioritäten neu zu ordnen.",
+"Eine Möglichkeit kann sichtbar werden, sobald du dich für einen ersten Schritt entscheidest. Öffne dich für neue Erfahrungen.",
+"Stille hilft dir, Gefühle zu erkennen, die im Alltag untergehen. Schaffe dir einen Moment ohne Ablenkung.",
+"Eine Verbindung zwischen zwei Lebensbereichen kann entstehen. Suche nach einem Weg, der beide Seiten respektiert.",
+"Ein neuer Anfang darf leichter sein als die Vergangenheit. Du musst alte Fehler nicht immer wiederholen.",
+"Eine Wahrheit kann unangenehm sein und dennoch befreiend wirken. Begegne ihr ohne Selbstverurteilung.",
+"Ein verletzter Teil von dir braucht Aufmerksamkeit. Sei geduldig mit deinem Heilungsprozess und suche Unterstützung, wenn nötig.",
+"Mut zeigt sich im nächsten machbaren Schritt. Warte nicht darauf, dass jede Unsicherheit verschwindet.",
+"Deine bisherigen Bemühungen verdienen Anerkennung. Prüfe, was du gelernt hast und was du nun ernten möchtest.",
+"Ein sicherer Rahmen hilft dir, dich zu entfalten. Wähle Menschen und Orte, bei denen du dich respektiert fühlst.",
+"Du darfst dich von Erwartungen lösen, die nicht zu dir passen. Wähle Freiheit mit Verantwortung.",
+"Frieden entsteht nicht immer durch eine schnelle Lösung. Manchmal beginnt er mit einer klaren Grenze.",
+"Ein früherer Wunsch kann in neuer Form zurückkehren. Prüfe, ob er heute noch zu dir passt.",
+"Ein ehrliches Gespräch kann Missverständnisse klären. Sage, was du meinst, und höre ebenso aufmerksam zu.",
+"Nicht alles lässt sich erzwingen. Gib einem Prozess Zeit, ohne deine eigenen Bedürfnisse zu vergessen.",
+"Eine Begegnung kann neue Gedanken auslösen. Bleib neugierig und bewerte Menschen nicht vorschnell.",
+"Ein Aufbruch beginnt mit einer Entscheidung. Bereite dich vor und vertraue auf deine Lernfähigkeit.",
+"Zugehörigkeit entsteht durch Verlässlichkeit und gegenseitige Achtung. Gestalte dein Zuhause so, dass es dir guttut.",
+"Eine kreative Idee verdient einen Versuch. Notiere sie und mache daraus einen kleinen, konkreten Plan.",
+"Deine Werte können andere inspirieren. Überlege, was du weitergeben möchtest und welches Beispiel du setzt.",
+"Auch nach schwierigen Phasen kann Zuversicht wachsen. Suche bewusst nach dem, was dir Kraft und Orientierung gibt.",
+"Ein klarer Moment kann dir helfen, das Wesentliche zu sehen. Bewahre dir diese Klarheit im Alltag."
+];
+const tarotIcons=["✧","☼","☾","♧","♜","✦","♡","⚔","🜂","◉","☸","⚖","♧","☽","⚗","♆","⚡","☆","☾","☀","✧","◎"];
+let selectedCards=[],deckOpen=false,shuffled=[];
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function openDeck(){
+ selectedCards=[];deckOpen=true;shuffled=shuffle(tarotNames.map((name,i)=>({name,meaning:tarotMeanings[i],icon:tarotIcons[i%tarotIcons.length],index:i})));
+ document.getElementById('tarotResults').innerHTML='';
+ const fan=document.getElementById('fan');fan.innerHTML='';
+ const count=Number(document.getElementById('tarotCount').value);
+ shuffled.slice(0,100).forEach((card,i)=>{
+  const b=document.createElement('button');b.className='cardBack';b.textContent='✦';
+  b.title=tr('Verdeckte Karte auswählen','اختار كرت مغطّى');
+  b.onclick=()=>selectCard(i,b,count);fan.appendChild(b);
  });
- const note=document.createElement("p");note.className="small";
- note.textContent=lang==="de"?"Tarot ist eine symbolische Reflexionshilfe und keine sichere Aussage über andere Menschen oder die Zukunft.":"التاروت وسيلة رمزية للتأمل، مش حقيقة أكيدة عن الناس أو المستقبل.";
- root.appendChild(note);root.classList.add("show");
+ document.getElementById('deckMessage').textContent=tr('Wähle deine Karten aus dem aufgefächerten Deck.','اختار الكروت من الورق المفتوح.');
+ document.getElementById('revealBtn').hidden=false;
 }
+function selectCard(i,button,count){
+ if(selectedCards.some(c=>c.index===i))return;
+ if(selectedCards.length>=count)return;
+ selectedCards.push({...shuffled[i],index:i});
+ button.classList.add('selected');button.disabled=true;
+ document.getElementById('deckMessage').textContent=tr(`Ausgewählt: ${selectedCards.length} von ${count}` ,`اخترت ${selectedCards.length} من ${count}`);
+}
+function revealTarot(){
+ const count=Number(document.getElementById('tarotCount').value);
+ if(selectedCards.length!==count){alert(tr(`Bitte wähle noch ${count-selectedCards.length} Karte(n).`,`بعدك لازم تختار ${count-selectedCards.length} كرت.`));return}
+ document.getElementById('fan').innerHTML='';
+ document.getElementById('revealBtn').hidden=true;
+ document.getElementById('deckMessage').textContent=tr('Das Deck schließt sich. Deine ausgewählten Karten werden aufgedeckt.','الورق عم يرجع يتلمّ، وهلّق رح تنكشف كروتك.');
+ const positions=count===1?[tr('Deine Botschaft','رسالتك')]:count===3?[tr('Vergangenheit','الماضي'),tr('Gegenwart','الحاضر'),tr('Zukunft','المستقبل')]:[tr('Ausgangslage','الوضع الحالي'),tr('Herausforderung','التحدّي'),tr('Herz','القلب'),tr('Weg','الطريق'),tr('Rat','النصيحة')];
+ const q=document.getElementById('tarotQuestion').value.trim();
+ const result=document.getElementById('tarotResults');
+ result.innerHTML=`<h2>${tr('Deine persönliche Kartenlegung','قراءتك الخاصة')}</h2>${q?`<p>${tr('Deine Frage:','سؤالك:')} ${escapeHtml(q)}</p>`:''}<div class="tarotReveal"></div>`;
+ const reveal=result.querySelector('.tarotReveal');
+ selectedCards.forEach((card,i)=>{
+  const div=document.createElement('article');div.className='tarotFace';
+  const meaning=card.meaning;
+  div.innerHTML=`<div class="cardArt">${card.icon}</div><h3>${escapeHtml(card.name)}</h3><p class="muted">${positions[i]}</p><p>${escapeHtml(meaning)}</p>
+  <h3>${tr('Liebe und Gefühle','الحب والمشاعر')}</h3><p>${escapeHtml(tr('Achte auf Gegenseitigkeit. Deine Gefühle verdienen Respekt. Sprich ehrlich über deine Bedürfnisse und beobachte, ob Worte und Handlungen zusammenpassen.','انتبه للتبادل بالعلاقة. مشاعرك بتستاهل الاحترام. إحكي بصراحة عن احتياجاتك وشوف إذا الكلام بيتطابق مع الأفعال.'))}</p>
+  <h3>${tr('Beruf und Geld','الشغل والمال')}</h3><p>${escapeHtml(tr('Setze klare Prioritäten und prüfe praktische Möglichkeiten. Ein realistischer nächster Schritt ist hilfreicher als ein überstürztes Risiko.','رتّب أولوياتك وشوف شو الفرص العملية المتاحة. خطوة مدروسة أحسن من مخاطرة مستعجلة.'))}</p>
+  <h3>${tr('Familie und persönlicher Weg','العيلة وطريقك الشخصي')}</h3><p>${escapeHtml(tr('Achte auf deine Grenzen und nimm Unterstützung an, wenn du sie brauchst. Du darfst deinen eigenen Weg gehen und trotzdem verbunden bleiben.','حافظ على حدودك واقبل المساعدة وقت تحتاجها. فيك تمشي بطريقك وتضلّ قريب من الناس اللي بتحبّهم.'))}</p>
+  <h3>${tr('Dein Tipp','نصيحتك')}</h3><p>${escapeHtml(tr('Nimm dir heute einen konkreten Schritt vor. Schreibe auf, was du verändern kannst, und beginne dort.','حطّ ببالك خطوة واضحة لليوم. اكتب شو فيك تغيّر وبلّش من هونيك.'))}</p>`;
+  reveal.appendChild(div);
+ });
+ result.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
-// ---------------------------------------------
-// ORAKEL – VIELE UNTERSCHIEDLICHE BOTSCHAFTEN
-// ---------------------------------------------
-
-const oracle={
+/* Orakel mit vielfältigen Botschaften */
+const oracleTexts={
  love:[
- ["Du musst nicht um Zuneigung kämpfen. Achte darauf, ob Interesse freiwillig und beständig gezeigt wird.","مش لازم تحارب كرمال الحب. انتبه إذا الاهتمام جايي من القلب وباستمرار."],
- ["Eine neue Verbindung darf langsam wachsen. Lass Taten Vertrauen aufbauen.","العلاقة الجديدة فيا تكبر شوي شوي. خلّي الأفعال تبني الثقة."],
- ["Deine Gefühle verdienen einen ehrlichen Platz. Verschweige nicht, was dir wichtig ist.","مشاعرك بتستاهل تنسمع. ما تخبّي الأشياء المهمة إلك."],
- ["Liebe bedeutet nicht, dich selbst kleiner zu machen. Bleib bei deinen Werten.","الحب مش إنك تصغّر حالك. ضلّ متمسّك بقيمك."],
- ["Eine vergangene Enttäuschung muss nicht jede neue Begegnung bestimmen.","خيبة الماضي مش لازم تتحكّم بكل تعارف جديد."],
- ["Gegenseitigkeit ist wichtiger als ständige Ungewissheit.","التبادل والاهتمام المتبادل أهم من الحيرة الدائمة."]
- ],
- relationship:[
- ["Ein ruhiges Gespräch kann mehr klären als langes Schweigen.","حكي هادي ممكن يوضّح أكتر من سكوت طويل."],
- ["Prüfe, ob beide Verantwortung für die Beziehung übernehmen.","شوف إذا الطرفين عم يتحمّلوا مسؤولية العلاقة."],
- ["Eine Entschuldigung ist ein Anfang. Veränderung zeigt sich im Verhalten.","الاعتذار بداية، والتغيير بيبين بالأفعال."],
- ["Du darfst Grenzen setzen, auch wenn du jemanden liebst.","فيك تحط حدود حتى لو بتحب الشخص."],
- ["Nicht jede alte Verbindung muss wieder aufgenommen werden.","مش كل علاقة قديمة لازم ترجع."],
- ["Höre auf das, was regelmäßig geschieht, nicht nur auf einzelne Versprechen.","ركّز على التصرفات المتكررة، مش بس الوعود."]
+ "Du musst nicht um Zuneigung kämpfen. Eine gesunde Verbindung lässt Raum für Ehrlichkeit und gegenseitige Mühe.",
+ "Ein offenes Gespräch kann mehr klären als langes Grübeln. Sage, was du brauchst, ohne die andere Person zu kontrollieren.",
+ "Lass die Vergangenheit nicht allein über deine Zukunft entscheiden. Du darfst neue Erfahrungen zulassen.",
+ "Achte darauf, ob du dich in einer Verbindung sicher und respektiert fühlst. Deine Grenzen sind wichtig.",
+ "Manchmal beginnt Liebe damit, sich selbst nicht länger zu übergehen. Gib deinen Bedürfnissen einen Platz."
  ],
  future:[
- ["Dein nächster Schritt muss nicht groß sein. Er muss zu deiner Richtung passen.","خطوتك الجاية مش ضروري تكون كبيرة، المهم تكون مناسبة لطريقك."],
- ["Eine Veränderung beginnt oft mit einer Entscheidung, die du lange aufgeschoben hast.","التغيير أوقات بيبلّش بقرار مأجّله من زمان."],
- ["Bleibe offen für eine Möglichkeit, die anders aussieht als dein ursprünglicher Plan.","خليك منفتح على فرصة شكلها غير عن خطتك الأولى."],
- ["Geduld ist hilfreich, wenn du gleichzeitig aktiv bleibst.","الصبر بيفيد إذا ضلّيت عم تتحرّك بنفس الوقت."],
- ["Du kannst deinen Weg neu wählen, ohne deine bisherige Erfahrung zu verlieren.","فيك تختار طريق جديد من دون ما تخسر خبرتك القديمة."]
+ "Nicht jeder Schritt muss heute feststehen. Entscheide nur das, was du mit den vorhandenen Informationen verantworten kannst.",
+ "Eine neue Möglichkeit kann aus einer kleinen Veränderung entstehen. Bleib aufmerksam und beweglich.",
+ "Du kannst die Zukunft nicht vollständig kontrollieren, aber du kannst deine nächsten Schritte bewusst wählen.",
+ "Beende eine Aufgabe, die schon lange aufgeschoben wird. Klarheit entsteht oft durch Handeln.",
+ "Lass dich nicht von einem einzigen Rückschlag definieren. Passe deinen Plan an und gehe weiter."
  ],
  career:[
- ["Zeige deine Fähigkeiten durch konkrete Ergebnisse.","فرجي قدراتك من خلال شغل واضح ونتائج."],
- ["Eine Weiterbildung kann dir neue Möglichkeiten eröffnen.","التعلّم والتطوير ممكن يفتحولك فرص جديدة."],
- ["Arbeite nicht nur härter. Prüfe, ob deine Methode noch sinnvoll ist.","مش بس اشتغل أكتر. شوف إذا طريقتك بعدها مناسبة."],
- ["Eine klare Grenze schützt deine Energie im Arbeitsalltag.","الحدود الواضحة بتحمي طاقتك بالشغل."],
- ["Plane den nächsten Schritt, bevor du aus Frust alles aufgibst.","خطّط للخطوة الجاية قبل ما تترك كل شي من القهر."]
+ "Deine Fähigkeiten verdienen Sichtbarkeit. Zeige deine Arbeit und bitte um klares Feedback.",
+ "Eine gute Gelegenheit braucht Vorbereitung. Prüfe Bedingungen, Zeitaufwand und deine langfristigen Ziele.",
+ "Zusammenarbeit kann neue Türen öffnen. Suche Menschen, mit denen Vertrauen und Verlässlichkeit wachsen.",
+ "Setze Grenzen bei Aufgaben, die dauerhaft zu viel von dir verlangen.",
+ "Lernen ist kein Umweg. Eine neue Fähigkeit kann dir langfristig mehr Wahlmöglichkeiten geben."
  ],
  money:[
- ["Ein einfacher Überblick über deine Ausgaben kann viel Klarheit schaffen.","نظرة واضحة على مصاريفك ممكن تريحك وتوضّح الصورة."],
- ["Sicherheit wächst durch regelmäßige Entscheidungen, nicht durch Wunschdenken.","الأمان بيكبر بالقرارات المنتظمة، مش بالتمنّي."],
- ["Prüfe Angebote und Verpflichtungen sorgfältig, bevor du zustimmst.","دقّق بالعروض والالتزامات قبل ما توافق."],
- ["Ein kleines Sparziel kann ein guter Anfang sein.","هدف توفير صغير ممكن يكون بداية منيحة."],
- ["Verwechsle deinen persönlichen Wert nicht mit deinem Kontostand.","قيمتك كشخص مش مرتبطة برصيد حسابك."]
+ "Schaffe zuerst Überblick über Einnahmen, Ausgaben und Verpflichtungen. Klarheit ist die Grundlage guter Entscheidungen.",
+ "Vermeide Entscheidungen aus Druck oder Angst. Prüfe Zahlen und Bedingungen in Ruhe.",
+ "Kleine, regelmäßige Schritte können mehr bewirken als ein riskanter Sprung.",
+ "Unterscheide zwischen einem echten Bedürfnis und einem spontanen Wunsch.",
+ "Bitte bei finanziellen Fragen um fachkundige Hilfe, wenn die Entscheidung weitreichend ist."
  ],
  family:[
- ["Zuhören kann Spannungen lösen, ohne dass du jede Meinung übernehmen musst.","الاستماع ممكن يخفف التوتر من دون ما توافق على كل رأي."],
- ["Du darfst deine Familie lieben und trotzdem eigene Grenzen haben.","فيك تحب عيلتك ويكون عندك حدودك الخاصة."],
- ["Eine kleine Geste kann Nähe schaffen.","لفتة صغيرة ممكن تقرّب القلوب."],
- ["Alte Konflikte brauchen manchmal ein neues Gespräch und klare Regeln.","الخلافات القديمة أوقات بدها حكي جديد وحدود واضحة."]
+ "Zuhören bedeutet nicht, jeder Meinung zustimmen zu müssen. Respekt und Grenzen können zusammen bestehen.",
+ "Ein ruhiges Gespräch kann Missverständnisse lösen. Wähle einen passenden Moment.",
+ "Du darfst dich um andere kümmern, ohne deine eigene Kraft aufzubrauchen.",
+ "Gemeinsame Zeit muss nicht perfekt sein. Kleine Gesten können Nähe ausdrücken.",
+ "Nicht jede Familienfrage lässt sich sofort lösen. Beginne mit dem Teil, den du beeinflussen kannst."
  ],
  self:[
- ["Du musst nicht jeden Tag produktiv sein, um wertvoll zu sein.","مش لازم تكون منتج كل يوم حتى تكون إلك قيمة."],
- ["Vergleiche deinen Fortschritt mit deinem früheren Ich, nicht mit fremden Wegen.","قارن تقدمك بحالك قبل، مش بطريق غيرك."],
- ["Erlaube dir, deine Meinung zu ändern, wenn du dazugelernt hast.","اسمح لحالك تغيّر رأيك لما تتعلّم شي جديد."],
- ["Eine gesunde Grenze ist kein Zeichen von Egoismus.","الحد الصحي مش أنانية."],
- ["Deine Ruhe ist ebenfalls etwas, das du schützen darfst.","راحتك كمان شي لازم تحافظ عليه."]
+ "Behandle dich so geduldig, wie du einen guten Freund behandeln würdest.",
+ "Du musst nicht alles auf einmal verändern. Eine kleine Gewohnheit kann ein Anfang sein.",
+ "Erlaube dir, deine Meinung zu ändern, wenn du etwas Neues gelernt hast.",
+ "Schütze Zeit für Ruhe und Dinge, die dir Kraft geben.",
+ "Dein Wert hängt nicht davon ab, wie viel du an einem Tag schaffst."
  ]
 };
-const topicNames={love:["Liebe","الحب"],relationship:["Beziehung","العلاقة"],future:["Zukunft","المستقبل"],career:["Beruf","الشغل"],money:["Geld","المصاري"],family:["Familie","العيلة"],self:["Selbstentwicklung","تطوير الذات"]};
-function oracleReading(){
- const key=$("oracleTopic").value,m=pick(oracle[key]);
- result("oracleResult",(lang==="de"?"Deine Botschaft – "+topicNames[key][0]+"\n\n":"رسالتك – "+topicNames[key][1]+"\n\n")+m[lang==="de"?0:1]);
-}
-function oracleYesNo(){
- const a=lang==="de"
- ?["Ja – wenn du deine Entscheidung gut vorbereitet hast.","Nein – ein anderer Weg könnte besser zu dir passen.","Vielleicht – dir fehlen noch wichtige Informationen."]
- :["إيه – إذا حضرت قرارك منيح.","لأ – يمكن في طريق تاني أنسب إلك.","يمكن – بعد ناقصك معلومات مهمة."];
- result("yesNoResult",pick(a));
-}
-function pendulum(){
- if(!$("pendulumQuestion").value.trim()){result("pendulumResult",lang==="de"?"Bitte gib zuerst eine Frage ein.":"اكتب سؤالك بالأول.");return;}
- result("pendulumResult",pick(lang==="de"?["Ja ✨","Nein 🌙","Vielleicht 𓂀"]:["إيه ✨","لأ 🌙","يمكن 𓂀"]));
+const yesNo=[
+ ["Ja","Ein Ja kann möglich sein, wenn du mit Ruhe und Verantwortung handelst."],
+ ["Nein","Im Moment spricht mehr dafür, innezuhalten und die Situation neu zu prüfen."],
+ ["Vielleicht","Es fehlen noch Informationen. Warte nicht nur ab: Kläre, was du wissen musst."]
+];
+function drawOracle(){
+ const topic=document.getElementById('oracleTopic').value,type=document.getElementById('oracleType').value;
+ const arr=oracleTexts[topic];let text;
+ if(type==='yesno'){const v=yesNo[Math.floor(Math.random()*yesNo.length)];text=tr(v[0]+": "+v[1],({Ja:"إيه",Nein:"لأ",Vielleicht:"يمكن"}[v[0]])+": "+({Ja:"ممكن يكون الجواب إيه إذا تصرّفت بهدوء ومسؤولية.",Nein:"هلّق الأفضل توقف شوي وترجع تراجع الموضوع.",Vielleicht:"بعد في معلومات ناقصة. حاول تعرف شو لازمك قبل القرار."}[v[0]]));}
+ else{const msg=arr[Math.floor(Math.random()*arr.length)];text=tr(msg, "رسالتك إلك: "+msg);}
+ if(type==='advice')text=tr("Dein Rat: "+text,"نصيحتك: "+text);
+ const box=document.getElementById('oracleResult');box.hidden=false;box.textContent=text;
 }
 
-// ---------------------------------------------
-// NUMEROLOGIE
-// ---------------------------------------------
+/* Pendel */
+function askPendulum(){
+ const q=document.getElementById('pendulumQuestion').value.trim();
+ if(!q){alert(tr('Bitte gib zuerst eine Frage ein.','حط سؤالك بالأول.'));return}
+ const options=[
+ tr('JA – Betrachte es als Ermutigung, deine Möglichkeiten bewusst zu prüfen.','إيه – اعتبرها دفعة لتدرس خياراتك بهدوء.'),
+ tr('NEIN – Vielleicht ist eine Pause oder ein anderer Weg hilfreicher.','لأ – يمكن الاستراحة أو طريق تاني يكون أنسب.'),
+ tr('VIELLEICHT – Es fehlen Informationen. Kläre zuerst die offenen Punkte.','يمكن – بعد في شغلات مش واضحة. وضّحها قبل ما تقرّر.')
+ ];
+ const box=document.getElementById('pendulumResult');box.hidden=false;
+ box.textContent=tr('Deine Frage: ','سؤالك: ')+q+'\n\n'+options[Math.floor(Math.random()*3)]+'\n\n'+tr('Das Ergebnis ist zufällig und dient als spielerischer Denkanstoß.','النتيجة عشوائية، خُدها كفكرة للتفكير مش كقرار عنك.');
+}
 
-function digitReduce(n,master=true){
- while(n>9){
-  if(master&&[11,22,33].includes(n))return n;
-  n=String(n).split("").reduce((a,b)=>a+Number(b),0);
- }
+/* Numerologie */
+function digitReduce(n,keepMaster=true){
+ while(n>9&&!(keepMaster&&[11,22,33].includes(n)))n=String(n).split('').reduce((a,b)=>a+Number(b),0);
  return n;
 }
-const numText={
- de:{
-  1:"Unabhängigkeit, Initiative und Mut. Du kannst lernen, selbstbewusst zu beginnen, ohne alles allein tragen zu müssen.",
-  2:"Einfühlungsvermögen, Diplomatie und Partnerschaft. Achte darauf, Harmonie nicht durch Selbstverzicht zu erkaufen.",
-  3:"Kreativität, Ausdruck und Kommunikation. Gib deinen Ideen eine Form und teile sie mit anderen.",
-  4:"Struktur, Geduld und Verlässlichkeit. Baue Schritt für Schritt etwas auf und gönne dir Pausen.",
-  5:"Freiheit, Bewegung und Veränderung. Bleibe neugierig, aber achte auf Konsequenzen.",
-  6:"Fürsorge, Familie und Verantwortung. Unterstütze andere, ohne dich selbst zu vergessen.",
-  7:"Analyse, Erkenntnis und innere Suche. Zeit allein kann hilfreich sein, solange du dich nicht isolierst.",
-  8:"Organisation, Ehrgeiz und materielle Verantwortung. Verbinde Erfolg mit Fairness.",
-  9:"Mitgefühl, Großzügigkeit und Weitblick. Hilf anderen, ohne deine eigenen Grenzen aufzugeben.",
-  11:"Inspiration und Sensibilität. Deine Ideen brauchen Erdung und einen realistischen Alltag.",
-  22:"Große Vorhaben und praktische Umsetzung. Teile deine Vision in machbare Etappen.",
-  33:"Mitgefühl und Verantwortung. Fürsorge beginnt auch damit, gut für dich selbst zu sorgen."
- },
- ar:{
-  1:"الاستقلالية والمبادرة والشجاعة. فيك تبلّش بثقة من دون ما تحمل كل شي لحالك.",
-  2:"الإحساس بالناس والدبلوماسية والشراكة. ما تضحي بحالك بس كرمال ترضي الكل.",
-  3:"الإبداع والتعبير والتواصل. حوّل أفكارك لشي ملموس وشاركها مع غيرك.",
-  4:"النظام والصبر والالتزام. إبني خطوة خطوة وما تنسى ترتاح.",
-  5:"الحرية والحركة والتغيير. خليك فضولي بس انتبه للنتائج.",
-  6:"الاهتمام والعيلة والمسؤولية. ساعد غيرك من دون ما تنسى حالك.",
-  7:"التحليل والمعرفة والبحث الداخلي. وقت لحالك ممكن يفيدك بس ما تعزل حالك.",
-  8:"التنظيم والطموح والمسؤولية المادية. اربط النجاح بالعدل.",
-  9:"التعاطف والكرم والنظرة الواسعة. ساعد الناس مع الحفاظ على حدودك.",
-  11:"الإلهام والحساسية. أفكارك بدها أساس عملي.",
-  22:"الأهداف الكبيرة وتحويلها لواقع. قسّم رؤيتك لخطوات ممكنة.",
-  33:"التعاطف والمسؤولية. الاهتمام بالناس بيبلّش كمان بالاهتمام بحالك."
- }
+const numberMeanings={
+ 1:"Eigenständigkeit, Initiative und Mut. Deine Aufgabe kann darin liegen, selbst den ersten Schritt zu wagen, ohne andere zu übergehen.",
+ 2:"Einfühlung, Zusammenarbeit und Geduld. Stärke entsteht, wenn du deine Bedürfnisse ebenso ernst nimmst wie die der anderen.",
+ 3:"Ausdruck, Kreativität und Lebensfreude. Gib deinen Gedanken eine Stimme und bringe Ideen in eine konkrete Form.",
+ 4:"Struktur, Verlässlichkeit und Ausdauer. Baue Schritt für Schritt ein Fundament, das zu deinen Werten passt.",
+ 5:"Bewegung, Freiheit und Lernen. Veränderung kann dich bereichern, wenn du sie mit bewussten Entscheidungen verbindest.",
+ 6:"Fürsorge, Verantwortung und Harmonie. Achte darauf, dass du dich selbst nicht vergisst, während du für andere da bist.",
+ 7:"Nachdenken, Erkenntnis und innere Suche. Nimm dir Zeit für Fragen, aber verliere dich nicht im endlosen Grübeln.",
+ 8:"Umsetzung, Organisation und Umgang mit Verantwortung. Nutze Einfluss fair und behalte deine langfristigen Ziele im Blick.",
+ 9:"Mitgefühl, Abschluss und Weitblick. Du kannst Erfahrungen würdigen und loslassen, was nicht mehr zu deinem Weg gehört.",
+ 11:"Inspiration und Sensibilität. Verbinde deine Ideen mit Erdung und achte auf Erholung.",
+ 22:"Große Vorhaben brauchen praktische Schritte. Plane sorgfältig und teile Verantwortung.",
+ 33:"Mitgefühl und unterstützende Führung. Hilf anderen, ohne deine eigenen Grenzen aufzugeben."
 };
-function numerology(){
- const name=$("numName").value.trim(),birth=$("numBirth").value;
- if(!name||!birth){result("numResult",lang==="de"?"Bitte gib Name und Geburtsdatum ein.":"حط اسمك وتاريخ ميلادك.");return;}
- const d=birth.replaceAll("-","").split("").reduce((a,b)=>a+Number(b),0);
- const life=digitReduce(d);
- const latin=name.toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Z]/g,"");
- if(!latin){result("numResult",lang==="de"?"Für die Namenszahl bitte lateinische Buchstaben verwenden.":"لحساب رقم الاسم استعمل الحروف اللاتينية.");return;}
- const nameTotal=[...latin].reduce((a,c)=>a+c.charCodeAt(0)-64,0);
- const nameNo=digitReduce(nameTotal);
- result("numResult",lang==="de"
-  ?"DEINE LEBENSZAHL: "+life+"\n"+numText.de[life]+"\n\nDEINE NAMENSZAHL: "+nameNo+"\n"+numText.de[nameNo]+"\n\nDie Namenszahl wird hier mit dem lateinischen Alphabet berechnet. Numerologie ist ein symbolisches Deutungssystem."
-  :"رقم مسار حياتك: "+life+"\n"+numText.ar[life]+"\n\nرقم اسمك: "+nameNo+"\n"+numText.ar[nameNo]+"\n\nحساب رقم الاسم هون بيعتمد على الحروف اللاتينية. علم الأرقام نظام رمزي.");
-}
-
-// ---------------------------------------------
-// TRAUMSYMBOL-BIBLIOTHEK
-// ---------------------------------------------
-
-const dreamSymbols=[
-["wasser","Wasser","المي","Gefühle und innere Bewegung. Klares Wasser kann Ruhe ausdrücken, trübes Wasser Unsicherheit.","المي بترمز للمشاعر. المي الصافية ممكن تعني راحة والعكرة حيرة."],
-["meer","Meer","البحر","Das Meer steht oft für tiefe Gefühle, Sehnsucht und unbekannte Möglichkeiten.","البحر ممكن يرمز لمشاعر عميقة واشتياق وفرص مجهولة."],
-["regen","Regen","الشتي","Regen kann Entlastung, Trauer oder einen emotionalen Neubeginn darstellen.","الشتي ممكن يرمز للراحة بعد تعب أو للحزن أو لبداية عاطفية."],
-["flut","Überschwemmung","الفيضان","Eine Flut kann zeigen, dass Gefühle oder Aufgaben überwältigend wirken.","الفيضان ممكن يعكس مشاعر أو مسؤوليات أكبر من قدرتك."],
-["fliegen","Fliegen","الطيران","Fliegen kann Freiheit, Selbstvertrauen und den Wunsch nach Abstand symbolisieren.","الطيران ممكن يرمز للحرية والثقة والرغبة بالابتعاد."],
-["fallen","Fallen","الوقوع","Ein Falltraum kann Unsicherheit oder Kontrollverlust widerspiegeln.","الوقوع بالحلم ممكن يعكس عدم الأمان أو فقدان السيطرة."],
-["zähne","Zähne","الأسنان","Zähne können mit Selbstbild, Kommunikation und Veränderung verbunden sein.","الأسنان ممكن ترتبط بصورة الإنسان عن حاله والتواصل والتغيير."],
-["schlange","Schlange","الحيّة","Eine Schlange kann Wandlung, Vorsicht oder eine verborgene Sorge symbolisieren.","الحيّة ممكن ترمز للتغيير أو الحذر أو قلق مخبّى."],
-["haus","Haus","البيت","Ein Haus kann dein Inneres, Sicherheit und familiäre Themen darstellen.","البيت ممكن يرمز لعالمك الداخلي والأمان ومواضيع العيلة."],
-["zimmer","Zimmer","الغرفة","Ein einzelner Raum kann einen bestimmten Lebensbereich oder eine private Erinnerung spiegeln.","الغرفة ممكن ترمز لمجال معيّن من حياتك أو ذكرى خاصة."],
-["tür","Tür","الباب","Eine Tür kann eine Wahl, Grenze oder neue Möglichkeit symbolisieren.","الباب ممكن يرمز لخيار أو حدود أو فرصة جديدة."],
-["feuer","Feuer","النار","Feuer kann Leidenschaft, Wut, Energie oder den Wunsch nach Veränderung ausdrücken.","النار ممكن ترمز للشغف أو الغضب أو الطاقة أو التغيير."],
-["tod","Tod","الموت","Tod im Traum bedeutet nicht automatisch einen realen Todesfall. Er kann für Abschluss und Veränderung stehen.","الموت بالحلم مش معناته وفاة حقيقية. ممكن يرمز لنهاية مرحلة وتغيير."],
-["baby","Baby","البيبي","Ein Baby kann einen Neubeginn, eine Idee oder ein verletzliches Bedürfnis darstellen.","البيبي ممكن يرمز لبداية جديدة أو فكرة أو حاجة بدها اهتمام."],
-["hochzeit","Hochzeit","العرس","Eine Hochzeit kann Verbindung, Verpflichtung oder eine wichtige Lebensentscheidung symbolisieren.","العرس ممكن يرمز للارتباط أو المسؤولية أو قرار مهم."],
-["hund","Hund","الكلب","Ein Hund kann Loyalität, Freundschaft, Schutz oder Vertrauen darstellen.","الكلب ممكن يرمز للوفاء والصداقة والحماية والثقة."],
-["katze","Katze","البسّة","Eine Katze kann Unabhängigkeit, Sensibilität und persönliche Grenzen symbolisieren.","البسّة ممكن ترمز للاستقلالية والحساسية والحدود الشخصية."],
-["vogel","Vogel","العصفور","Ein Vogel kann Freiheit, Nachrichten und neue Perspektiven ausdrücken.","العصفور ممكن يرمز للحرية أو خبر جديد أو نظرة مختلفة."],
-["geld","Geld","المصاري","Geld kann mit Sicherheit, Selbstwert und Sorgen um Ressourcen verbunden sein.","المصاري ممكن ترتبط بالأمان وتقدير الذات والقلق المادي."],
-["reise","Reise","السفر","Eine Reise kann Entwicklung, Veränderung und einen neuen Lebensabschnitt spiegeln.","السفر ممكن يرمز للتطور والتغيير ومرحلة جديدة."],
-["auto","Auto","السيارة","Ein Auto kann deinen Lebensweg und dein Gefühl von Kontrolle darstellen.","السيارة ممكن ترمز لطريق حياتك وقديش حاسس إنك مسيطر."],
-["mutter","Mutter","الأم","Die Mutter kann Fürsorge, Herkunft, Schutz oder ungelöste Gefühle symbolisieren.","الأم ممكن ترمز للحنان والأصل والحماية ومشاعر بعدها معلّقة."],
-["vater","Vater","الأب","Der Vater kann Orientierung, Autorität, Schutz oder Erwartungen darstellen.","الأب ممكن يرمز للتوجيه والسلطة والحماية والتوقعات."],
-["ex","Ex-Partner","الحبيب السابق","Ein Ex im Traum kann Erinnerungen oder offene Gefühle spiegeln, nicht zwingend eine Rückkehr.","الشريك السابق بالحلم ممكن يعكس ذكريات أو مشاعر معلّقة، مش بالضرورة رجعة."],
-["spiegel","Spiegel","المراية","Ein Spiegel kann Selbstwahrnehmung, Identität und Selbstkritik darstellen.","المراية ممكن ترمز لصورتك عن حالك وهويتك وانتقادك لذاتك."],
-["wald","Wald","الغابة","Ein Wald kann Orientierungssuche, Wachstum oder das Gefühl des Unbekannten spiegeln.","الغابة ممكن ترمز للبحث عن طريق أو للنمو أو للمجهول."],
-["berg","Berg","الجبل","Ein Berg kann eine Herausforderung oder ein Ziel darstellen, das Ausdauer verlangt.","الجبل ممكن يرمز لتحدّي أو هدف بدّه صبر."],
-["schule","Schule","المدرسة","Eine Schule kann Lernen, Bewertung oder alte Unsicherheiten aktivieren.","المدرسة ممكن ترمز للتعلّم أو التقييم أو مخاوف قديمة."],
-["prüfung","Prüfung","الامتحان","Ein Prüfungstraum kann Leistungsdruck oder Angst vor Bewertung widerspiegeln.","الامتحان بالحلم ممكن يعكس ضغط أو خوف من حكم الناس."],
-["verfolgt","Verfolgung","الملاحقة","Verfolgt zu werden kann ein Thema spiegeln, dem du im Alltag ausweichst.","الملاحقة ممكن تعكس موضوع عم تحاول تهرب من مواجهته."],
-["dunkel","Dunkelheit","العتمة","Dunkelheit kann Unsicherheit, Unklarheit oder das noch Unbekannte darstellen.","العتمة ممكن ترمز للحيرة أو لشي بعده مش واضح."],
-["licht","Licht","النور","Licht kann Erkenntnis, Hoffnung oder eine neue Sichtweise symbolisieren.","النور ممكن يرمز للوضوح والأمل ونظرة جديدة."],
-["schlüssel","Schlüssel","المفتاح","A key can represent access, a solution or a decision you are ready to make.","المفتاح ممكن يرمز لحل أو فرصة أو قرار صرت جاهز تاخده."],
-["telefon","Telefon","التلفون","A phone can represent communication, waiting for contact or a need to be heard.","التلفون ممكن يرمز للتواصل أو انتظار اتصال أو رغبة إن حدا يسمعك."],
-["blut","Blut","الدم","Blood can symbolize vitality, family ties or emotional intensity.","الدم ممكن يرمز للحيوية أو روابط العيلة أو مشاعر قوية."],
-["schuhe","Schuhe","الكندرة","Shoes can represent your direction, role and readiness for a journey.","الكندرة ممكن ترمز لطريقك ودورك واستعدادك لمرحلة."],
-["treppe","Treppe","الدرج","Stairs can represent gradual progress or the effort needed to change perspective.","الدرج ممكن يرمز للتقدم التدريجي أو الجهد المطلوب للتغيير."],
-["flugzeug","Flugzeug","الطيارة","An aircraft can represent ambition, distance or a major transition.","الطيارة ممكن ترمز للطموح أو البعد أو انتقال كبير."],
-["meerjungfrau","Meerjungfrau","حورية البحر","A mythical sea figure can reflect imagination, longing and attraction to the unknown.","الشخصية الخيالية بالبحر ممكن تعكس الخيال والاشتياق والمجهول."],
-["blume","Blume","الزهرة","A flower can symbolize affection, beauty, growth and something needing care.","الزهرة ممكن ترمز للمحبة والجمال والنمو وشي بدّه اهتمام."],
-["baum","Baum","الشجرة","A tree can represent roots, family, stability and personal growth.","الشجرة ممكن ترمز للجذور والعيلة والاستقرار والنمو."]
-];
-function dreamReading(){
- const text=$("dreamText").value.toLowerCase().trim();
- if(!text){result("dreamResult",lang==="de"?"Beschreibe zuerst deinen Traum.":"اوصف حلمك بالأول.");return;}
- const matches=dreamSymbols.filter(s=>text.includes(s[0]));
- if(!matches.length){
-  result("dreamResult",lang==="de"?"Ich habe noch kein klares Symbol erkannt. Beschreibe weitere Einzelheiten, die Menschen, Orte und deine Gefühle im Traum.":"ما قدرت حدّد رمز واضح. زيد تفاصيل عن الأشخاص والأماكن وعن إحساسك بالحلم.");
-  return;
+function calculateNumerology(){
+ const value=document.getElementById('birthNumerology').value;
+ if(!value){alert(tr('Bitte gib dein Geburtsdatum ein.','حط تاريخ ميلادك بالأول.'));return}
+ const sum=digitReduce(value.replaceAll('-','').split('').reduce((a,b)=>a+Number(b),0));
+ const name=document.getElementById('numberName').value.trim();
+ let nameSum=0;
+ for(const ch of name.toUpperCase()){
+  if(ch>='A'&&ch<='Z')nameSum+=ch.charCodeAt(0)-64;
  }
- const output=matches.map(s=>(lang==="de"?s[1]+": "+s[3]:s[2]+": "+s[4])).join("\n\n");
- result("dreamResult",output+"\n\n"+(lang==="de"?"Achte auch darauf, wie du dich im Traum gefühlt hast. Deine persönliche Situation ist wichtiger als eine starre Symbolregel.":"انتبه كمان لشعورك بالحلم. وضعك الشخصي أهم من أي تفسير ثابت للرموز."));
+ const nameNumber=name?digitReduce(nameSum,false):null;
+ const box=document.getElementById('numerologyResult');box.hidden=false;
+ box.textContent=tr(`Deine Lebenszahl: ${sum}\n\n${numberMeanings[sum]}\n\n${name?`Deine Namenszahl (lateinische Buchstaben): ${nameNumber}. Sie kann symbolisch als Ausdruck deiner persönlichen Art gelesen werden.`:'Für eine Namenszahl kannst du zusätzlich deinen Namen in lateinischen Buchstaben eingeben.'}\n\nNumerologie ist ein symbolisches Deutungssystem und keine wissenschaftliche Persönlichkeitsmessung.`,`رقم درب حياتك: ${sum}\n\n${numberMeanings[sum]}\n\n${name?`رقم اسمك بالحروف اللاتينية: ${nameNumber}. ممكن تعتبره رمز لطريقتك بالتعبير عن حالك.`:'إذا بدك رقم الاسم، فيك تكتب اسمك بالحروف اللاتينية.'}\n\nعلم الأرقام طريقة رمزية للتأمل، مش قياس علمي للشخصية.`);
 }
 
-// ---------------------------------------------
-// STERNZEICHEN
-// ---------------------------------------------
+/* Traumdeutung */
+const dreamData=[
+ ["Wasser","Gefühle, Anpassung und innere Bewegung. Klares Wasser kann für Ruhe stehen; trübes Wasser für Unklarheit."],
+ ["Meer","Weite Gefühle und das Unbekannte. Achte darauf, ob du dich getragen oder überwältigt fühlst."],
+ ["Fliegen","Freiheit, Abstand oder der Wunsch, Grenzen zu überwinden."],
+ ["Fallen","Unsicherheit oder das Gefühl, Kontrolle zu verlieren. Frage dich, wo du mehr Halt brauchst."],
+ ["Zähne","Veränderung, Selbstbild oder Sorge um die eigene Wirkung. Der Traum muss keine Vorhersage sein."],
+ ["Schlange","Wandlung, Vorsicht oder eine Situation, die du genauer betrachten möchtest."],
+ ["Hund","Treue, Freundschaft und Schutz. Die Stimmung des Tieres ist wichtig."],
+ ["Katze","Unabhängigkeit, Intuition und persönliche Grenzen."],
+ ["Haus","Das eigene Innenleben oder verschiedene Lebensbereiche. Räume können unterschiedliche Themen symbolisieren."],
+ ["Tür","Eine Entscheidung oder neue Möglichkeit. Ist die Tür offen, verschlossen oder schwer zu öffnen?"],
+ ["Wald","Suche, Orientierung und das Unbekannte. Ein Weg im Wald kann für den nächsten Schritt stehen."],
+ ["Weg","Lebensrichtung und Entscheidungen. Beachte, ob du den Weg kennst oder dich verirrst."],
+ ["Feuer","Starke Energie, Ärger, Leidenschaft oder Erneuerung. Der Zusammenhang entscheidet."],
+ ["Regen","Entlastung, Traurigkeit oder Reinigung. Achte auf deine Gefühle im Traum."],
+ ["Tod","Oft ein Bild für Abschluss und Veränderung, nicht für einen tatsächlichen Todesfall."],
+ ["Baby","Ein neuer Gedanke, ein Projekt oder ein verletzlicher Teil, der Fürsorge braucht."],
+ ["Kind","Erinnerungen, Neugier und Bedürfnisse aus früheren Lebensphasen."],
+ ["Prüfung","Leistungsdruck, Selbstzweifel oder der Wunsch, vorbereitet zu sein."],
+ ["Flucht","Ein Thema, dem du ausweichst, oder ein Bedürfnis nach Sicherheit."],
+ ["Verfolgung","Stress oder ein ungelöstes Thema, das Aufmerksamkeit verlangt."],
+ ["Flugzeug","Große Pläne, Übergänge und der Wunsch nach einem weiteren Horizont."],
+ ["Auto","Eigenständigkeit und das Gefühl, das eigene Leben zu steuern."],
+ ["Schlüssel","Zugang, Lösung oder eine neue Erkenntnis."],
+ ["Geld","Sicherheit, Selbstwert oder Sorgen um Ressourcen."],
+ ["Gold","Wert, Anerkennung oder etwas, das du als kostbar empfindest."],
+ ["Schuhe","Der eigene Standpunkt und die Art, wie du deinen Weg gehst."],
+ ["Brücke","Übergang, Verbindung und Versöhnung zwischen zwei Lebensphasen."],
+ ["Berg","Eine Herausforderung, Ausdauer und ein Ziel, das Anstrengung braucht."],
+ ["Mond","Intuition, wechselnde Gefühle und Dinge, die noch nicht ganz sichtbar sind."],
+ ["Sonne","Wärme, Klarheit, Lebensfreude und das Bedürfnis, gesehen zu werden."],
+ ["Spiegel","Selbstbild und die Frage, wie du dich selbst wahrnimmst."],
+ ["Zug","Entwicklung, Zeitplanung und das Gefühl, mit einer Veränderung Schritt zu halten."],
+ ["Fluss","Zeit, Veränderung und das Loslassen von Dingen, die sich nicht festhalten lassen."],
+ ["Vogel","Nachrichten, Freiheit oder der Wunsch nach einem leichteren Blick auf die Situation."],
+ ["Blut","Lebenskraft, Verletzlichkeit oder starke Gefühle. Der Kontext ist entscheidend."]
+];
+function renderDreamSymbols(){
+ const box=document.getElementById('dreamSymbols');if(!box)return;
+ box.innerHTML=dreamData.map((d,i)=>`<button class="tile" onclick="chooseDream(${i})"><span class="symbol">☾</span>${d[0]}</button>`).join('');
+}
+function chooseDream(i){
+ document.getElementById('dreamInput').value=dreamData[i][0];
+ interpretDream();
+}
+function interpretDream(){
+ const input=document.getElementById('dreamInput').value.trim();
+ if(!input){alert(tr('Bitte beschreibe deinen Traum oder wähle ein Symbol.','وصف حلمك أو اختار رمز من المجموعة.'));return}
+ const found=dreamData.filter(d=>input.toLowerCase().includes(d[0].toLowerCase()));
+ let text=found.length?found.map(d=>d[0]+": "+d[1]).join("\n\n"):
+ tr("In deiner Beschreibung wurde kein bestimmtes Symbol aus der Sammlung erkannt. Achte auf den Ort, die beteiligten Menschen, deine Gefühle und darauf, was sich im Traum verändert hat. Diese Details können dir helfen, eine persönliche Bedeutung zu finden.","ما تعرّفنا على رمز محدد من المجموعة. ركّز على المكان والناس اللي كانوا بالحلم وشعورك وشو تغيّر خلاله. هالتفاصيل ممكن تساعدك تفهم المعنى بالنسبة إلك.");
+ const box=document.getElementById('dreamResult');box.hidden=false;
+ box.textContent=text+"\n\n"+tr("Frage zur Selbstreflexion: Welche Situation in deinem jetzigen Leben fühlt sich ähnlich an?","سؤال إلك: في شي بحياتك هلّق بيشبه الشعور اللي عشته بالحلم؟");
+}
+renderDreamSymbols();
 
+/* Sternzeichen */
 const signs=[
-{de:"Widder",ar:"الحمل",dates:"21. März – 19. April",start:[3,21],end:[4,19],symbol:"♈",traits:["Mut, Initiative und direkte Kommunikation.","Du kannst schnell handeln und brauchst manchmal Geduld.","In der Liebe brauchst du Ehrlichkeit und Lebendigkeit.","Beruflich helfen dir Eigeninitiative und klare Ziele."],arabic:["الشجاعة والمبادرة والتواصل المباشر.","بتتحرّك بسرعة وأوقات بدك شوية صبر.","بالحب بدك الصراحة والحيوية.","بالشغل المبادرة والأهداف الواضحة بيفيدوك."]},
-{de:"Stier",ar:"الثور",dates:"20. April – 20. Mai",start:[4,20],end:[5,20],symbol:"♉",traits:["Beständigkeit, Genuss und praktische Stärke.","Du schätzt Sicherheit und brauchst Zeit für Veränderungen.","In der Liebe zählen Loyalität und Verlässlichkeit.","Beruflich helfen dir Ausdauer und sorgfältige Planung."],arabic:["الثبات والاستمتاع والقوة العملية.","بتحب الأمان وبدك وقت للتغيير.","بالحب الوفاء والالتزام مهمّين.","بالشغل الصبر والتخطيط بيساعدوك."]},
-{de:"Zwillinge",ar:"الجوزاء",dates:"21. Mai – 20. Juni",start:[5,21],end:[6,20],symbol:"♊",traits:["Neugier, Kommunikation und Vielseitigkeit.","Du brauchst geistige Bewegung und Austausch.","In der Liebe ist Gespräch und Humor wichtig.","Beruflich liegen dir Lernen, Kontakte und Ideen."],arabic:["الفضول والتواصل والتنوع.","بدك حركة فكرية وحوار.","بالحب الحكي والضحك مهمّين.","بالشغل التعلّم والعلاقات والأفكار بيفيدوك."]},
-{de:"Krebs",ar:"السرطان",dates:"21. Juni – 22. Juli",start:[6,21],end:[7,22],symbol:"♋",traits:["Fürsorge, Erinnerung und emotionale Tiefe.","Du brauchst Geborgenheit und klare emotionale Grenzen.","In der Liebe zählen Vertrauen und Wärme.","Beruflich helfen dir Menschenkenntnis und Beharrlichkeit."],arabic:["الحنان والذكريات وعمق المشاعر.","بدك أمان وحدود عاطفية واضحة.","بالحب الثقة والدفا مهمّين.","بالشغل فهم الناس والمثابرة بيفيدوك."]},
-{de:"Löwe",ar:"الأسد",dates:"23. Juli – 22. August",start:[7,23],end:[8,22],symbol:"♌",traits:["Kreativität, Wärme und Ausdruckskraft.","Du möchtest dich zeigen und wertgeschätzt werden.","In der Liebe brauchst du Zuneigung und Respekt.","Beruflich kannst du Verantwortung und Inspiration verbinden."],arabic:["الإبداع والدفا والحضور القوي.","بتحب تبيّن قدراتك وتحس بالتقدير.","بالحب بدك حنية واحترام.","بالشغل فيك تجمع بين المسؤولية والإلهام."]},
-{de:"Jungfrau",ar:"العذراء",dates:"23. August – 22. September",start:[8,23],end:[9,22],symbol:"♍",traits:["Sorgfalt, Analyse und praktische Unterstützung.","Du erkennst Details, solltest aber nicht zu streng mit dir sein.","In der Liebe zählen Zuverlässigkeit und kleine Gesten.","Beruflich helfen dir Struktur und Genauigkeit."],arabic:["الدقة والتحليل والمساعدة العملية.","بتنتبه للتفاصيل بس ما تقسَ على حالك.","بالحب الالتزام والتفاصيل الصغيرة مهمّين.","بالشغل النظام والدقة بيساعدوك."]},
-{de:"Waage",ar:"الميزان",dates:"23. September – 22. Oktober",start:[9,23],end:[10,22],symbol:"♎",traits:["Harmonie, Fairness und Partnerschaft.","Du suchst Ausgleich und solltest Entscheidungen nicht endlos vertagen.","In der Liebe zählen Respekt und Gleichgewicht.","Beruflich helfen dir Kooperation und Diplomatie."],arabic:["الانسجام والعدل والشراكة.","بتحب التوازن بس ما تأجّل قراراتك كتير.","بالحب الاحترام والتوازن مهمّين.","بالشغل التعاون والدبلوماسية بيفيدوك."]},
-{de:"Skorpion",ar:"العقرب",dates:"23. Oktober – 21. November",start:[10,23],end:[11,21],symbol:"♏",traits:["Intensität, Tiefe und Entschlossenheit.","Du möchtest Vertrauen und klare Wahrheiten.","In der Liebe brauchst du emotionale Ehrlichkeit.","Beruflich helfen dir Fokus und strategisches Denken."],arabic:["العمق والقوة والإصرار.","بدك ثقة وحقيقة واضحة.","بالحب الصراحة العاطفية مهمة.","بالشغل التركيز والتفكير الاستراتيجي بيفيدوك."]},
-{de:"Schütze",ar:"القوس",dates:"22. November – 21. Dezember",start:[11,22],end:[12,21],symbol:"♐",traits:["Freiheit, Entdeckung und Optimismus.","Du brauchst Entwicklung und solltest Versprechen realistisch halten.","In der Liebe sind Offenheit und Freiraum wichtig.","Beruflich inspirieren dich Lernen und neue Horizonte."],arabic:["الحرية والاكتشاف والتفاؤل.","بدك تطوّر حالك وخلي وعودك واقعية.","بالحب الصراحة والمساحة مهمّين.","بالشغل التعلّم والآفاق الجديدة بيلهموك."]},
-{de:"Steinbock",ar:"الجدي",dates:"22. Dezember – 19. Januar",start:[12,22],end:[1,19],symbol:"♑",traits:["Disziplin, Ausdauer und Verantwortung.","Du baust lieber langsam und dauerhaft auf.","In der Liebe zählen Verlässlichkeit und Respekt.","Beruflich helfen dir Planung und langfristige Ziele."],arabic:["الانضباط والصبر والمسؤولية.","بتفضّل تبني الأمور شوي شوي وبثبات.","بالحب الالتزام والاحترام مهمّين.","بالشغل التخطيط والأهداف الطويلة بيفيدوك."]},
-{de:"Wassermann",ar:"الدلو",dates:"20. Januar – 18. Februar",start:[1,20],end:[2,18],symbol:"♒",traits:["Unabhängigkeit, Ideen und Originalität.","Du brauchst Freiraum und Menschen, die deine Eigenart respektieren.","In der Liebe sind Freundschaft und Offenheit wichtig.","Beruflich inspirieren dich neue Methoden."],arabic:["الاستقلالية والأفكار والتميّز.","بدك مساحة وناس بتحترم اختلافك.","بالحب الصداقة والصراحة مهمّين.","بالشغل الطرق الجديدة بتلهمك."]},
-{de:"Fische",ar:"الحوت",dates:"19. Februar – 20. März",start:[2,19],end:[3,20],symbol:"♓",traits:["Mitgefühl, Fantasie und Sensibilität.","Du nimmst viel wahr und brauchst gesunde Grenzen.","In der Liebe zählen Verständnis und emotionale Sicherheit.","Beruflich helfen dir Kreativität und Empathie."],arabic:["التعاطف والخيال والحساسية.","بتحس بأمور كتيرة وبدك حدود صحية.","بالحب التفهّم والأمان العاطفي مهمّين.","بالشغل الإبداع والتعاطف بيساعدوك."]}
+ {name:"Steinbock",ar:"الجدي",from:[12,22],to:[1,19],symbol:"♑",element:"Erde",traits:"Ausdauernd, verantwortungsbewusst und zielorientiert. Du schätzt Verlässlichkeit und möchtest etwas Dauerhaftes aufbauen.",love:"In Beziehungen zählen Vertrauen, Taten und gemeinsame Ziele. Zeige Gefühle, statt alles allein tragen zu wollen.",career:"Planung und Geduld sind Stärken. Achte darauf, Pausen nicht als Schwäche zu betrachten."},
+ {name:"Wassermann",ar:"الدلو",from:[1,20],to:[2,18],symbol:"♒",element:"Luft",traits:"Unabhängig, ideenreich und offen für neue Perspektiven. Du brauchst geistigen Freiraum.",love:"Freundschaft und ehrliche Gespräche sind wichtig. Nähe und Freiheit dürfen gemeinsam bestehen.",career:"Neue Ideen und Teamarbeit können dich inspirieren. Bringe Visionen in machbare Schritte."},
+ {name:"Fische",ar:"الحوت",from:[2,19],to:[3,20],symbol:"♓",element:"Wasser",traits:"Einfühlsam, fantasievoll und sensibel. Du nimmst Stimmungen oft stark wahr.",love:"Mitgefühl ist wertvoll. Achte auf klare Grenzen und darauf, dass Fürsorge gegenseitig ist.",career:"Kreative und unterstützende Aufgaben können passen. Sorge für Struktur, damit Ideen wachsen."},
+ {name:"Widder",ar:"الحمل",from:[3,21],to:[4,19],symbol:"♈",element:"Feuer",traits:"Direkt, tatkräftig und mutig. Du beginnst gern und brauchst Herausforderungen.",love:"Offenheit und Begeisterung beleben Beziehungen. Höre zu, bevor du vorschnell reagierst.",career:"Initiative ist eine Stärke. Plane wichtige Schritte, statt nur dem ersten Impuls zu folgen."},
+ {name:"Stier",ar:"الثور",from:[4,20],to:[5,20],symbol:"♉",element:"Erde",traits:"Beständig, sinnlich und loyal. Sicherheit und Vertrauen sind dir wichtig.",love:"Du schätzt Verlässlichkeit und Nähe. Sprich über Veränderungen, statt dich aus Unsicherheit festzuklammern.",career:"Ausdauer und praktische Fähigkeiten helfen dir. Bleib offen für sinnvolle Anpassungen."},
+ {name:"Zwillinge",ar:"الجوزاء",from:[5,21],to:[6,20],symbol:"♊",element:"Luft",traits:"Neugierig, kommunikativ und vielseitig. Austausch und Abwechslung geben dir Energie.",love:"Gespräche und Humor verbinden. Zeige auch dann Präsenz, wenn ein Thema schwierig wird.",career:"Lernen und Vernetzen liegen dir. Bündele deine Aufmerksamkeit auf wenige wichtige Ziele."},
+ {name:"Krebs",ar:"السرطان",from:[6,21],to:[7,22],symbol:"♋",element:"Wasser",traits:"Fürsorglich, intuitiv und verbunden mit Familie und Zuhause.",love:"Geborgenheit und Vertrauen sind zentral. Teile deine Wünsche, ohne zu erwarten, dass andere sie erraten.",career:"Ein unterstützendes Umfeld stärkt dich. Schütze deine Grenzen und erkenne deine Leistung an."},
+ {name:"Löwe",ar:"الأسد",from:[7,23],to:[8,22],symbol:"♌",element:"Feuer",traits:"Warmherzig, kreativ und großzügig. Du möchtest mit deinem Herzen handeln.",love:"Wertschätzung und Loyalität sind wichtig. Lass auch der anderen Person Raum zu glänzen.",career:"Kreativität und Führung können dich auszeichnen. Nimm konstruktive Rückmeldungen an."},
+ {name:"Jungfrau",ar:"العذراء",from:[8,23],to:[9,22],symbol:"♍",element:"Erde",traits:"Aufmerksam, analytisch und hilfsbereit. Du erkennst oft Details, die andere übersehen.",love:"Verlässlichkeit zeigt sich in kleinen Gesten. Sei nicht zu streng mit dir oder anderen.",career:"Organisation und Genauigkeit helfen dir. Perfektion muss nicht jeden Fortschritt aufhalten."},
+ {name:"Waage",ar:"الميزان",from:[9,23],to:[10,22],symbol:"♎",element:"Luft",traits:"Diplomatisch, ästhetisch und auf Ausgleich bedacht. Fairness ist dir wichtig.",love:"Gegenseitigkeit und respektvolle Gespräche schaffen Nähe. Verliere deine eigenen Wünsche nicht aus dem Blick.",career:"Kooperation und Vermittlung sind Stärken. Triff Entscheidungen, auch wenn nicht alle zufrieden sein können."},
+ {name:"Skorpion",ar:"العقرب",from:[10,23],to:[11,21],symbol:"♏",element:"Wasser",traits:"Intensiv, entschlossen und aufmerksam. Du suchst Tiefe und Ehrlichkeit.",love:"Vertrauen wächst durch Offenheit. Vermeide Tests und sprich Unsicherheiten direkt an.",career:"Konzentration und Ausdauer helfen bei komplexen Aufgaben. Teile Verantwortung, wenn es sinnvoll ist."},
+ {name:"Schütze",ar:"القوس",from:[11,22],to:[12,21],symbol:"♐",element:"Feuer",traits:"Optimistisch, wissbegierig und freiheitsliebend. Du suchst Sinn und neue Horizonte.",love:"Gemeinsame Erlebnisse und Offenheit beleben Beziehungen. Verlässlichkeit bleibt trotzdem wichtig.",career:"Weiterbildung und neue Perspektiven motivieren dich. Prüfe Details, bevor du dich festlegst."}
 ];
-function signIndex(month,day){
- for(let i=0;i<signs.length;i++){
-  const s=signs[i],afterStart=month>s.start[0]||(month===s.start[0]&&day>=s.start[1]);
-  const beforeEnd=month<s.end[0]||(month===s.end[0]&&day<=s.end[1]);
-  if(s.start[0]>s.end[0]){
-   if(afterStart||beforeEnd)return i;
-  }else if(afterStart&&beforeEnd)return i;
- }
- return 0;
-}
-function renderSigns(){
- const root=$("signGrid");root.innerHTML="";
- signs.forEach(s=>{
-  const div=document.createElement("div");div.className="tile";
-  const h=document.createElement("h3");h.textContent=s.symbol+" "+(lang==="de"?s.de:s.ar);
-  const p=document.createElement("p");p.textContent=s.dates;
-  div.append(h,p);root.appendChild(div);
+function signFor(date){
+ const m=date.getMonth()+1,d=date.getDate();
+ return signs.find(s=>{
+  const [fm,fd]=s.from,[tm,td]=s.to;
+  if(fm>tm)return (m>fm||(m===fm&&d>=fd))||(m<tm||(m===tm&&d<=td));
+  return (m>fm||(m===fm&&d>=fd))&&(m<tm||(m===tm&&d<=td));
  });
 }
-function showAstrology(){
- const v=$("astroBirth").value;
- if(!v){result("astroResult",lang==="de"?"Bitte gib deinen Geburtstag ein.":"حط تاريخ ميلادك.");return;}
- const d=new Date(v+"T12:00:00");if(isNaN(d.getTime()))return;
- const s=signs[signIndex(d.getMonth()+1,d.getDate())];
- const traits=lang==="de"?s.traits:s.arabic;
- result("astroResult",(lang==="de"?"Dein Sternzeichen: ":"برجك: ")+(lang==="de"?s.de:s.ar)+"\n"+s.dates+"\n\n"+traits.join("\n\n"));
+function renderZodiac(){
+ const box=document.getElementById('zodiacGrid');if(!box)return;
+ box.innerHTML=signs.map((s,i)=>`<button class="tile" onclick="showSign(${i})"><span class="symbol">${s.symbol}</span>${tr(s.name,s.ar)}<div class="muted">${signDates(s)}</div></button>`).join('');
 }
+function signDates(s){return `${String(s.from[1]).padStart(2,'0')}.${String(s.from[0]).padStart(2,'0')} – ${String(s.to[1]).padStart(2,'0')}.${String(s.to[0]).padStart(2,'0')}`}
+function showSign(i){
+ const s=signs[i],box=document.getElementById('zodiacResult');box.hidden=false;
+ box.innerHTML=`<h3>${s.symbol} ${tr(s.name,s.ar)}</h3><p>${tr(s.traits,s.traits)}</p><h3>${tr('Liebe und Partnerschaft','الحب والعلاقات')}</h3><p>${s.love}</p><h3>${tr('Beruf und Alltag','الشغل والحياة اليومية')}</h3><p>${s.career}</p><p class="muted">${tr('Zeitraum:','الفترة:')} ${signDates(s)}</p>`;
+}
+function findZodiac(){
+ const v=document.getElementById('zodiacBirth').value;
+ if(!v){alert(tr('Bitte gib dein Geburtsdatum ein.','حط تاريخ ميلادك بالأول.'));return}
+ const s=signFor(new Date(v+'T12:00:00'));showSign(signs.indexOf(s));
+}
+renderZodiac();
 
-// ---------------------------------------------
-// 2027 – MONATLICHE PROGNOSE PRO STERNZEICHEN
-// ---------------------------------------------
-
+/* 2027 – Monatsimpulse für alle Zeichen */
 const months=[
-["Januar","كانون الثاني"],["Februar","شباط"],["März","آذار"],["April","نيسان"],
-["Mai","أيار"],["Juni","حزيران"],["Juli","تموز"],["August","آب"],
-["September","أيلول"],["Oktober","تشرين الأول"],["November","تشرين الثاني"],["Dezember","كانون الأول"]
+ ["Januar","Ein ruhiger Start hilft dir, Prioritäten zu setzen und Vorhaben realistisch zu planen."],
+ ["Februar","Gespräche und Begegnungen können neue Perspektiven eröffnen. Höre aufmerksam zu."],
+ ["März","Ein guter Monat, um Gewohnheiten zu prüfen und einen kleinen Neuanfang zu wagen."],
+ ["April","Achte auf Ausgleich zwischen Verpflichtungen und persönlichen Bedürfnissen."],
+ ["Mai","Praktische Entscheidungen und Geduld können Stabilität in deine Pläne bringen."],
+ ["Juni","Kontakte und Zusammenarbeit rücken in den Mittelpunkt. Kläre Erwartungen frühzeitig."],
+ ["Juli","Gib Gefühlen Raum und nimm dir Zeit für Familie, Nähe und Erholung."],
+ ["August","Zeige deine Fähigkeiten und erkenne an, was du bereits erreicht hast."],
+ ["September","Ordnung und Planung helfen dir, offene Aufgaben Schritt für Schritt abzuschließen."],
+ ["Oktober","Beziehungen profitieren von Fairness, klaren Grenzen und ehrlichen Gesprächen."],
+ ["November","Innere Klarheit kann wachsen, wenn du dir Zeit für Rückblick und Neuordnung nimmst."],
+ ["Dezember","Würdige deine Entwicklung und wähle bewusst, was du ins nächste Jahr mitnehmen möchtest."]
 ];
-const monthThemes=[
-["Ordnung und neue Prioritäten","ترتيب الأولويات والبدايات"],
-["Nähe und ehrliche Gespräche","القرب والحكي الصريح"],
-["Mut zu einer neuen Idee","الشجاعة لفكرة جديدة"],
-["Grenzen und Selbstfürsorge","الحدود والاهتمام بحالك"],
-["Kontakte und Kommunikation","العلاقات والتواصل"],
-["Verantwortung und Ausgleich","المسؤولية والتوازن"],
-["Freude und Erholung","الفرح والراحة"],
-["Selbstvertrauen und Klarheit","الثقة بالنفس والوضوح"],
-["Planung und praktische Schritte","التخطيط والخطوات العملية"],
-["Beziehungen und Entscheidungen","العلاقات والقرارات"],
-["Loslassen und Neuordnung","التخلّي وإعادة الترتيب"],
-["Rückblick und Abschluss","مراجعة السنة وإنهاء المراحل"]
-];
-const areaAdvice={
- de:[
-  ["Liebe","Zeige Interesse, aber achte auf Gegenseitigkeit und Respekt."],
-  ["Verhalten","Beobachte deine Reaktionen und gib dir Zeit, bevor du urteilst."],
-  ["Beruf","Setze ein erreichbares Ziel und teile es in konkrete Schritte."],
-  ["Geld","Prüfe Einnahmen, Ausgaben und Verpflichtungen sorgfältig."],
-  ["Familie","Höre zu, kommuniziere klar und achte auf gesunde Grenzen."],
-  ["Persönliche Entwicklung","Wähle eine Gewohnheit, die du nachhaltig verbessern möchtest."]
- ],
- ar:[
-  ["الحب","فرجي اهتمامك بس انتبه يكون الاهتمام متبادل وفي احترام."],
-  ["التصرفات","راقب ردّات فعلك وخد وقتك قبل ما تحكم."],
-  ["الشغل","حط هدف ممكن وقطّعه لخطوات واضحة."],
-  ["المصاري","راجع دخلك ومصاريفك والتزاماتك منيح."],
-  ["العيلة","اسمع واحكي بوضوح وحافظ على حدود صحية."],
-  ["تطوير الذات","اختار عادة وحدة واشتغل على تحسينها باستمرار."]
- ]
-};
-const signYear={
- de:[
- "Deine direkte Art kann Türen öffnen. Achte darauf, andere mitzunehmen.",
- "Geduld und Beständigkeit helfen dir, deine Ziele zu festigen.",
- "Deine Neugier bringt Chancen, wenn du dich nicht verzettelst.",
- "Deine Sensibilität ist wertvoll, wenn du sie mit klaren Grenzen verbindest.",
- "Deine Ausstrahlung hilft dir, Verantwortung zu übernehmen und sichtbar zu werden.",
- "Dein Blick für Details hilft, solange du Perfektion nicht verlangst.",
- "Dein Sinn für Ausgleich hilft Beziehungen, aber Entscheidungen brauchen Klarheit.",
- "Deine Entschlossenheit kann Veränderungen tragen, wenn du Vertrauen zulässt.",
- "Dein Optimismus hilft dir, neue Möglichkeiten realistisch zu erkunden.",
- "Deine Ausdauer stärkt langfristige Vorhaben; plane auch Erholung ein.",
- "Deine Originalität bringt Ideen, die praktische Umsetzung brauchen.",
- "Dein Mitgefühl ist eine Stärke, wenn du deine eigenen Bedürfnisse beachtest."
- ],
- ar:[
- "صراحتك ومبادرتك ممكن يفتحوا فرص. حاول تاخد غيرك معك.",
- "الصبر والثبات بيساعدوك تقوّي أهدافك.",
- "فضولك بيفتح فرص إذا ما تشتّت حالك.",
- "حساسيتك مهمة إذا ربطتها بحدود واضحة.",
- "حضورك بيساعدك تتحمّل مسؤولية وتبيّن قدراتك.",
- "انتباهك للتفاصيل بيفيدك بس ما تطلب الكمال من حالك.",
- "حبك للتوازن بيساعد العلاقات بس القرارات بدها وضوح.",
- "إصرارك بيساعدك بالتغيير إذا سمحت للثقة تدخل حياتك.",
- "تفاؤلك بيساعدك تكتشف فرص جديدة بواقعية.",
- "صبرك بقوّي مشاريعك الطويلة، وما تنسى الراحة.",
- "أفكارك المميزة بدها تنفيذ عملي.",
- "تعاطفك نقطة قوة إذا انتبهت لاحتياجاتك كمان."
- ]
-};
-function yearReading(){
- const v=$("yearBirth").value;
- if(!v){result("yearResult",lang==="de"?"Bitte gib zuerst dein Geburtsdatum ein.":"حط تاريخ ميلادك بالأول.");return;}
- const d=new Date(v+"T12:00:00");
- if(isNaN(d.getTime())||d>new Date()){result("yearResult",lang==="de"?"Bitte gib ein gültiges Geburtsdatum ein.":"حط تاريخ ميلاد صحيح.");return;}
- const sIndex=signIndex(d.getMonth()+1,d.getDate()),s=signs[sIndex];
- const root=$("yearResult");root.innerHTML="";
- const title=document.createElement("h3");
- title.textContent=(lang==="de"?"Dein Sternzeichen für 2027: ":"برجك لسنة ٢٠٢٧: ")+(lang==="de"?s.de:s.ar)+" "+s.symbol;
- root.appendChild(title);
- const intro=document.createElement("p");
- intro.textContent=(lang==="de"?signYear.de[sIndex]:signYear.ar[sIndex])+
- (lang==="de"?" Diese Vorschau ist eine astrologisch-symbolische Orientierung.":" هالتوقعات قراءة فلكية رمزية.");
- root.appendChild(intro);
+function makeYear(){
+ const v=document.getElementById('yearBirth').value;
+ if(!v){alert(tr('Bitte gib zuerst deinen Geburtstag ein.','حط تاريخ ميلادك بالأول.'));return}
+ const s=signFor(new Date(v+'T12:00:00'));
+ const box=document.getElementById('yearResult');box.hidden=false;
+ let html=`<div class="result"><h2>${tr('Dein Sternzeichen für 2027:','برجك لسنة ٢٠٢٧:')} ${tr(s.name,s.ar)} ${s.symbol}</h2><p>${tr(s.traits,s.traits)}</p><p>${tr('Die folgenden Monatsimpulse sind symbolische Anregungen. Sie beschreiben keine sicheren Ereignisse.','النصايح الشهرية رمزية للتفكير، وما بتعني إنو الأحداث مضمونة تصير.')}</p></div>`;
  months.forEach((m,i)=>{
-  const box=document.createElement("article");box.className="month";
-  const h=document.createElement("h3");h.textContent=lang==="de"?m[0]:m[1];
-  const theme=document.createElement("p");theme.textContent=(lang==="de"?"Monatsthema: ":"موضوع الشهر: ")+monthThemes[i][lang==="de"?0:1];
-  box.append(h,theme);
-  const list=lang==="de"?areaAdvice.de:areaAdvice.ar;
-  list.forEach((item,j)=>{
-   const p=document.createElement("p");
-   p.textContent=item[0]+": "+item[1];
-   box.appendChild(p);
-  });
-  const signNote=document.createElement("p");
-  signNote.textContent=lang==="de"
-   ?"Dein Sternzeichen-Impuls: "+signYear.de[sIndex]
-   :"رسالة برجك: "+signYear.ar[sIndex];
-  box.appendChild(signNote);
-  root.appendChild(box);
+  const signTone=tr(s.traits,s.traits);
+  html+=`<div class="panel"><h3>${tr(m[0],["كانون التاني","شباط","آذار","نيسان","أيار","حزيران","تموز","آب","أيلول","تشرين الأول","تشرين التاني","كانون الأول"][i])} 2027</h3>
+  <p>${tr(m[1],["بداية هادية بتساعدك ترتّب أولوياتك وتحط خطط واقعية.","الحكي واللقاءات ممكن يفتحوا قدامك وجهات نظر جديدة. اسمع منيح.","وقت مناسب تراجع عاداتك وتبلّش خطوة جديدة صغيرة.","انتبه للتوازن بين مسؤولياتك واحتياجاتك الشخصية.","القرارات العملية والصبر ممكن يعطوك استقرار بخططك.","العلاقات والتعاون بيكونوا مهمّين. وضّح توقعاتك من الأول.","اعطي مشاعرك وقت واهتم بالعيلة والقرب والراحة.","فرجي قدراتك وقدّر كل شي حققته لهلّق.","التنظيم بيساعدك تخلّص الأمور العالقة خطوة خطوة.","العلاقات بتستفيد من العدل والحدود الواضحة والحكي الصريح.","ممكن تزيد وضوحك الداخلي إذا خصصت وقت للمراجعة والترتيب.","قدّر تطورك واختار شو بتحب تاخد معك للسنة الجديدة."][i])}</p>
+  <p><b>${tr('Liebe und Beziehungen','الحب والعلاقات')}:</b> ${s.love}</p>
+  <p><b>${tr('Verhalten und persönliche Entwicklung','التصرف والتطور الشخصي')}:</b> ${tr('Handle bewusst und gib dir Zeit, bevor du aus einem starken Gefühl heraus entscheidest.','تصرّف بوعي وخد وقتك قبل ما تقرر تحت تأثير مشاعر قوية.')}</p>
+  <p><b>${tr('Beruf und Geld','الشغل والمال')}:</b> ${s.career} ${tr('Prüfe finanzielle Entscheidungen sorgfältig.','راجع قراراتك المالية منيح.')}</p>
+  <p><b>${tr('Familie und Wohlbefinden','العيلة والراحة')}:</b> ${tr('Pflege wichtige Beziehungen und plane bewusst Zeit für Erholung ein.','اهتم بعلاقاتك المهمة وخلي وقت للراحة.')}</p>
+  </div>`;
  });
- const note=document.createElement("p");note.className="small";
- note.textContent=lang==="de"
-  ?"Hinweis: Astrologie ist keine wissenschaftlich gesicherte Methode. Diese Texte sind allgemeine symbolische Impulse und keine Garantie für persönliche Ereignisse."
-  :"ملاحظة: التنجيم مش طريقة علمية مثبتة. هالنصوص إرشادات رمزية عامة ومش ضمان لأحداث شخصية.";
- root.appendChild(note);root.classList.add("show");
+ box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});
 }
-
-// ---------------------------------------------
-// INITIALISIERUNG
-// ---------------------------------------------
-
-renderSigns();
-shuffleDeck();
 </script>
 </body>
 </html>
