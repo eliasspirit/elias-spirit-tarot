@@ -1,349 +1,378 @@
 
-<!DOCTYPE html>
-<html lang="de">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ELIAS SPIRIT – Das orientalische Orakel</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+const $ = id => document.getElementById(id);
+let selectedSymbols = [];
+let cupTurned = false;
+let tarotSelection = [];
+let tarotCards = [];
 
-:root{
- --gold:#d8b46a;--lightgold:#f3dfae;--dark:#080706;
- --panel:#17110d;--muted:#c0ad91;--line:#8c6637;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;color:#f5ead7;background:
- radial-gradient(ellipse at 50% 0%,#3b2515 0%,#17100b 40%,#070605 100%);
- font-family:Montserrat,sans-serif;
-}
-body:before{
- content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
- background-image:radial-gradient(#d7b16b22 1px,transparent 1px);
- background-size:32px 32px;
-}
-header,main,footer{position:relative;z-index:1}
-header{
- min-height:600px;padding:100px 20px 85px;text-align:center;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:linear-gradient(#08070666,#080706bb),
- radial-gradient(ellipse at center,#56371e,#140d09 65%,#080706);
- border-bottom:1px solid #b78c4955;
-}
-.top{
- position:absolute;top:20px;left:5%;right:5%;
- display:flex;justify-content:space-between;align-items:center;
-}
-.brand{font-size:12px;letter-spacing:4px;color:var(--gold)}
-h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif}
-.logo{font-size:clamp(54px,10vw,100px);letter-spacing:9px;color:var(--lightgold);margin:8px 0;text-shadow:0 0 35px #d4a84e55}
-.ornament{color:var(--gold);letter-spacing:12px;font-size:23px}
-.tagline{font:30px "Cormorant Garamond",serif;color:var(--lightgold)}
-.intro{max-width:680px;color:#c9b99d;font-size:14px;line-height:2}
-button{font-family:Montserrat,sans-serif}
-.gold{
- border:1px solid var(--gold);background:linear-gradient(130deg,#98703b,#f2d89a,#ad8040);
- color:#17100a;padding:13px 22px;letter-spacing:1.5px;text-transform:uppercase;
- font-size:11px;font-weight:600;cursor:pointer;transition:.25s;
-}
-.gold:hover{filter:brightness(1.2);transform:translateY(-2px)}
-.outline{border:1px solid var(--line);background:transparent;color:var(--lightgold);padding:11px 17px;cursor:pointer}
-select,input,textarea{
- width:100%;padding:13px;background:#100c09;border:1px solid #92703f;
- color:#f5ead7;border-radius:2px;font:inherit;
-}
-select{max-width:100%}
-main{max-width:1200px;margin:auto;padding:35px 20px 80px}
-.welcome,.section,.panel{
- background:linear-gradient(140deg,#21170f,#100c09);
- border:1px solid #9a713b66;
-}
-.welcome{max-width:760px;margin:0 auto 60px;padding:25px;text-align:center}
-.welcome h2,.section-title h2{color:var(--lightgold);font-size:36px;font-weight:500;margin:0}
-.welcome p,.section-title p{color:var(--muted);font-size:13px;line-height:1.8}
-.name-row{display:flex;gap:10px;max-width:440px;margin:15px auto}
-.section-title{text-align:center;margin:65px 0 30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.service{
- background:linear-gradient(145deg,#21170f,#100c09);
- border:1px solid #8e693c77;min-height:205px;padding:25px 20px;
- text-align:center;cursor:pointer;transition:.3s;
-}
-.service:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 12px 30px #0008}
-.service .symbol{font-size:36px;color:var(--gold)}
-.service h3{font-size:27px;color:var(--lightgold);margin:8px 0}
-.service p{font-size:12px;line-height:1.8;color:var(--muted)}
-.panel{display:none;margin:30px 0;padding:clamp(18px,4vw,38px)}
-.panel.active{display:block;animation:fade .45s}
-@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.panel h2{text-align:center;color:var(--lightgold);font-size:38px;font-weight:500;margin:0 0 10px}
-.lead{max-width:760px;margin:0 auto 25px;text-align:center;color:var(--muted);font-size:13px;line-height:1.9}
-.field{max-width:680px;margin:15px auto}
-.field label{display:block;color:var(--gold);font-size:11px;letter-spacing:1px;margin-bottom:8px}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:20px 0}
-.result{display:none;background:linear-gradient(135deg,#26190e,#100c09);border:1px solid #c39b57;padding:24px;margin-top:24px}
-.result.show{display:block;animation:fade .5s}
-.result h3{font:30px "Cormorant Garamond",serif;color:var(--lightgold);margin:0 0 12px}
-.result h4{font:23px "Cormorant Garamond",serif;color:var(--gold);margin:22px 0 5px}
-.result p{font-size:13px;line-height:2;color:#e5d7c1}
-.result .small{font-size:11px;color:var(--muted)}
-/* Kaffeetasse */
-.coffee-stage{
- position:relative;min-height:430px;overflow:hidden;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- background:radial-gradient(ellipse,#55351e,#21140c 52%,#0d0907);
- border:1px solid #8c6637;padding:25px;
-}
-.cup-wrap{position:relative;width:min(330px,90vw);height:260px;display:flex;align-items:center;justify-content:center}
-.cup-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 22px 17px #000b);transition:transform 1.2s}
-.cup-svg.turned{transform:rotate(180deg)}
-.cup-caption{font:25px "Cormorant Garamond",serif;color:var(--lightgold);margin-top:5px}
-.symbol-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:20px 0}
-.symbol-choice{background:#100c09;border:1px solid #826037;color:#ead8b6;padding:14px 8px;cursor:pointer;font-size:12px}
-.symbol-choice span{display:block;font-size:30px;margin-bottom:8px}
-.symbol-choice.selected{border-color:#f1d28d;background:#4a321d;box-shadow:0 0 15px #d6ad5c44}
-.tarot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:11px;margin:25px 0}
-.tarot-card{
- min-height:145px;border:1px solid #c49a51;
- background:repeating-linear-gradient(45deg,#21160f,#21160f 5px,#302013 5px,#302013 10px);
- color:var(--gold);cursor:pointer;padding:9px;text-align:center;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
-}
-.tarot-card .back{font-size:43px}
-.tarot-card small{font-size:10px;color:#e9d4ad;margin-top:7px}
-.tarot-card.chosen{background:#684825;border-color:#ffe0a0}
-.tarot-card.revealed{background:linear-gradient(145deg,#483018,#1a100a)}
-footer{text-align:center;padding:35px;color:#a38b67;border-top:1px solid #8c663766;font-size:11px;letter-spacing:3px}
-[dir=rtl]{text-align:right}
-[dir=rtl] .section-title,[dir=rtl] .panel h2,[dir=rtl] .lead{text-align:center}
-@media(max-width:600px){.top{left:15px;right:15px}.brand{font-size:9px;letter-spacing:2px}.logo{letter-spacing:4px}.name-row{flex-direction:column}.tagline{font-size:25px}}
-</style>
-</head>
-<body>
-<header>
- <div class="top">
-  <div class="brand">✦ ELIAS SPIRIT ✦</div>
-  <select id="language" style="width:auto">
-   <option value="de">Deutsch</option>
-   <option value="lb">العربية اللبنانية</option>
-  </select>
- </div>
- <div class="ornament">✧ ❈ ✦ ❈ ✧</div>
- <div class="logo">ELIAS SPIRIT</div>
- <div class="tagline" data-de="Wo die Zeichen ihre Geschichten erzählen" data-lb="وين الرموز بتحكي حكاياتها">Wo die Zeichen ihre Geschichten erzählen</div>
- <p class="intro" data-de="Willkommen in einer geheimnisvollen Welt orientalischer Kaffeekunst, alter Symbole und besonderer Kartenlegungen. Entdecke die Zeichen des Kaffees, die Sprache der Karten und die verborgenen Geschichten deiner Träume." data-lb="أهلا فيك بعالم مليان أسرار القهوة الشرقية والرموز القديمة وقراءات الورق. اكتشف إشارات الفنجان ومعاني الورق والحكايات المخبّاية بأحلامك.">Willkommen in einer geheimnisvollen Welt orientalischer Kaffeekunst, alter Symbole und besonderer Kartenlegungen. Entdecke die Zeichen des Kaffees, die Sprache der Karten und die verborgenen Geschichten deiner Träume.</p>
- <button class="gold" onclick="document.getElementById('angebote').scrollIntoView()" data-de="Die Welt betreten" data-lb="فوت على العالم">Die Welt betreten</button>
-</header>
-
-<main>
- <div class="welcome">
-  <h2 data-de="Dein persönlicher Moment" data-lb="لحظتك الخاصة">Dein persönlicher Moment</h2>
-  <p data-de="Gib deinen Namen ein und beginne deine persönliche Entdeckungsreise." data-lb="حط اسمك وبلّش رحلتك الخاصة بالاكتشاف.">Gib deinen Namen ein und beginne deine persönliche Entdeckungsreise.</p>
-  <div class="name-row">
-   <input id="visitor" placeholder="Dein Name">
-   <button class="gold" onclick="welcome()" data-de="Willkommen" data-lb="أهلا فيك">Willkommen</button>
-  </div>
-  <p id="hello"></p>
- </div>
-
- <div class="section-title" id="angebote">
-  <div class="ornament">✧ ✦ ✧</div>
-  <h2 data-de="Die Welt der Deutungen" data-lb="عالم التفسيرات">Die Welt der Deutungen</h2>
-  <p data-de="Wähle deinen Weg. Jede Tür führt zu einer anderen Geschichte." data-lb="اختار طريقك. كل باب بياخدك على حكاية مختلفة.">Wähle deinen Weg. Jede Tür führt zu einer anderen Geschichte.</p>
- </div>
-
- <div class="grid">
-  <div class="service" onclick="openPanel('coffee')"><div class="symbol">☕</div><h3 data-de="Kaffeesatzlesen" data-lb="قراءة الفنجان">Kaffeesatzlesen</h3><p data-de="Orientalische Tassenlesung mit sichtbaren Zeichen, Symbolen und ausführlichen Deutungen." data-lb="قراءة فنجان شرقية مع رموز واضحة وتفسيرات مفصّلة.">Orientalische Tassenlesung mit sichtbaren Zeichen, Symbolen und ausführlichen Deutungen.</p><button class="outline" data-de="Fokus öffnen" data-lb="افتح الفنجان">Fokus öffnen</button></div>
-  <div class="service" onclick="openPanel('tarot')"><div class="symbol">✧</div><h3 data-de="Tarot – 78 Karten" data-lb="التاروت – ٧٨ ورقة">Tarot – 78 Karten</h3><p data-de="Große und Kleine Arkana, verschiedene Legungen und individuelle Kartenbotschaften." data-lb="الأركانا الكبرى والصغرى وقراءات مختلفة ورسائل خاصة لكل ورقة.">Große und Kleine Arkana, verschiedene Legungen und individuelle Kartenbotschaften.</p><button class="outline" data-de="Tarot öffnen" data-lb="افتح التاروت">Tarot öffnen</button></div>
-  <div class="service" onclick="openPanel('oracle')"><div class="symbol">❖</div><h3 data-de="Das Orakel" data-lb="الأوراكل">Das Orakel</h3><p data-de="Liebe, Gefühle, Gedanken, Sehnsucht, Begegnungen und neue Wege." data-lb="حب ومشاعر وأفكار واشتياق ولقاءات وطرق جديدة.">Liebe, Gefühle, Gedanken, Sehnsucht, Begegnungen und neue Wege.</p><button class="outline" data-de="Orakel öffnen" data-lb="افتح الأوراكل">Orakel öffnen</button></div>
-  <div class="service" onclick="openPanel('pendulum')"><div class="symbol">◈</div><h3 data-de="Das Pendel" data-lb="البندول">Das Pendel</h3><p data-de="Eine Frage, eine symbolische Antwort und eine ausführliche Erklärung." data-lb="سؤال وجواب رمزي مع تفسير مفصّل.">Eine Frage, eine symbolische Antwort und eine ausführliche Erklärung.</p><button class="outline" data-de="Pendel öffnen" data-lb="افتح البندول">Pendel öffnen</button></div>
-  <div class="service" onclick="openPanel('numbers')"><div class="symbol">✺</div><h3 data-de="Numerologie" data-lb="علم الأرقام">Numerologie</h3><p data-de="Lebenszahl, persönliche Zahl und ihre symbolische Bedeutung." data-lb="رقم مسار الحياة ورقمك الشخصي ومعانيهن.">Lebenszahl, persönliche Zahl und ihre symbolische Bedeutung.</p><button class="outline" data-de="Zahlen entdecken" data-lb="اكتشف الأرقام">Zahlen entdecken</button></div>
-  <div class="service" onclick="openPanel('dream')"><div class="symbol">☾</div><h3 data-de="Traumdeutung" data-lb="تفسير الأحلام">Traumdeutung</h3><p data-de="Symbole, Orte, Begegnungen und die verschiedenen Ebenen deiner Träume." data-lb="رموز وأماكن ولقاءات ومعاني مختلفة لأحلامك.">Symbole, Orte, Begegnungen und die verschiedenen Ebenen deiner Träume.</p><button class="outline" data-de="Träume öffnen" data-lb="افتح الأحلام">Träume öffnen</button></div>
- </div>
-
- <section class="panel" id="coffee">
-  <h2 data-de="Das Geheimnis im Kaffeesatz" data-lb="سرّ تفل القهوة">Das Geheimnis im Kaffeesatz</h2>
-  <p class="lead" data-de="Betrachte deine Tasse aufmerksam. Die dunklen Ablagerungen formen Bilder und Zeichen. Drehe die Tasse, entdecke die Muster und wähle die Symbole aus, die du erkennst. Jedes Zeichen erhält eine eigene ausführliche Deutung." data-lb="تطلّع على فنجانك منيح. رواسب القهوة بتعمل أشكال وإشارات. اقلب الفنجان واكتشف الرسومات واختار الرموز اللي شايفها. كل رمز إلو تفسيره الخاص والمفصّل.">Betrachte deine Tasse aufmerksam. Die dunklen Ablagerungen formen Bilder und Zeichen. Drehe die Tasse, entdecke die Muster und wähle die Symbole aus, die du erkennst. Jedes Zeichen erhält eine eigene ausführliche Deutung.</p>
-  <div class="coffee-stage">
-   <div class="cup-wrap">
-    <svg id="cup" class="cup-svg" viewBox="0 0 360 260" role="img" aria-label="Orientalische Kaffeetasse mit Kaffeesatz">
-     <defs>
-      <linearGradient id="porcelain" x1="0" x2="1">
-       <stop offset="0" stop-color="#4c3320"/><stop offset=".2" stop-color="#c5a16b"/>
-       <stop offset=".48" stop-color="#49301e"/><stop offset=".8" stop-color="#b68e57"/>
-       <stop offset="1" stop-color="#302014"/>
-      </linearGradient>
-      <radialGradient id="coffee">
-       <stop offset="0" stop-color="#130905"/><stop offset=".65" stop-color="#251307"/><stop offset="1" stop-color="#6b421d"/>
-      </radialGradient>
-      <clipPath id="insideClip"><ellipse cx="160" cy="72" rx="103" ry="35"/></clipPath>
-     </defs>
-     <!-- Unterteller -->
-     <ellipse cx="168" cy="216" rx="145" ry="25" fill="#17100b" stroke="#d0aa67" stroke-width="5"/>
-     <ellipse cx="168" cy="216" rx="112" ry="15" fill="none" stroke="#a57a42" stroke-width="2"/>
-     <path d="M75 216 Q168 239 261 216" fill="none" stroke="#d8b46a" stroke-width="2"/>
-     <!-- Henkel -->
-     <path d="M257 87 C340 57 350 164 260 155" fill="none" stroke="#c6a06a" stroke-width="19"/>
-     <path d="M257 87 C326 69 330 145 260 155" fill="none" stroke="#332114" stroke-width="10"/>
-     <!-- Körper -->
-     <path d="M54 68 Q48 183 103 196 Q164 218 222 196 Q274 178 267 68Z" fill="url(#porcelain)" stroke="#d9b66f" stroke-width="5"/>
-     <path d="M62 112 Q160 143 260 112" fill="none" stroke="#d8b46a" stroke-width="3"/>
-     <path d="M76 151 Q162 177 247 151" fill="none" stroke="#d8b46a" stroke-width="2"/>
-     <!-- Tassenöffnung -->
-     <ellipse cx="160" cy="70" rx="111" ry="41" fill="#d1ad71" stroke="#f0d79f" stroke-width="4"/>
-     <ellipse cx="160" cy="70" rx="102" ry="34" fill="url(#coffee)" stroke="#261508" stroke-width="3"/>
-     <!-- Kaffeesatz-Spuren -->
-     <g clip-path="url(#insideClip)" fill="#080402">
-      <path d="M66 51 Q88 37 102 59 L113 72 97 91 78 79Z"/>
-      <path d="M120 43 Q136 57 128 72 L144 91 153 72 143 50Z"/>
-      <path d="M175 42 Q193 49 188 68 L205 83 220 65 204 45Z"/>
-      <path d="M225 55 Q245 44 257 64 L245 89 226 80Z"/>
-      <path d="M88 79 Q105 69 117 85 L110 105 88 98Z"/>
-      <path d="M151 81 Q164 65 179 82 L176 104 153 105Z"/>
-      <path d="M196 82 Q215 69 228 88 L215 105 196 101Z"/>
-      <path d="M105 48 Q120 37 127 48" fill="none" stroke="#bd8b4b" stroke-width="3"/>
-      <path d="M162 46 Q173 33 185 48" fill="none" stroke="#bd8b4b" stroke-width="3"/>
-     </g>
-     <!-- erkennbare Symbole in der Tasse -->
-     <g fill="#e1bd79" font-family="serif" text-anchor="middle">
-      <text x="100" y="71" font-size="21">☾</text>
-      <text x="164" y="70" font-size="23">♡</text>
-      <text x="221" y="74" font-size="20">✦</text>
-     </g>
-     <path d="M54 69 Q160 109 267 69" fill="none" stroke="#f1d9a2" stroke-width="4"/>
-     <path d="M84 178 Q160 200 237 178" fill="none" stroke="#e0b96f" stroke-width="2"/>
-    </svg>
-   </div>
-   <div class="cup-caption" data-de="Deine orientalische Kaffeetasse" data-lb="فنجان قهوتك الشرقية">Deine orientalische Kaffeetasse</div>
-  </div>
-  <div class="actions">
-   <button class="gold" onclick="turnCup()" data-de="Tasse umdrehen" data-lb="اقلب الفنجان">Tasse umdrehen</button>
-   <button class="outline" onclick="resetCup()" data-de="Neu beginnen" data-lb="بلّش من جديد">Neu beginnen</button>
-  </div>
-  <p class="lead" data-de="Wähle jetzt die Zeichen, die du im Kaffeesatz erkennst. Du kannst bis zu drei Symbole auswählen." data-lb="هلّق اختار الرموز اللي شايفها بتفل القهوة. فيك تختار لحد تلات رموز.">Wähle jetzt die Zeichen, die du im Kaffeesatz erkennst. Du kannst bis zu drei Symbole auswählen.</p>
-  <div class="symbol-grid" id="coffeeSymbols"></div>
-  <div class="field"><label data-de="Welcher Lebensbereich interessiert dich besonders?" data-lb="أي جانب من حياتك بهمّك أكتر؟">Welcher Lebensbereich interessiert dich besonders?</label>
-   <select id="coffeeTopic">
-    <option value="all" data-de="Gesamte Lebenssituation" data-lb="حياتي بشكل عام">Gesamte Lebenssituation</option>
-    <option value="love" data-de="Liebe und Partnerschaft" data-lb="الحب والعلاقة">Liebe und Partnerschaft</option>
-    <option value="ex" data-de="Ex-Partner und Vergangenheit" data-lb="الشريك السابق والماضي">Ex-Partner und Vergangenheit</option>
-    <option value="marriage" data-de="Ehe und Zukunft" data-lb="الزواج والمستقبل">Ehe und Zukunft</option>
-    <option value="money" data-de="Geld und Wohlstand" data-lb="المصاري والرزقة">Geld und Wohlstand</option>
-    <option value="work" data-de="Beruf und Erfolg" data-lb="الشغل والنجاح">Beruf und Erfolg</option>
-    <option value="family" data-de="Familie und Zuhause" data-lb="العيلة والبيت">Familie und Zuhause</option>
-    <option value="travel" data-de="Reise und Veränderung" data-lb="السفر والتغيير">Reise und Veränderung</option>
-   </select>
-  </div>
-  <div class="actions"><button class="gold" onclick="readCoffee()" data-de="Meine Tasse ausführlich deuten" data-lb="فسّرلي الفنجان بالتفصيل">Meine Tasse ausführlich deuten</button></div>
-  <div class="result" id="coffeeResult"></div>
- </section>
-
- <section class="panel" id="tarot">
-  <h2 data-de="Die große Tarotbibliothek" data-lb="مكتبة التاروت الكبيرة">Die große Tarotbibliothek</h2>
-  <p class="lead" data-de="78 Karten. Jede Karte besitzt ihre eigene Geschichte, ihre aufrechte und umgekehrte Bedeutung sowie eigene Botschaften für Liebe, Beziehungen, Beruf und persönliche Entwicklung. Wähle eine Karte oder drei Karten für eine ausführlichere Legung." data-lb="٧٨ ورقة. كل ورقة إلها حكايتها ومعناها إذا طالعة مستقيمة أو مقلوبة، ورسائل خاصة للحب والعلاقات والشغل والتطوّر الشخصي. اختار ورقة أو تلات ورقات لقراءة أوسع.">78 Karten. Jede Karte besitzt ihre eigene Geschichte, ihre aufrechte und umgekehrte Bedeutung sowie eigene Botschaften für Liebe, Beziehungen, Beruf und persönliche Entwicklung. Wähle eine Karte oder drei Karten für eine ausführlichere Legung.</p>
-  <div class="field"><label data-de="Dein Lebensbereich" data-lb="الموضوع اللي بدك تقراه">Dein Lebensbereich</label>
-   <select id="tarotTopic">
-    <option value="general" data-de="Allgemeine Lebenslegung" data-lb="قراءة عامة">Allgemeine Lebenslegung</option>
-    <option value="love" data-de="Liebe und Beziehung" data-lb="الحب والعلاقة">Liebe und Beziehung</option>
-    <option value="ex" data-de="Ex-Partner und Gefühle" data-lb="الشريك السابق والمشاعر">Ex-Partner und Gefühle</option>
-    <option value="work" data-de="Beruf und Geld" data-lb="الشغل والمصاري">Beruf und Geld</option>
-    <option value="future" data-de="Zukunft und Veränderung" data-lb="المستقبل والتغيير">Zukunft und Veränderung</option>
-   </select>
-  </div>
-  <div class="field"><label data-de="Art der Legung" data-lb="نوع القراءة">Art der Legung</label>
-   <select id="tarotCount">
-    <option value="1" data-de="Eine Karte – persönliche Botschaft" data-lb="ورقة وحدة – رسالة خاصة">Eine Karte – persönliche Botschaft</option>
-    <option value="3" data-de="Drei Karten – Vergangenheit, Gegenwart, Zukunft" data-lb="تلات ورقات – الماضي والحاضر والمستقبل">Drei Karten – Vergangenheit, Gegenwart, Zukunft</option>
-   </select>
-  </div>
-  <div class="actions"><button class="gold" onclick="shuffleTarot()" data-de="78 Karten mischen" data-lb="اخلط الـ٧٨ ورقة">78 Karten mischen</button></div>
-  <div class="tarot-grid" id="tarotDeck"></div>
-  <div class="result" id="tarotResult"></div>
- </section>
-
- <section class="panel" id="oracle">
-  <h2 data-de="Das Orakel der verborgenen Botschaften" data-lb="أوراكل الرسائل المخفية">Das Orakel der verborgenen Botschaften</h2>
-  <p class="lead" data-de="Jede Orakelfrage öffnet einen anderen Themenraum. Wähle, was dich beschäftigt, und erhalte eine eigenständige Botschaft." data-lb="كل سؤال بالأوراكل بيفتح موضوع مختلف. اختار شو شاغل بالك وخد رسالة خاصة فيه.">Jede Orakelfrage öffnet einen anderen Themenraum. Wähle, was dich beschäftigt, und erhalte eine eigenständige Botschaft.</p>
-  <div class="field"><label data-de="Dein Thema" data-lb="موضوعك">Dein Thema</label><select id="oracleTopic">
-   <option value="love">Liebe und Nähe</option><option value="feelings">Gefühle einer Person</option><option value="thoughts">Gedanken und Absichten</option><option value="reunion">Wiedersehen und Rückkehr</option><option value="career">Berufliche Chancen</option><option value="inner">Innere Entwicklung</option>
-  </select></div>
-  <div class="actions"><button class="gold" onclick="drawOracle()" data-de="Meine Botschaft ziehen" data-lb="اسحب رسالتي">Meine Botschaft ziehen</button></div>
-  <div class="result" id="oracleResult"></div>
- </section>
-
- <section class="panel" id="pendulum">
-  <h2 data-de="Das goldene Pendel" data-lb="البندول الذهبي">Das goldene Pendel</h2>
-  <p class="lead" data-de="Formuliere eine klare Frage. Das Pendel gibt dir eine symbolische Antwort mit einer eigenen Erläuterung." data-lb="اسأل سؤال واضح. البندول بيعطيك جواب رمزي ومعه تفسير خاص.">Formuliere eine klare Frage. Das Pendel gibt dir eine symbolische Antwort mit einer eigenen Erläuterung.</p>
-  <div class="field"><label data-de="Deine Frage" data-lb="سؤالك">Deine Frage</label><input id="pendulumQuestion" placeholder="Was möchtest du wissen?"></div>
-  <div style="font-size:85px;text-align:center;color:var(--gold);padding:20px" id="pendulumIcon">◈</div>
-  <div class="actions"><button class="gold" onclick="askPendulum()" data-de="Pendel befragen" data-lb="اسأل البندول">Pendel befragen</button></div>
-  <div class="result" id="pendulumResult"></div>
- </section>
-
- <section class="panel" id="numbers">
-  <h2 data-de="Die Zahlen deiner Lebensreise" data-lb="أرقام رحلتك بالحياة">Die Zahlen deiner Lebensreise</h2>
-  <p class="lead" data-de="Dein Geburtsdatum wird zur Berechnung deiner Lebenszahl verwendet. Entdecke ihre Symbolik, ihre Stärken und die Themen, die sie in der Numerologie repräsentiert." data-lb="تاريخ ميلادك منستعمله لنحسب رقم مسار حياتك. اكتشف رمزه ونقاط قوّته والمواضيع اللي بيمثّلها بعلم الأرقام.">Dein Geburtsdatum wird zur Berechnung deiner Lebenszahl verwendet. Entdecke ihre Symbolik, ihre Stärken und die Themen, die sie in der Numerologie repräsentiert.</p>
-  <div class="field"><label data-de="Geburtsdatum" data-lb="تاريخ الميلاد">Geburtsdatum</label><input type="date" id="birthDate"></div>
-  <div class="actions"><button class="gold" onclick="readNumbers()" data-de="Meine Zahlen entdecken" data-lb="اكتشف أرقامي">Meine Zahlen entdecken</button></div>
-  <div class="result" id="numbersResult"></div>
- </section>
-
- <section class="panel" id="dream">
-  <h2 data-de="Das Buch der Traumzeichen" data-lb="كتاب رموز الأحلام">Das Buch der Traumzeichen</h2>
-  <p class="lead" data-de="Beschreibe deinen Traum und wähle ein besonders wichtiges Bild. Die Deutung verbindet dein Symbol mit den Themen deiner Traumerzählung." data-lb="احكي حلمك واختار صورة كانت مهمة فيه. التفسير بيربط الرمز مع تفاصيل الحلم اللي وصفتها.">Beschreibe deinen Traum und wähle ein besonders wichtiges Bild. Die Deutung verbindet dein Symbol mit den Themen deiner Traumerzählung.</p>
-  <div class="field"><label data-de="Erzähle deinen Traum" data-lb="احكيلي حلمك">Erzähle deinen Traum</label><textarea id="dreamText" rows="5" placeholder="Was hast du gesehen?"></textarea></div>
-  <div class="field"><label data-de="Welches Symbol kam vor?" data-lb="أي رمز شفت بالحلم؟">Welches Symbol kam vor?</label><select id="dreamSymbol">
-   <option value="water">Wasser</option><option value="snake">Schlange</option><option value="bird">Vogel</option><option value="house">Haus</option><option value="sea">Meer</option><option value="road">Weg</option><option value="baby">Baby</option><option value="teeth">Zähne</option>
-  </select></div>
-  <div class="actions"><button class="gold" onclick="readDream()" data-de="Traum ausführlich deuten" data-lb="فسّر الحلم بالتفصيل">Traum ausführlich deuten</button></div>
-  <div class="result" id="dreamResult"></div>
- </section>
-</main>
-<footer>✦ ELIAS SPIRIT ✦<br><br>ORIENTAL MYSTICISM · SYMBOLS · STORIES</footer>
-
-<script>
-const DB={
- de:{
- coffee:[
- ["Herz","♡","Das Herz ist ein Zeichen für Zuneigung, emotionale Nähe und eine Angelegenheit, die dir wirklich am Herzen liegt.","In Liebesfragen deutet es auf den Wunsch nach Offenheit hin. Eine Verbindung kann an Bedeutung gewinnen, wenn beide Seiten ihre Gefühle nicht hinter Andeutungen verstecken.","Das Zeichen fordert dich auf, zwischen Sehnsucht und einer Beziehung zu unterscheiden, die dir tatsächlich guttut."],
- ["Vogel","♧","Der Vogel steht für Nachrichten, Bewegung und einen Gedanken, der dich erreicht. Er kann auch den Wunsch nach Freiheit oder Abstand symbolisieren.","In einer Beziehung kann ein Gespräch oder eine Nachricht wichtig werden. Bei einer vergangenen Verbindung erinnert er daran, dass nicht jede Rückkehr automatisch eine neue Zukunft bedeutet.","Eine Neuigkeit kann eine festgefahrene Sichtweise verändern. Bleib aufmerksam für Informationen, die zunächst nebensächlich wirken."],
- ["Schlüssel","⚿","Der Schlüssel symbolisiert Zugang, Lösung und eine Möglichkeit, die bisher nicht sichtbar war. Er weist auf eine Tür hin, die sich durch Verständnis oder Entschlossenheit öffnen lässt.","In Herzensfragen kann ein ehrliches Gespräch einen verschlossenen Bereich zugänglich machen. Im Alltag steht er für eine praktische Lösung.","Du musst nicht jede Tür gleichzeitig öffnen. Entscheide, welche Möglichkeit wirklich zu deinem nächsten Schritt passt."],
- ["Mond","☾","Der Mond steht für Intuition, Erinnerung und Gefühle, die noch keinen klaren Ausdruck gefunden haben. Seine Form erinnert daran, dass nicht alles sofort sichtbar sein muss.","In Liebesangelegenheiten kann er Sehnsucht und Unsicherheit anzeigen. Frage dich, ob du auf eine tatsächliche Handlung wartest oder auf ein Bild, das du dir von jemandem gemacht hast.","Gib einer unklaren Situation Zeit. Beobachte, was sich wiederholt, statt aus einem einzelnen Moment eine endgültige Geschichte zu machen."],
- ["Baum","♧","Der Baum verweist auf Wurzeln, Familie, Geduld und langsames Wachstum. Seine Äste stehen für verschiedene Lebensbereiche, die aus einer gemeinsamen Grundlage entstehen.","In Beziehungen betont er Beständigkeit und Vertrauen. Eine Verbindung braucht Pflege und gegenseitige Verlässlichkeit, nicht nur intensive Augenblicke.","Ein langfristiges Vorhaben kann Stabilität gewinnen, wenn du ihm regelmäßig Aufmerksamkeit schenkst."],
- ["Fisch","♧","Der Fisch wird traditionell mit Wohlstand, Bewegung und Möglichkeiten verbunden. Er kann auf eine Idee hinweisen, die sich praktisch entwickeln lässt.","Im finanziellen Bereich erinnert er daran, Chancen sorgfältig zu prüfen und nicht nur dem ersten Versprechen zu folgen.","Deine Möglichkeiten sind nicht auf den bisherigen Weg beschränkt. Suche nach einer Alternative, die zu deinen Fähigkeiten passt."],
- ["Auge","◉","Das Auge ist ein Zeichen für Aufmerksamkeit, Wahrnehmung und Erkenntnis. Ein Detail, das du bisher übersehen hast, könnte eine größere Bedeutung besitzen.","In Beziehungen geht es darum, Verhalten und Worte gemeinsam zu betrachten. Lass dich nicht allein von Vermutungen leiten.","Schau genauer hin, bevor du dich festlegst. Eine ruhige Beobachtung kann dir mehr helfen als eine schnelle Reaktion."],
- ["Ring","◎","Der Ring steht für Bindung, Versprechen, Wiederholung und Vereinbarungen. Seine geschlossene Form symbolisiert einen Kreislauf, der sich fortsetzt oder bewusst abgeschlossen werden kann.","In Liebesfragen spricht er von Verbindlichkeit und gegenseitigen Erwartungen. Ein Versprechen erhält seinen Wert erst durch verlässliches Verhalten.","Bei beruflichen Themen kann ein Vertrag oder eine langfristige Zusammenarbeit wichtig werden. Lies die Bedingungen aufmerksam."],
- ["Berg","△","Der Berg zeigt eine Hürde, die Kraft und Ausdauer verlangt. Er ist nicht nur ein Hindernis, sondern auch ein Bild für ein Ziel, das Übersicht und Geduld erfordert.","In einer Beziehung kann ein Unterschied überwunden werden, wenn beide Seiten Verantwortung übernehmen. Einseitige Anstrengung reicht nicht aus.","Teile eine große Aufgabe in kleinere Schritte. Dein Fortschritt muss nicht schnell sein, um wertvoll zu sein."],
- ["Sonne","☼","Die Sonne steht für Sichtbarkeit, Lebensfreude, Klarheit und neue Energie. Sie bringt ein Thema aus dem Schatten in einen Bereich, in dem es besser verstanden werden kann.","In der Liebe symbolisiert sie Offenheit und Wärme. Eine Verbindung gewinnt, wenn Freude nicht ständig von Unsicherheit überschattet wird.","Zeige deine Fähigkeiten und nimm Anerkennung an. Du darfst deine Erfolge sichtbar machen."],
- ["Schlange","〰","Die Schlange symbolisiert Wandlung, Instinkt und einen vorsichtigen Umgang mit verborgenen Dynamiken. Sie kann auch für das Ablegen einer alten Haltung stehen.","In Herzensfragen mahnt sie dazu, Eifersucht, Misstrauen und unausgesprochene Erwartungen nicht wachsen zu lassen.","Eine Veränderung ist möglich, wenn du erkennst, welche Gewohnheit dich in einem alten Kreislauf hält."],
- ["Weg","⌁","Der Weg steht für Wahlmöglichkeiten und eine Entwicklung, die nicht immer geradlinig verläuft. Eine Kreuzung kann bedeuten, dass eine Entscheidung näher rückt.","In Beziehungen geht es um gemeinsame Richtung. Zwei Menschen können einander mögen und dennoch unterschiedliche Vorstellungen vom Leben haben.","Prüfe, welche Richtung zu deinen langfristigen Werten passt. Nicht jede offene Tür ist auch deine Tür."]
- ],
- tarotMajor:[
- ["Der Narr","Ein Neubeginn liegt in der Luft. Der Narr steht für Neugier, Offenheit und den Mut, einen Weg zu betreten, dessen Verlauf noch nicht feststeht.","In der Liebe kann er eine frische Begegnung oder einen ungewohnten Umgang miteinander anzeigen. Lass Nähe entstehen, ohne sofort alle Antworten zu verlangen.","Im Beruf spricht er für eine Idee, einen Wechsel oder einen Versuch, der dich aus einer vertrauten Routine führt.","Umgekehrt kann der Narr vor Unüberlegtheit, unrealistischen Erwartungen oder dem Ausweichen vor Verantwortung warnen. Freiheit braucht auch Bewusstsein für Folgen."],
- ["Der Magier","Der Magier steht für Können, Konzentration und die Fähigkeit, vorhandene Mittel gezielt einzusetzen. Du musst nicht auf perfekte Bedingungen warten, um etwas in Bewegung zu bringen.","In Beziehungen betont er Initiative und klare Kommunikation. Eine Verbindung kann sich verändern, wenn jemand den ersten ehrlichen Schritt wagt.","Beruflich zeigt er die Kraft, eine Idee in eine konkrete Handlung zu verwandeln. Nutze deine Fähigkeiten und formuliere dein Ziel präzise.","Umgekehrt kann der Magier auf leere Versprechen, Manipulation oder zerstreute Energie hinweisen. Prüfe, ob Worte und tatsächliche Handlungen übereinstimmen."],
- ["Die Hohepriesterin","Diese Karte spricht von innerem Wissen, Geduld und dem, was noch nicht ausgesprochen wurde. Nicht jede Information ist sofort zugänglich.","In der Liebe kann sie unausgesprochene Gefühle oder eine Phase des Beobachtens anzeigen. Höre auf deine Wahrnehmung, aber ersetze damit keine offene Kommunikation.","Im Beruf empfiehlt sie sorgfältige Recherche und einen ruhigen Blick hinter die Oberfläche.","Umgekehrt kann sie auf Selbsttäuschung, verdrängte Gefühle oder eine übersteigerte Deutung kleiner Hinweise hinweisen. Suche nach überprüfbarer Klarheit."],
- ["Die Herrscherin","Die Herrscherin verkörpert Kreativität, Fürsorge, Sinnlichkeit und Wachstum. Etwas erhält die Möglichkeit, sich zu entfalten, wenn es genährt und geschützt wird.","In der Liebe betont sie Wärme, Zärtlichkeit und das Bedürfnis nach einer Beziehung, in der beide Menschen aufblühen können.","Im Beruf steht sie für schöpferische Ideen und ein Umfeld, in dem gute Zusammenarbeit Ergebnisse hervorbringt.","Umgekehrt kann sie übermäßige Fürsorge, Abhängigkeit oder das Vernachlässigen eigener Bedürfnisse anzeigen. Gib, ohne dich selbst zu verlieren."],
- ["Der Herrscher","Der Herrscher steht für Struktur, Verantwortung, Führung und klare Grenzen. Er erinnert daran, dass Sicherheit durch verlässliche Entscheidungen entsteht.","In Beziehungen geht es um Stabilität und die Frage, wie Verantwortung geteilt wird. Verlässlichkeit ist wichtiger als Kontrolle.","Beruflich verweist er auf Organisation, Planung und eine Position, in der du Verantwortung übernehmen kannst.","Umgekehrt kann die Karte Starrheit, Dominanz oder Angst vor Kontrollverlust zeigen. Ordnung sollte Halt geben und nicht jede Entwicklung ersticken."],
- ["Der Hierophant","Der Hierophant steht für Tradition, Werte, gemeinsames Lernen und Orientierung durch Erfahrung. Er fragt, welche Regeln du bewusst übernehmen möchtest.","In der Liebe kann er gemeinsame Werte, eine offizielle Bindung oder das Bedürfnis nach Verlässlichkeit betonen.","Im Beruf weist er auf Ausbildung, Beratung, Institutionen und bewährte Verfahren hin.","Umgekehrt kann er starre Vorstellungen oder den Druck anzeigen, Erwartungen anderer zu erfüllen. Prüfe, welche Überzeugungen wirklich deine eigenen sind."],
- ["Die Liebenden","Die Liebenden stehen für Verbindung, Anziehung und eine Entscheidung, die mit deinen inneren Werten übereinstimmen sollte.","In der Liebe geht es um gegenseitige Wahl und nicht nur um starke Gefühle. Eine echte Verbindung braucht Ehrlichkeit und Respekt.","Im Beruf kann die Karte eine Partnerschaft oder eine Entscheidung zwischen zwei Wegen anzeigen, die unterschiedliche Werte vertreten.","Umgekehrt kann sie auf Unentschlossenheit, widersprüchliche Wünsche oder eine Beziehung hinweisen, in der wichtige Bedürfnisse unausgesprochen bleiben."],
- ["Der Wagen","Der Wagen symbolisiert Entschlossenheit, Richtung und die Fähigkeit, gegensätzliche Kräfte zu lenken. Fortschritt entsteht, wenn du deine Energie bündelst.","In Beziehungen geht es darum, gemeinsam eine Richtung zu finden, statt Nähe in einen Wettbewerb zu verwandeln.","Beruflich zeigt die Karte Ehrgeiz, Bewegung und die Bereitschaft, ein klares Ziel konsequent zu verfolgen.","Umgekehrt kann sie auf fehlende Richtung, übermäßigen Druck oder den Versuch hinweisen, alles gleichzeitig kontrollieren zu wollen."],
- ["Die Kraft","Die Kraft steht für innere Stärke, Geduld und einen mutigen Umgang mit schwierigen Gefühlen. Sanftheit kann wirkungsvoller sein als Härte.","In der Liebe betont sie Vertrauen, emotionale Reife und die Fähigkeit, Konflikte ohne Demütigung auszutragen.","Im Beruf hilft sie dir, schwierige Aufgaben mit Ausdauer und Selbstvertrauen anzugehen.","Umgekehrt kann sie auf Selbstzweifel, Erschöpfung oder unterdrückten Ärger hinweisen. Stärke bedeutet auch, eigene Grenzen anzuerkennen."],
- ["Der Eremit","Der Eremit symbolisiert Rückzug, Erkenntnis und die Suche nach einer Antwort, die nicht von äußerem Lärm bestimmt wird.","In der Liebe kann er eine Phase des Abstandes oder den Wunsch nach Klarheit anzeigen. Rückzug sollte nicht mit Gleichgültigkeit verwechselt werden.","Im Beruf empfiehlt er Vertiefung, Fachwissen und konzentriertes Arbeiten.","Umgekehrt kann er vor Isolation oder dem endlosen Aufschieben einer Entscheidung warnen. Innenschau braucht irgendwann den Schritt zurück ins Leben."],
- ["Das Rad des Schicksals","Das Rad steht für Veränderung, Zyklen und Wendepunkte. Eine vertraute Situation kann in Bewegung geraten, auch wenn du nicht jeden Faktor kontrollierst.","In der Liebe können sich Dynamiken verändern. Entscheidend ist, wie du auf neue Umstände reagierst.","Beruflich kann eine Gelegenheit oder eine unerwartete Entwicklung auftauchen. Bleib flexibel und prüfe die tatsächlichen Bedingungen.","Umgekehrt kann die Karte auf Widerstand gegen Veränderung oder das Wiederholen alter Muster hinweisen."],
- ["Die Gerechtigkeit","Die Gerechtigkeit fordert Ausgewogenheit, Verantwortung und einen ehrlichen Blick auf Tatsachen. Entscheidungen haben Folgen, und beide Seiten verdienen Gehör.","In Beziehungen geht es um Gegenseitigkeit, klare Absprachen und faire Behandlung.","Beruflich kann sie Verträge, Bewertungen oder eine Entscheidung nach sachlichen Kriterien symbolisieren.","Umgekehrt kann sie auf Ungleichgewicht, Ausreden oder eine einseitige Beurteilung hinweisen. Prüfe, ob du dieselben Maßstäbe für alle anlegst."],
- ["Der Gehängte","Der Gehängte zeigt eine Pause, in der eine andere Perspektive möglich wird. Nicht jede Verzögerung ist verlorene Zeit.","In der Liebe kann er eine Situation beschreiben, in der du auf Klarheit wartest. Frage dich, ob Geduld sinnvoll ist oder ob du dich selbst zurückstellst.","Im Beruf empfiehlt er, eine Strategie zu überdenken, statt dieselbe Methode immer wieder zu erzwingen.","Umgekehrt kann er auf Stillstand aus Gewohnheit oder auf ein Opfer hinweisen, das keinen wirklichen Sinn mehr erfüllt."],
- ["Der Tod","Der Tod steht für Abschluss, Loslassen und tiefgreifende Veränderung. Er beschreibt das Ende einer Form, nicht das Ende aller Möglichkeiten.","In Beziehungen kann eine alte Dynamik enden. Manchmal verändert sich eine Verbindung grundlegend; manchmal ist ein Abschied nötig.","Beruflich kann die Karte einen Rollenwechsel oder das Ende eines unpassenden Abschnitts symbolisieren.","Umgekehrt kann sie zeigen, dass du an einer Situation festhältst, obwohl ihre bisherige Form nicht mehr trägt."],
- ["Die Mäßigkeit","Die Mäßigkeit steht für Ausgleich, Geduld und das Zusammenführen unterschiedlicher Bedürfnisse. Entwicklung geschieht hier durch Maß und Beständigkeit.","In der Liebe betont sie gegenseitige Anpassung, ruhige Kommunikation und ein Tempo, das beiden guttut.","Im Beruf spricht sie für Zusammenarbeit, sorgfältige Planung und die Verbindung verschiedener Fähigkeiten.","Umgekehrt kann sie auf Extreme, Ungeduld oder fehlende Abstimmung hinweisen. Suche nach einem Rhythmus, den du dauerhaft halten kannst."],
- ["Der Teufel","Der Teufel beleuchtet Abhängigkeiten, Versuchungen und Muster, die Macht über deine Entscheidungen gewinnen können.","In Beziehungen kann er starke Anziehung zeigen, aber auch Eifersucht, Besitzdenken oder eine ungesunde Verstrickung.","Beruflich fragt er, ob Status, Geld oder Anerkennung deine Freiheit zu stark bestimmen.","Umgekehrt kann er den Beginn einer Befreiung aus einem belastenden Muster anzeigen. Erkenne, wo du wieder selbst entscheiden kannst."],
- ["Der Turm","Der Turm steht für eine plötzliche Erkenntnis oder den Zusammenbruch einer Vorstellung, die nicht mehr trägt. Wahrheit kann unbequem sein und zugleich Raum schaffen.","In Beziehungen können unausgesprochene Konflikte sichtbar werden. Ein ehrliches Gespräch ist wichtiger als eine Fassade.","Beruflich kann eine unerwartete Veränderung dich zwingen, Pläne neu zu ordnen.","Umgekehrt kann er auf die Angst vor einer notwendigen Veränderung oder auf den Versuch hinweisen, ein Problem zu verdecken."],
- ["Der Stern","Der Stern symbolisiert Hoffnung, Inspiration und die Rückkehr zu innerer Zuversicht. Er lädt dazu ein, nach einer schwierigen Phase wieder Möglichkeiten zu erkennen.","In der Liebe spricht er von Vertrauen, Offenheit und einer sanften Annäherung ohne Druck.","Beruflich fördert er langfristige Visionen und kreative Ziele, die dir wirklich etwas bedeuten.","Umgekehrt kann er auf Enttäuschung oder verlorenes Vertrauen hinweisen. Kleine realistische Schritte können Hoffnung wieder greifbar machen."],
- ["Der Mond","Der Mond steht für Träume, Unsicherheit und Gefühle, die sich nicht sofort eindeutig einordnen lassen. Er fordert dich auf, Wahrnehmung und Vermutung zu unterscheiden.","In der Liebe können Sehnsucht, Projektionen oder unausgesprochene Ängste eine Rolle spielen.","Im Beruf ist es ratsam, Informationen zu prüfen und wichtige Entscheidungen nicht allein auf ein Bauchgefühl zu stützen.","Umgekehrt kann er anzeigen, dass ein Missverständnis langsam geklärt wird oder eine Angst an Einfluss verliert."],
- ["Die Sonne","Die Sonne bringt Klarheit, Freude und Offenheit. Sie steht für einen Abschnitt, in dem Erfolge sichtbar und Beziehungen leichter werden können.","In der Liebe symbolisiert sie Wärme, gemeinsame Freude und die Möglichkeit, ohne Versteckspiel miteinander umzugehen.","Beruflich spricht sie für Anerkennung, sichtbare Ergebnisse und Selbstvertrauen.","Umgekehrt kann sie auf übertriebene Erwartungen oder eine Freude hinweisen, die durch Ungeduld getrübt wird. Bleib realistisch, ohne dich kleinzumachen."],
- ["Das Gericht","Das Gericht steht für Erwachen, Rückblick und eine Entscheidung, die aus gewonnener Erfahrung entsteht. Ein früheres Thema kann eine neue Bedeutung erhalten.","In der Liebe kann es um eine zweite Betrachtung, ein klärendes Gespräch oder die bewusste Entscheidung für oder gegen eine Fortsetzung gehen.","Beruflich fordert es dich auf, deine bisherige Entwicklung zu bewerten und Verantwortung für den nächsten Schritt zu übernehmen.","Umgekehrt kann es auf Selbstkritik, Schuldgefühle oder die Angst vor einer längst fälligen Entscheidung hinweisen."],
- ["Die Welt","Die Welt symbolisiert Vollendung, Integration und einen Zyklus, der zu einem wichtigen Abschluss gelangt. Du kannst erkennen, was du gelernt und aufgebaut hast.","In Beziehungen geht es um Reife, gegenseitige Anerkennung und die Frage, ob zwei Menschen ein gemeinsames Ganzes bilden können.","Beruflich zeigt sie den Abschluss eines Projekts, einen erreichten Meilenstein oder den Blick über bisherige Grenzen hinaus.","Umgekehrt kann sie auf ein offenes Ende oder das Gefühl hinweisen, dass ein letzter Schritt noch fehlt. Schließe bewusst ab, statt immer weiter zu verschieben."]
- ]
+const symbolMeanings = {
+ "Herz": {
+  love:"Das Herz zeigt eine Angelegenheit, die emotional noch nicht abgeschlossen ist. Zuneigung, Sehnsucht oder der Wunsch nach einer ehrlichen Annäherung stehen im Mittelpunkt. Achte darauf, ob Gefühle auch durch verlässliche Handlungen sichtbar werden.",
+  ex:"Das Herz kann auf Erinnerungen an eine frühere Verbindung hinweisen. Es beschreibt, was emotional geblieben ist, sagt aber nicht allein aus, ob eine Rückkehr sinnvoll wäre.",
+  money:"Das Herz erinnert daran, dass beruflicher Erfolg und finanzielle Entscheidungen auch zu deinen persönlichen Werten passen sollten.",
+  general:"Das Herz lenkt den Blick auf deine persönlichen Wünsche. Eine Angelegenheit verlangt nicht nur eine vernünftige Entscheidung, sondern auch Ehrlichkeit gegenüber den eigenen Gefühlen."
+ },
+ "Vogel": {
+  love:"Der Vogel steht für eine Nachricht, ein Gespräch oder eine Begegnung. Eine Verbindung kann durch offene Kommunikation eine neue Richtung erhalten.",
+  ex:"Das Zeichen erinnert an unausgesprochene Worte und alte Gesprächsfäden. Überlege, ob du eine Nachricht erwartest oder selbst etwas abschließen möchtest.",
+  money:"Ein Austausch, eine Anfrage oder ein Gespräch kann eine berufliche Möglichkeit sichtbar machen.",
+  general:"Der Vogel bringt Bewegung in eine Situation. Informationen, Begegnungen und neue Kontakte verdienen Aufmerksamkeit."
+ },
+ "Schlüssel": {
+  love:"Der Schlüssel symbolisiert eine Öffnung. Ein ehrliches Gespräch kann zeigen, ob eine Beziehung mehr Vertrauen und Tiefe entwickeln kann.",
+  ex:"Ein Schlüssel steht für Verständnis und einen möglichen Abschluss. Eine alte Frage kann endlich aus einer anderen Perspektive betrachtet werden.",
+  money:"Eine Lösung oder eine neue berufliche Möglichkeit kann sich durch Planung und Eigeninitiative ergeben.",
+  general:"Ein bisher ungelöstes Thema verdient eine neue Herangehensweise. Du besitzt möglicherweise mehr Möglichkeiten, als du bisher gesehen hast."
+ },
+ "Mond": {
+  love:"Der Mond beschreibt Sehnsucht, sensible Gefühle und Unsicherheit. Nimm deine Wahrnehmung ernst, unterscheide aber zwischen tatsächlichen Zeichen und eigenen Hoffnungen.",
+  ex:"Vergangene Erinnerungen können wieder stärker werden. Das Zeichen lädt dazu ein, die Geschichte einer früheren Verbindung mit Abstand zu betrachten.",
+  money:"Bei finanziellen Fragen solltest du nicht nur auf dein Gefühl hören. Prüfe Zahlen, Bedingungen und Versprechen sorgfältig.",
+  general:"Eine Situation ist noch nicht vollständig durchschaubar. Geduld und Beobachtung helfen dir, die verschiedenen Ebenen besser zu verstehen."
+ },
+ "Baum": {
+  love:"Der Baum steht für Beständigkeit, Vertrauen und eine Verbindung, die durch gemeinsame Erfahrungen wächst.",
+  ex:"Das Zeichen erinnert an gemeinsame Wurzeln und Gewohnheiten. Frage dich, ob die Verbindung heute noch dieselbe Grundlage besitzt.",
+  money:"Langfristige Planung und stetige Arbeit sind hier wichtiger als schnelle Ergebnisse.",
+  general:"Wachstum braucht Zeit. Eine Entscheidung kann sich langfristig als wertvoll erweisen, wenn du ihr eine stabile Grundlage gibst."
+ },
+ "Fisch": {
+  love:"Der Fisch verweist auf emotionale Beweglichkeit und das Bedürfnis nach Freiheit innerhalb einer Verbindung.",
+  ex:"Alte Gefühle können kommen und gehen. Das Zeichen lädt dich ein, deine eigenen Wünsche nicht von der Vergangenheit abhängig zu machen.",
+  money:"Der Fisch wird traditionell mit Wohlstand, Handel und finanziellen Möglichkeiten verbunden. Prüfe neue Chancen dennoch sorgfältig.",
+  general:"Neue Möglichkeiten können sich zeigen. Bleib offen für Wege, die du bisher nicht in Betracht gezogen hast."
+ },
+ "Auge": {
+  love:"Das Auge fordert dich auf, auf das tatsächliche Verhalten einer Person zu achten. Worte und Taten sollten zusammenpassen.",
+  ex:"Ein Blick zurück kann dir helfen, ein früheres Verhalten besser einzuordnen. Wiederhole nicht automatisch alte Erwartungen.",
+  money:"Achte auf Details, Bedingungen und Kleingedrucktes, bevor du eine finanzielle Entscheidung triffst.",
+  general:"Beobachtung ist jetzt wertvoller als vorschnelles Handeln. Ein übersehenes Detail kann deine Sicht verändern."
+ },
+ "Ring": {
+  love:"Der Ring steht für Bindung, gegenseitige Verantwortung und gemeinsame Vorstellungen. Entscheidend ist, ob beide Seiten dieselbe Verbindlichkeit wünschen.",
+  ex:"Ein alter Kreislauf kann sich wiederholen. Überlege, ob eine erneute Annäherung tatsächlich etwas verändert oder nur Bekanntes zurückbringt.",
+  money:"Vereinbarungen, Verträge und langfristige Kooperationen stehen im Mittelpunkt. Lies wichtige Bedingungen genau.",
+  general:"Ein Versprechen oder eine Vereinbarung verdient Aufmerksamkeit. Verlässlichkeit zeigt sich durch Konsequenz."
+ },
+ "Berg": {
+  love:"Der Berg zeigt eine Schwierigkeit, die Geduld und gegenseitige Anstrengung verlangt. Nicht jede Hürde lässt sich allein überwinden.",
+  ex:"Eine Distanz kann noch nicht vollständig überwunden sein. Prüfe, ob beide Seiten bereit wären, Verantwortung zu übernehmen.",
+  money:"Ein berufliches oder finanzielles Ziel verlangt Ausdauer und eine realistische Strategie.",
+  general:"Ein Hindernis ist sichtbar, aber es muss nicht das Ende des Weges bedeuten. Teile die Herausforderung in kleinere Schritte."
+ },
+ "Sonne": {
+  love:"Die Sonne steht für Wärme, Offenheit und gemeinsame Freude. Sie lädt dazu ein, Beziehungen ohne unnötige Spielchen zu gestalten.",
+  ex:"Ein klarer Blick auf die Vergangenheit kann dir helfen, wieder mehr Leichtigkeit zu finden.",
+  money:"Erfolge, Anerkennung und sichtbare Ergebnisse stehen im Vordergrund. Zeige, was du kannst.",
+  general:"Die Sonne symbolisiert Klarheit und neue Energie. Nutze eine günstige Gelegenheit bewusst und mit Zuversicht."
+ },
+ "Schlange": {
+  love:"Die Schlange erinnert an komplizierte Gefühle, Eifersucht und unausgesprochene Erwartungen. Ehrlichkeit kann unnötige Verwicklungen verhindern.",
+  ex:"Ein altes Muster könnte sich wiederholen. Achte darauf, ob sich wirklich etwas verändert hat.",
+  money:"Bei finanziellen Angelegenheiten ist Vorsicht angebracht. Prüfe Angebote und vertraue nicht allein auf schöne Versprechen.",
+  general:"Wandlung beginnt mit dem Erkennen alter Muster. Eine Situation verlangt einen klugen und überlegten Umgang."
+ },
+ "Weg": {
+  love:"Der Weg zeigt unterschiedliche Vorstellungen und die Frage nach einer gemeinsamen Richtung.",
+  ex:"Du kannst entscheiden, ob die Vergangenheit weiterhin Einfluss auf deinen Weg haben soll.",
+  money:"Eine berufliche Alternative oder eine neue Richtung verdient einen genauen Vergleich.",
+  general:"Eine Entscheidung rückt näher. Prüfe nicht nur, welcher Weg leichter erscheint, sondern welcher zu deinen Zielen passt."
  }
 };
-</script>
+
+const topics = {
+ love:"Liebe und Partnerschaft",
+ ex:"Vergangenheit und Ex-Partner",
+ money:"Geld und Wohlstand",
+ work:"Beruf und Erfolg",
+ family:"Familie und Zuhause",
+ travel:"Reisen und Veränderung",
+ all:"Deine gesamte Lebenssituation"
+};
+
+const symbols = [
+ ["Herz","♡"],["Vogel","♧"],["Schlüssel","⚿"],["Mond","☾"],
+ ["Baum","♣"],["Fisch","♧"],["Auge","◉"],["Ring","◎"],
+ ["Berg","△"],["Sonne","☼"],["Schlange","〰"],["Weg","⌁"]
+];
+
+function language(){return $("language").value}
+function txt(de,lb){return language()==="lb"?lb:de}
+
+function openPanel(id){
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ $(id).scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function welcome(){
+ let name=$("visitor").value.trim();
+ $("hello").textContent=name?
+ txt("Willkommen, "+name+". Dein persönlicher Weg bei ELIAS SPIRIT beginnt jetzt.","أهلا وسهلا "+name+". رحلتك الخاصة مع ELIAS SPIRIT بلّشت هلّق."):
+ txt("Willkommen bei ELIAS SPIRIT.","أهلا وسهلا فيك بـ ELIAS SPIRIT.");
+}
+
+function renderSymbols(){
+ $("coffeeSymbols").innerHTML=symbols.map(([name,icon])=>
+ `<button class="symbol-choice" data-symbol="${name}" onclick="toggleSymbol('${name}',this)"><span>${icon}</span>${name}</button>`
+ ).join("");
+}
+
+function toggleSymbol(name,button){
+ if(selectedSymbols.includes(name)){
+  selectedSymbols=selectedSymbols.filter(x=>x!==name);
+  button.classList.remove("selected");
+ }else{
+  if(selectedSymbols.length>=3){
+   alert(txt("Du kannst maximal drei Symbole auswählen.","فيك تختار تلات رموز كحد أقصى."));
+   return;
+  }
+  selectedSymbols.push(name);
+  button.classList.add("selected");
+ }
+}
+
+function turnCup(){
+ cupTurned=!cupTurned;
+ $("cup").classList.toggle("turned",cupTurned);
+ $("coffeeResult").classList.remove("show");
+}
+
+function resetCup(){
+ cupTurned=false;
+ selectedSymbols=[];
+ $("cup").classList.remove("turned");
+ $("coffeeResult").classList.remove("show");
+ renderSymbols();
+}
+
+function readCoffee(){
+ if(!cupTurned){
+  alert(txt("Drehe zuerst deine Tasse um.","أول شي اقلب الفنجان."));
+  return;
+ }
+ if(!selectedSymbols.length){
+  alert(txt("Wähle mindestens ein Kaffeesatz-Symbol.","اختار رمز واحد على الأقل من الفنجان."));
+  return;
+ }
+ let topic=$("coffeeTopic").value;
+ let topicKey=topic==="love"||topic==="ex"?"love":
+ topic==="money"||topic==="work"?"money":"general";
+ let result="";
+ selectedSymbols.forEach((name,i)=>{
+  let entry=symbolMeanings[name];
+  let text=entry[topicKey]||entry.general;
+  result+=`<h4>${i+1}. ${name}</h4><p>${text}</p>`;
+ });
+ let combination=selectedSymbols.length>1?
+ `<h4>${txt("Das Zusammenspiel deiner Zeichen","كيف الرموز بتكمل بعضها")}</h4>
+ <p>${txt("Die ausgewählten Symbole bilden gemeinsam eine Geschichte: Das erste Zeichen beschreibt den Ausgangspunkt, das zweite ergänzt eine weitere Ebene und das dritte zeigt, worauf du besonders achten solltest. Betrachte die Bedeutungen zusammen und nicht als voneinander getrennte Aussagen.","الرموز اللي اخترتها بتكوّن حكاية وحدة: الرمز الأول بيعبّر عن نقطة البداية، والتاني بيضيف معنى جديد، والتالت بيلفت انتباهك على تفصيل مهم. حاول تشوف المعاني مع بعضها مش كل رمز لحاله.")}</p>`:"";
+ $("coffeeResult").innerHTML=`<h3>${txt("Deine persönliche Kaffeesatz-Deutung","تفسير فنجانك الخاص")}</h3><p class="small">${txt("Lebensbereich: ","الموضوع: ")}${topics[topic]}</p>${result}${combination}<h4>${txt("Dein persönlicher Gedanke","رسالتك الخاصة")}</h4><p>${txt("Nimm dir Zeit, die Zeichen in Ruhe zu betrachten. Welche Bedeutung spricht dich besonders an? Oft hilft es, die Deutung mit deiner eigenen Lebenssituation zu verbinden.","خد وقتك وتطلّع على الرموز بهدوء. أي معنى حسّيته قريب منك؟ أوقات ربط التفسير بوضعك بالحياة بيساعدك تفهم الرسالة أكتر.")}</p>`;
+ $("coffeeResult").classList.add("show");
+}
+
+function makeDeck(){
+ const major=DB.de.tarotMajor;
+ const minors=[
+ ["Ass der Stäbe","Ein Funke neuer Energie, Initiative und kreativer Anfang.","In der Liebe zeigt es lebendige Anziehung und den Mut zur Annäherung.","Umgekehrt kann Begeisterung schnell verfliegen oder eine Idee ohne Umsetzung bleiben."],
+ ["Zwei der Stäbe","Planung, Weitblick und die Entscheidung zwischen vertrautem und neuem Terrain.","In der Liebe geht es um gemeinsame Zukunftsvorstellungen.","Umgekehrt kann Unsicherheit eine wichtige Entscheidung verzögern."],
+ ["Drei der Stäbe","Erweiterung, erste Ergebnisse und der Blick auf Möglichkeiten jenseits des bisherigen Rahmens.","Eine Beziehung kann durch gemeinsame Pläne an Richtung gewinnen.","Umgekehrt können Erwartungen zu groß sein oder Fortschritte auf sich warten lassen."],
+ ["Vier der Stäbe","Gemeinschaft, Stabilität und ein Anlass, erreichte Schritte zu würdigen.","Sie steht für ein harmonisches Zusammensein und das Gefühl, willkommen zu sein.","Umgekehrt kann eine gemeinsame Grundlage noch nicht gefestigt sein."],
+ ["Fünf der Stäbe","Unterschiedliche Interessen und Konkurrenz verlangen eine klare Auseinandersetzung.","In Beziehungen kann es um Reibung gehen, die durch respektvolle Gespräche geklärt werden muss.","Umgekehrt kann ein Konflikt abklingen oder aus Angst vor Streit vermieden werden."],
+ ["Sechs der Stäbe","Anerkennung, sichtbarer Fortschritt und ein Moment des Erfolgs.","In der Liebe geht es um Wertschätzung und das Gefühl, gesehen zu werden.","Umgekehrt kann Anerkennung ausbleiben oder zu stark von äußerer Bestätigung abhängen."],
+ ["Sieben der Stäbe","Grenzen setzen und eine Position trotz Gegenwind vertreten.","Eine Beziehung braucht klare Grenzen und gegenseitigen Respekt.","Umgekehrt kann Erschöpfung dazu führen, dass du zu viel hinnimmst."],
+ ["Acht der Stäbe","Tempo, Nachrichten und Entwicklungen, die rasch aufeinander folgen.","Eine Nachricht oder ein klärendes Gespräch kann Bewegung bringen.","Umgekehrt stehen Verzögerungen und Missverständnisse im Vordergrund."],
+ ["Neun der Stäbe","Erfahrung, Vorsicht und die Kraft, nach schwierigen Phasen weiterzumachen.","Alte Verletzungen können Vertrauen erschweren, müssen aber nicht alles bestimmen.","Umgekehrt kann dauernde Abwehr Nähe verhindern."],
+ ["Zehn der Stäbe","Eine große Last und die Notwendigkeit, Verantwortung sinnvoll zu verteilen.","In einer Beziehung darf nicht eine Person alles tragen.","Umgekehrt kann eine Belastung endlich abgegeben werden."],
+ ["Bube der Stäbe","Neugier, Entdeckungslust und eine frische Idee.","Flirt, Interesse und spielerische Annäherung stehen im Vordergrund.","Umgekehrt fehlt es an Beständigkeit oder an einem klaren Plan."],
+ ["Ritter der Stäbe","Tatkraft, Abenteuer und ein leidenschaftlicher Vorstoß.","Starke Anziehung kann schnell entstehen, braucht aber Verlässlichkeit.","Umgekehrt zeigt sich Ungeduld oder ein unbeständiges Verhalten."],
+ ["Königin der Stäbe","Selbstvertrauen, Ausstrahlung und unabhängige Kreativität.","Sie steht für eine selbstbewusste, warme und lebendige Verbindung.","Umgekehrt kann Unsicherheit hinter einer starken Fassade liegen."],
+ ["König der Stäbe","Führung, Vision und die Fähigkeit, andere durch Entschlossenheit zu inspirieren.","In Beziehungen geht es um Initiative und eine klare Haltung.","Umgekehrt kann Dominanz den Austausch erschweren."]
+ ];
+ const suits=["Stäbe","Kelche","Schwerter","Münzen"];
+ const suitNotes={
+ "Stäbe":["Tatkraft, Leidenschaft und schöpferische Energie","Mut und Eigeninitiative können ein Vorhaben beleben.","Übermäßiger Ehrgeiz oder Ungeduld kann den Weg erschweren."],
+ "Kelche":["Gefühle, Nähe und emotionale Erfahrungen","Eine Verbindung gewinnt durch Empathie und Offenheit an Tiefe.","Gefühle können unklar sein oder von Erwartungen überlagert werden."],
+ "Schwerter":["Gedanken, Kommunikation und geistige Klarheit","Ein ehrliches Gespräch kann neue Einsicht bringen.","Überdenken, Konflikte oder unklare Worte können belasten."],
+ "Münzen":["Alltag, materielle Sicherheit und langfristiger Aufbau","Beständigkeit und praktische Fürsorge werden wichtig.","Unsicherheit oder zu starkes Festhalten an Sicherheit kann bremsen."]
+ };
+ const cards=[...major.map((c,i)=>({name:c[0],upright:c[1],love:c[2],work:c[3],reversed:c[4],major:true}))];
+ const ranks=["Ass","Zwei","Drei","Vier","Fünf","Sechs","Sieben","Acht","Neun","Zehn","Bube","Ritter","Königin","König"];
+ suits.forEach(suit=>{
+  ranks.forEach((rank,i)=>{
+   let name=rank+" der "+suit;
+   let custom=suit==="Stäbe"?minors[i]:null;
+   cards.push({
+    name,
+    upright:custom?custom[1]:suitNotes[suit][0]+" – diese Karte beschreibt eine Phase, in der du "+(i<4?"einen neuen Anfang gestalten":i<8?"Erfahrungen sammeln und Entscheidungen treffen":"Verantwortung übernehmen und Ergebnisse festigen")+" kannst. Achte darauf, wie du deine Energie und deine Aufmerksamkeit einsetzt.",
+    love:custom?custom[2]:suitNotes[suit][1]+" In einer Beziehung ist wichtig, dass Wünsche ausgesprochen und Bedürfnisse gegenseitig ernst genommen werden.",
+    work:suitNotes[suit][0]+" Im Beruf kommt es auf eine klare Strategie, realistische Erwartungen und konsequente Schritte an.",
+    reversed:custom?custom[3]:suitNotes[suit][2]+" Umgekehrt weist die Karte auf eine blockierte Entwicklung, ein Ungleichgewicht oder eine Haltung hin, die überprüft werden sollte."
+   });
+  });
+ });
+ return cards;
+}
+
+function shuffleTarot(){
+ tarotCards=makeDeck().sort(()=>Math.random()-.5);
+ tarotSelection=[];
+ $("tarotResult").classList.remove("show");
+ const count=Number($("tarotCount").value);
+ $("tarotDeck").innerHTML=tarotCards.map((c,i)=>
+ `<button class="tarot-card" id="tc${i}" onclick="chooseTarot(${i})"><span class="back">✧</span><small>${txt("Verdeckte Karte","ورقة مغطّاية")}</small></button>`
+ ).join("");
+}
+
+function chooseTarot(index){
+ let max=Number($("tarotCount").value);
+ if(tarotSelection.includes(index))return;
+ if(tarotSelection.length>=max)return;
+ tarotSelection.push(index);
+ $("tc"+index).classList.add("chosen");
+ $("tc"+index).innerHTML=`<span class="back">✦</span><small>${txt("Ausgewählt","تم الاختيار")}</small>`;
+ if(tarotSelection.length===max)revealTarot();
+}
+
+function revealTarot(){
+ let topic=$("tarotTopic").value;
+ let positions=tarotSelection.length===1?
+ [txt("Deine persönliche Botschaft","رسالتك الخاصة")]:
+ [txt("Vergangenheit","الماضي"),txt("Gegenwart","الحاضر"),txt("Zukunft","المستقبل")];
+ let html=`<h3>${txt("Deine persönliche Tarotlegung","قراءة التاروت الخاصة فيك")}</h3>`;
+ tarotSelection.forEach((index,i)=>{
+  let card=tarotCards[index];
+  let reversed=Math.random()<.35;
+  let text=topic==="love"||topic==="ex"?card.love:topic==="work"?card.work:card.upright;
+  html+=`<h4>${positions[i]}: ${card.name}${reversed?" – "+txt("umgekehrt","مقلوبة"):""}</h4>
+  <p>${reversed?card.reversed:text}</p>
+  <p>${txt("Zusätzliche Botschaft: ","رسالة إضافية: ")}${card.upright}</p>
+  <p>${txt("Dein Blickwinkel: ","وجهة نظرك: ")}${card.love}</p>`;
+  $("tc"+index).classList.add("revealed");
+  $("tc"+index).innerHTML=`<span class="back">✧</span><small>${card.name}</small>`;
+ });
+ html+=`<h4>${txt("Das Gesamtbild","الصورة الكاملة")}</h4><p>${txt("Betrachte die Karten als zusammenhängende Geschichte. Die erste Position beschreibt den Hintergrund, die nächste deine gegenwärtige Situation und die letzte einen möglichen Entwicklungspfad. Deine eigenen Entscheidungen bleiben ein wichtiger Teil dieser Geschichte.","شوف الورق كأنّه حكاية مترابطة. أول ورقة بتوصف الخلفية، والتانية وضعك الحالي، والأخيرة الطريق اللي ممكن تتطوّر فيه الأمور. قراراتك إنت كمان جزء أساسي من هالحكاية.")}</p>`;
+ $("tarotResult").innerHTML=html;
+ $("tarotResult").classList.add("show");
+}
+
+const oracleMessages={
+ love:[
+ "Diese Botschaft dreht sich um Nähe, Vertrauen und die Bereitschaft, sich emotional zu zeigen. Eine Verbindung wird nicht allein durch starke Anziehung getragen, sondern durch kleine, wiederkehrende Zeichen von Respekt.",
+ "Du darfst dir eine Beziehung wünschen, in der du nicht ständig raten musst, woran du bist. Klare Worte und verlässliches Verhalten sind wichtiger als schöne Andeutungen.",
+ "Ein neuer Blick auf Liebe beginnt manchmal damit, dass du deine eigenen Bedürfnisse wieder ernst nimmst. Nähe soll dich stärken und nicht dauerhaft verunsichern."
+ ],
+ feelings:[
+ "Gefühle können gleichzeitig vorhanden und schwer auszudrücken sein. Beobachte, ob sich Interesse in aufmerksamen Handlungen, ehrlichen Gesprächen und verlässlicher Zeit zeigt.",
+ "Die Botschaft lenkt den Blick auf emotionale Zurückhaltung. Nicht jede stille Person ist gleichgültig, aber du musst auch nicht unbegrenzt auf Klarheit warten.",
+ "Eine Begegnung kann unterschiedliche Erwartungen wecken. Frage dich, ob das, was du gibst, auch in einer Form zurückkommt, die dir guttut."
+ ],
+ thoughts:[
+ "Ein Gedanke wird klarer, wenn du die Situation nicht nur aus deiner eigenen Perspektive betrachtest. Welche Informationen fehlen dir noch?",
+ "Die Botschaft steht für unausgesprochene Überlegungen. Ein ruhiges Gespräch kann Missverständnisse auflösen, die durch Vermutungen größer geworden sind.",
+ "Es lohnt sich, zwischen tatsächlichem Verhalten und deiner Interpretation zu unterscheiden. Klarheit entsteht durch Austausch und Beobachtung."
+ ],
+ reunion:[
+ "Ein Wiedersehen ist zunächst eine Möglichkeit, keine Verpflichtung. Entscheidend wäre, ob beide Seiten aus früheren Erfahrungen gelernt haben.",
+ "Die Vergangenheit kann wieder in Erinnerung kommen. Bevor du eine Tür öffnest, prüfe, ob die Gründe für den damaligen Abstand heute anders sind.",
+ "Ein Abschluss kann ebenso wertvoll sein wie eine erneute Begegnung. Du darfst entscheiden, welche Form von Frieden du brauchst."
+ ],
+ career:[
+ "Ein beruflicher Schritt verdient eine klare Planung. Prüfe, welche Fähigkeiten du einbringen kannst und welche Unterstützung du benötigst.",
+ "Eine neue Möglichkeit kann zunächst klein wirken. Achte auf Kontakte, Gespräche und Aufgaben, die dir zusätzliche Erfahrung verschaffen.",
+ "Dein nächster Entwicklungsschritt sollte nicht nur beeindruckend klingen, sondern auch zu deinen langfristigen Zielen passen."
+ ],
+ inner:[
+ "Die Botschaft lädt dich ein, wieder mehr auf deine eigenen Maßstäbe zu hören. Du musst nicht jede Erwartung von außen erfüllen.",
+ "Eine Veränderung beginnt oft mit einer kleinen Entscheidung, die du konsequent wiederholst.",
+ "Gönne dir Raum, um Gedanken zu ordnen. Nicht jede Antwort entsteht durch sofortiges Handeln."
+ ]
+};
+
+function drawOracle(){
+ let key=$("oracleTopic").value;
+ let pool=oracleMessages[key]||oracleMessages.love;
+ let msg=pool[Math.floor(Math.random()*pool.length)];
+ $("oracleResult").innerHTML=`<h3>${txt("Deine Orakelbotschaft","رسالة الأوراكل الخاصة فيك")}</h3><p>${language()==="lb"?"رسالتك بتدعوك تتأمّل بالموضوع بهدوء، وتشوف شو الشي اللي فعلاً بناسبك.":msg}</p><h4>${txt("Ein Gedanke für dich","فكرة إلك")}</h4><p>${txt("Welche kleine Handlung würde dir helfen, dieses Thema klarer und bewusster anzugehen?","شو خطوة صغيرة ممكن تساعدك تتعامل مع هالموضوع بوعي ووضوح أكتر؟")}</p>`;
+ $("oracleResult").classList.add("show");
+}
+
+function askPendulum(){
+ if(!$("pendulumQuestion").value.trim()){
+  alert(txt("Bitte gib zuerst deine Frage ein.","أول شي اكتب سؤالك."));
+  return;
+ }
+ let outcomes=[
+ ["Ja","Die symbolische Antwort ist Ja. Die Frage wirkt in dieser Deutung offen für einen positiven Schritt. Achte dennoch auf die Bedingungen und darauf, ob die Möglichkeit zu deinen tatsächlichen Bedürfnissen passt."],
+ ["Nein","Die symbolische Antwort ist Nein. Diese Deutung lädt dich ein, innezuhalten und die Situation nicht gegen erkennbare Hindernisse zu erzwingen."],
+ ["Vielleicht","Die symbolische Antwort lautet Vielleicht. Es fehlen noch Informationen oder eine klare Entscheidung. Gib dir Zeit, die Situation besser zu verstehen."]
+ ];
+ let o=outcomes[Math.floor(Math.random()*3)];
+ $("pendulumIcon").textContent="◈";
+ $("pendulumResult").innerHTML=`<h3>${txt("Die Antwort des Pendels","جواب البندول")}: ${language()==="lb"?(o[0]==="Ja"?"إيه":o[0]==="Nein"?"لأ":"يمكن"):o[0]}</h3><p>${language()==="lb"?"هيدا جواب رمزي للتأمّل بسؤالك. خُد وقتك لتفهم الظروف وتفكّر بالخطوة المناسبة.":o[1]}</p><p class="small">${txt("Deine Frage: ","سؤالك: ")}${$("pendulumQuestion").value}</p>`;
+ $("pendulumResult").classList.add("show");
+}
+
+const numberTexts={
+ 1:"Die Eins steht für Eigenständigkeit, Initiative und den Mut, einen eigenen Weg zu gestalten. Du kannst besonders dann aufblühen, wenn du Verantwortung übernimmst und deine Ideen in konkrete Schritte verwandelst.",
+ 2:"Die Zwei symbolisiert Zusammenarbeit, Feingefühl und Ausgleich. Beziehungen und Partnerschaften können für deinen Weg wichtig sein. Achte darauf, Harmonie nicht mit dem Verzicht auf deine eigenen Bedürfnisse zu verwechseln.",
+ 3:"Die Drei steht für Ausdruck, Kreativität und Kommunikation. Ideen, Sprache und Begegnungen können dir neue Möglichkeiten eröffnen. Gib deinen Gedanken eine sichtbare Form.",
+ 4:"Die Vier symbolisiert Struktur, Beständigkeit und praktische Grundlagen. Du kannst viel erreichen, wenn du langfristig planst und kleine Aufgaben konsequent erledigst.",
+ 5:"Die Fünf steht für Bewegung, Freiheit und Veränderung. Abwechslung kann dich inspirieren, doch es hilft, zwischen echter Entwicklung und bloßer Unruhe zu unterscheiden.",
+ 6:"Die Sechs betont Fürsorge, Verantwortung und Gemeinschaft. Familie und Beziehungen können eine wichtige Rolle spielen. Vergiss dabei nicht, auch deine eigene Kraft zu schützen.",
+ 7:"Die Sieben steht für Analyse, innere Suche und Erkenntnis. Du möchtest Dinge verstehen, bevor du dich festlegst. Achte darauf, dass Nachdenken nicht zu dauerhaftem Rückzug wird.",
+ 8:"Die Acht symbolisiert Organisation, Zielstrebigkeit und den Umgang mit Verantwortung. Deine Stärke liegt darin, Vorhaben zu strukturieren und Ressourcen bewusst einzusetzen.",
+ 9:"Die Neun steht für Mitgefühl, Erfahrung und Abschluss. Du kannst aus vergangenen Erlebnissen viel lernen und anderen mit Verständnis begegnen. Lasse los, was seinen Zweck erfüllt hat."
+};
+
+function readNumbers(){
+ let date=$("birthDate").value;
+ if(!date){alert(txt("Bitte gib dein Geburtsdatum ein.","حط تاريخ ميلادك أول شي."));return;}
+ let digits=date.replaceAll("-","").split("").map(Number);
+ let n=digits.reduce((a,b)=>a+b,0);
+ while(n>9&&n!==11&&n!==22&&n!==33)n=String(n).split("").map(Number).reduce((a,b)=>a+b,0);
+ let meaning=numberTexts[n]||"Diese Meisterzahl wird mit besonderer Sensibilität, Vision und dem Wunsch verbunden, Ideen in eine größere Form zu bringen. Wichtig ist, Inspiration mit praktischer Umsetzung zu verbinden.";
+ $("numbersResult").innerHTML=`<h3>${txt("Deine Lebenszahl","رقم مسار حياتك")}: ${n}</h3><p>${meaning}</p><h4>${txt("Dein persönlicher Impuls","رسالتك الخاصة")}</h4><p>${txt("Überlege, wie du diese Eigenschaften in deinem Alltag bewusster einsetzen kannst. Eine Zahl ist ein symbolischer Spiegel, kein Ersatz für deine eigenen Entscheidungen.","فكّر كيف فيك تستعمل هالصفات بحياتك اليومية. الرقم رمز للتأمّل، مش بديل عن قراراتك الخاصة.")}</p>`;
+ $("numbersResult").classList.add("show");
+}
+
+const dreamMeanings={
+ water:["Wasser steht für Gefühle, Veränderung und innere Bewegungen. Klares Wasser kann in der Symbolsprache für Übersicht stehen, trübes Wasser für Unklarheit oder aufgestaute Emotionen.","الميّ بترمز للمشاعر والتغيير والحركة الداخلية. الميّ الصافية ممكن ترمز للوضوح، والميّ العكرة للمشاعر المخبّاية أو عدم الوضوح."],
+ snake:["Die Schlange kann Wandlung, Instinkt, Vorsicht oder eine komplizierte Situation symbolisieren. Entscheidend ist, ob du im Traum Angst, Ruhe oder Neugier empfunden hast.","الحية ممكن ترمز للتغيير والحدس والحذر أو وضع معقّد. المهم شو حسّيت بالحلم: خوف أو هدوء أو فضول."],
+ bird:["Ein Vogel steht häufig für Freiheit, Nachrichten und den Wunsch, eine Grenze zu überwinden. Seine Bewegung im Traum kann zusätzliche Hinweise geben.","العصفور غالباً بيرمز للحرية والأخبار والرغبة بتجاوز حدود معيّنة. حركته بالحلم بتضيف معنى للتفسير."],
+ house:["Das Haus kann das eigene Selbst, die Familie und das Gefühl von Sicherheit darstellen. Räume und Zustand des Hauses geben dem Bild eine persönliche Note.","البيت ممكن يرمز لشخصيتك والعيلة والإحساس بالأمان. الغرف وحالة البيت بيعطوا معنى خاص للحلم."],
+ sea:["Das Meer symbolisiert Weite, starke Gefühle und das Unbekannte. Ein ruhiges Meer und ein stürmisches Meer können sehr unterschiedliche Stimmungen ausdrücken.","البحر بيرمز للاتساع والمشاعر القوية والمجهول. البحر الهادي والبحر الهائج ممكن يعبّروا عن أحاسيس مختلفة."],
+ road:["Ein Weg kann für Entscheidungen, Entwicklung und die eigene Lebensrichtung stehen. Eine Kreuzung verweist oft auf mehrere Möglichkeiten.","الطريق ممكن يرمز للقرارات والتطوّر واتجاه حياتك. المفترق غالباً بيدل على أكتر من احتمال."],
+ baby:["Ein Baby steht häufig für einen Anfang, eine empfindliche Idee oder einen Teil des Lebens, der Aufmerksamkeit braucht.","الطفل غالباً بيرمز لبداية جديدة أو فكرة بعدها صغيرة وبدها اهتمام ورعاية."],
+ teeth:["Zähne können in Träumen mit Selbstbild, Kommunikation und dem Gefühl von Kontrolle verbunden sein. Die genaue Situation im Traum ist besonders wichtig.","الأسنان بالأحلام ممكن ترتبط بصورة الإنسان عن حاله والتواصل والإحساس بالسيطرة. تفاصيل الحلم مهمة كتير."]
+};
+
+function readDream(){
+ let description=$("dreamText").value.trim();
+ if(!description){alert(txt("Bitte beschreibe zuerst deinen Traum.","أول شي احكيلي عن حلمك."));return;}
+ let key=$("dreamSymbol").value;
+ let m=dreamMeanings[key];
+ $("dreamResult").innerHTML=`<h3>${txt("Die Deutung deines Traums","تفسير حلمك")}</h3><h4>${$("dreamSymbol").selectedOptions[0].textContent}</h4><p>${language()==="lb"?m[1]:m[0]}</p><h4>${txt("Deine Traumerzählung","تفاصيل حلمك")}</h4><p>${txt("Du hast beschrieben: ","إنت وصفت: ")}${description}</p><p>${txt("Achte besonders auf die Stimmung im Traum: Warst du ruhig, überrascht, traurig oder erleichtert? Dieses Gefühl kann für die persönliche Bedeutung wichtiger sein als das einzelne Symbol.","ركّز على الإحساس اللي كان معك بالحلم: كنت مرتاح أو متفاجئ أو زعلان أو مرتاح بعد خوف؟ الإحساس أوقات بيساعد أكتر من الرمز لحاله.")}</p>`;
+ $("dreamResult").classList.add("show");
+}
+
+function translatePage(){
+ let lang=language();
+ document.documentElement.lang=lang==="lb"?"ar":"de";
+ document.documentElement.dir=lang==="lb"?"rtl":"ltr";
+ document.querySelectorAll("[data-de]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
+ document.querySelectorAll("option[data-de]").forEach(el=>{
+  el.textContent=el.getAttribute("data-"+lang);
+ });
+ $("visitor").placeholder=txt("Dein Name","اسمك");
+ $("pendulumQuestion").placeholder=txt("Was möchtest du wissen?","شو بدك تعرف؟");
+ $("dreamText").placeholder=txt("Was hast du gesehen?","شو شفت بالحلم؟");
+ renderSymbols();
+}
+
+$("language").addEventListener("change",translatePage);
+renderSymbols();
+shuffleTarot();
+translatePage();
