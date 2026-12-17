@@ -4,203 +4,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elias Spirit – Tarot Ja oder Nein</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Elias Spirit | Tarot & Orakel</title>
+<meta name="description" content="Elias Spirit – Tarot, Kartenorakel und spirituelle Impulse in Deutsch und libanesischem Arabisch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#d5b46a;--dark:#090909;--panel:#15130f;--cream:#f2e7ce}
+:root{
+ --black:#090909;--panel:#11100e;--gold:#c7a45b;--lightgold:#ead39a;
+ --muted:#b7ad9a;--white:#f6f0e5;--line:rgba(199,164,91,.28);
+}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#292116,#090909 65%);color:var(--cream);font-family:'Cairo',serif;min-height:100vh}
-header{text-align:center;padding:45px 15px 25px;border-bottom:1px solid #6f5629}
-.brand{font-family:'Cormorant Garamond',serif;font-size:48px;letter-spacing:5px;color:var(--gold)}
-.subtitle{color:#c6ad7c;letter-spacing:3px;font-size:12px}
-.lang{margin:20px auto;text-align:center}
-button,select,input{font:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--black);color:var(--white);font-family:Montserrat,Arial,sans-serif;font-weight:300;line-height:1.75}
+button,input,select{font:inherit}
 button{cursor:pointer}
-.lang button,.action{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:10px 20px;border-radius:4px;margin:4px}
-.lang button.active,.action{background:var(--gold);color:#100e0a}
-main{max-width:1000px;margin:auto;padding:25px 16px 70px}
-.intro{text-align:center;margin:25px auto 35px}
-h1,h2,h3{font-family:'Cormorant Garamond',serif;color:var(--gold)}
-h1{font-size:38px;margin-bottom:8px}
-.intro p{line-height:1.9;color:#d4c7aa}
-.panel{background:linear-gradient(145deg,#19150f,#0e0d0b);border:1px solid #70582e;border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 10px 35px #0008}
-label{display:block;color:var(--gold);margin:12px 0 7px}
-input{width:100%;padding:13px;background:#090909;border:1px solid #735b32;color:white;border-radius:5px}
-.question{text-align:center}
-.question input{max-width:650px;margin:10px auto}
-.action{font-weight:bold;min-width:190px;margin-top:18px}
-.action:hover{filter:brightness(1.15)}
-.card-area{text-align:center;margin:30px 0}
-.tarot-card{width:210px;height:340px;margin:20px auto;background:linear-gradient(145deg,#2b2114,#080706);border:3px double var(--gold);border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:15px;box-shadow:0 0 35px #c39b3d33;position:relative}
-.tarot-card:before{content:"✦";font-size:45px;color:var(--gold);margin:auto}
-.tarot-card .symbol{font-size:65px;color:var(--gold)}
-.tarot-card .cardname{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:23px}
-.tarot-card.reversed{transform:rotate(180deg)}
-.tarot-card.reversed .cardname{transform:rotate(180deg)}
-.result{display:none}
-.answer{font-size:30px;color:var(--gold);text-align:center;font-family:'Cormorant Garamond',serif}
-.reading{line-height:2;color:#e3d8c2;white-space:pre-line}
-.reading h3{font-size:25px;margin-bottom:5px}
-.topic{border-bottom:1px solid #49391e;padding:12px 0}
-.small{color:#a99b80;font-size:12px;text-align:center;margin-top:25px}
-.ar{direction:rtl;text-align:right;font-family:'Cairo',sans-serif}
-footer{text-align:center;padding:25px;color:#927a4b;border-top:1px solid #48381f}
-@media(max-width:600px){.brand{font-size:35px}h1{font-size:30px}.panel{padding:17px}.tarot-card{width:190px;height:310px}}
+a{color:inherit;text-decoration:none}
+.gold{color:var(--gold)}
+header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{max-width:1180px;margin:auto;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:30px;letter-spacing:4px;color:var(--lightgold)}
+.navlinks{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#ddd}
+.navlinks a:hover{color:var(--gold)}
+.lang{background:transparent;color:var(--lightgold);border:1px solid var(--gold);padding:8px 12px;font-size:11px}
+.hero{min-height:510px;display:grid;place-items:center;text-align:center;padding:85px 20px;background:linear-gradient(180deg,rgba(0,0,0,.36),#090909 96%),radial-gradient(ellipse at 50% 25%,#42331c 0%,#17120c 35%,#090909 72%)}
+.hero-inner{max-width:850px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;text-transform:uppercase}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500}
+h1{font-size:clamp(54px,9vw,100px);line-height:1;margin:20px 0;color:var(--lightgold);letter-spacing:5px}
+.hero p{max-width:650px;margin:20px auto;color:#d4cbb9;font-size:14px}
+.goldline{width:90px;height:1px;background:var(--gold);margin:26px auto}
+.primary,.secondary{padding:13px 25px;border:1px solid var(--gold);letter-spacing:1.5px;text-transform:uppercase;font-size:11px;transition:.2s}
+.primary{background:linear-gradient(120deg,#9c7836,#e2c47e);color:#100e09}
+.secondary{background:transparent;color:var(--lightgold)}
+.primary:hover,.secondary:hover{box-shadow:0 0 24px #c7a45b44;transform:translateY(-2px)}
+section{padding:85px 20px;scroll-margin-top:85px}
+.wrap{max-width:1080px;margin:auto}
+.section-head{text-align:center;margin:0 auto 42px;max-width:760px}
+.section-head h2{font-size:clamp(38px,6vw,58px);color:var(--lightgold);margin:8px 0}
+.section-head p{color:var(--muted);font-size:13px}
+.panel{background:linear-gradient(145deg,#15130f,#0e0d0b);border:1px solid var(--line);padding:clamp(22px,4vw,42px);box-shadow:0 18px 55px #0008}
+.formrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:25px 0}
+input,select{background:#090909;color:var(--white);border:1px solid var(--line);padding:13px 15px;min-width:190px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+.result{display:none;margin-top:30px;border-top:1px solid var(--line);padding-top:30px}
+.result.show{display:block}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:25px 0}
+.tarot-card{min-height:225px;border:1px solid var(--gold);background:radial-gradient(ellipse at center,#332719,#100e0b 70%);padding:20px;text-align:center;display:flex;flex-direction:column;justify-content:center;position:relative}
+.tarot-card:before{content:"✧";font-size:28px;color:var(--gold);margin-bottom:8px}
+.tarot-card h3{font-size:25px;color:var(--lightgold);margin:4px 0}
+.tarot-card .suit{font-size:10px;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.reading h3{color:var(--lightgold);font-size:29px;margin:20px 0 5px}
+.reading p{color:#d4cbb9;font-size:13px}
+.reading .position{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.notice{border-left:2px solid var(--gold);padding:13px 17px;color:var(--muted);font-size:11px;margin-top:28px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.choice{padding:22px;border:1px solid var(--line);background:#100f0c}
+.choice h3{color:var(--lightgold);font-size:26px;margin:0 0 8px}
+.choice p{color:var(--muted);font-size:12px}
+#yesResult{text-align:center}
+.answer{font-family:"Cormorant Garamond",serif;font-size:70px;color:var(--lightgold);line-height:1.2}
+footer{padding:40px 20px;text-align:center;border-top:1px solid var(--line);color:#8f8779;font-size:11px}
+footer .brand{font-size:24px}
+.arabic{direction:rtl;font-family:Tahoma,Arial,sans-serif}
+.arabic .navlinks{direction:rtl}
+.arabic .notice{border-left:0;border-right:2px solid var(--gold)}
+.arabic .reading{text-align:right}
+@media(max-width:700px){
+ .nav{flex-wrap:wrap;justify-content:center}.navlinks{justify-content:center;gap:13px}
+ .cards,.split{grid-template-columns:1fr}
+ section{padding:60px 15px}.hero{min-height:430px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">ELIAS SPIRIT</div>
- <div class="subtitle">TAROT • INTUITION • REFLECTION</div>
+ <nav class="nav">
+  <a class="brand" href="#home">ELIAS SPIRIT</a>
+  <div class="navlinks">
+   <a href="#home" data-de="Startseite" data-ar="الرئيسية">Startseite</a>
+   <a href="#tarot" data-de="Tarot" data-ar="التاروت">Tarot</a>
+   <a href="#yesno" data-de="Ja-Nein-Orakel" data-ar="نعم أو لا">Ja-Nein-Orakel</a>
+  </div>
+  <button class="lang" id="languageButton" onclick="toggleLanguage()">عربي</button>
+ </nav>
 </header>
-<div class="lang">
- <button id="deBtn" class="active" onclick="setLang('de')">Deutsch</button>
- <button id="arBtn" onclick="setLang('ar')">العربية اللبنانية</button>
-</div>
-<main id="app">
- <section class="intro">
-  <h1 id="title">Tarot – Ja oder Nein</h1>
-  <p id="introText">Stelle eine klare Frage. Ziehe eine Tarotkarte und entdecke ihre symbolische Botschaft. Nimm dir einen Moment Zeit und konzentriere dich auf das, was dich wirklich beschäftigt.</p>
- </section>
- <section class="panel">
-  <label id="nameLabel" for="visitor">Dein Name</label>
-  <input id="visitor" placeholder="Wie heißt du?">
-  <div class="question">
-   <label id="questionLabel" for="question">Deine Ja-oder-Nein-Frage</label>
-   <input id="question" placeholder="Wird sich meine Liebessituation verändern?">
-   <button class="action" onclick="drawCard()" id="drawButton">✦ Meine Tarotkarte ziehen ✦</button>
+
+<main>
+<section class="hero" id="home">
+ <div class="hero-inner">
+  <div class="eyebrow" data-de="Ein Moment für deine innere Stimme" data-ar="لحظة للاستماع إلى صوتك الداخلي">Ein Moment für deine innere Stimme</div>
+  <h1>ELIAS SPIRIT</h1>
+  <div class="goldline"></div>
+  <p data-de="Entdecke die Symbolik der Tarotkarten. Stelle deine Frage, ziehe deine Karten und nimm dir Zeit, die Bilder und ihre Botschaften in Ruhe zu betrachten."
+     data-ar="اكتشف رموز أوراق التاروت. اسأل سؤالك واسحب أوراقك وخذ وقتك لتتأمل الصور ومعانيها بهدوء.">
+   Entdecke die Symbolik der Tarotkarten. Stelle deine Frage, ziehe deine Karten und nimm dir Zeit, die Bilder und ihre Botschaften in Ruhe zu betrachten.
+  </p>
+  <div class="formrow">
+   <input id="visitorName" type="text" placeholder="Wie dürfen wir dich nennen?" aria-label="Name">
   </div>
- </section>
- <section id="result" class="result">
+  <p id="welcome" class="gold"></p>
+  <a class="primary" href="#tarot" data-de="Tarot entdecken" data-ar="اكتشف التاروت">Tarot entdecken</a>
+ </div>
+</section>
+
+<section id="tarot">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow" data-de="Die Kunst der Karten" data-ar="فن قراءة الأوراق">Die Kunst der Karten</div>
+   <h2 data-de="Tarot-Legung" data-ar="قراءة التاروت">Tarot-Legung</h2>
+   <p data-de="Wähle eine Legung und konzentriere dich auf dein Anliegen. Jede Karte steht für ein eigenes Symbolbild und einen eigenen Impuls."
+      data-ar="اختر طريقة القراءة وركّز على موضوعك. لكل ورقة رمزها الخاص ورسالتها المختلفة.">
+    Wähle eine Legung und konzentriere dich auf dein Anliegen. Jede Karte steht für ein eigenes Symbolbild und einen eigenen Impuls.
+   </p>
+  </div>
   <div class="panel">
-   <div id="greeting" class="answer"></div>
-   <div class="card-area">
-    <div id="card" class="tarot-card">
-     <div class="symbol" id="symbol">☼</div>
-     <div class="cardname" id="cardName"></div>
-    </div>
-    <div id="orientation"></div>
+   <div class="formrow">
+    <input id="tarotQuestion" placeholder="Deine Frage oder dein Thema" data-placeholder-de="Deine Frage oder dein Thema" data-placeholder-ar="سؤالك أو الموضوع الذي يشغلك">
+    <select id="spread">
+     <option value="1" data-de="Eine Karte – dein Impuls" data-ar="ورقة واحدة – رسالتك">Eine Karte – dein Impuls</option>
+     <option value="3" data-de="Drei Karten – Weg, Gegenwart, Tendenz" data-ar="ثلاث أوراق – الماضي والحاضر والاتجاه">Drei Karten – Weg, Gegenwart, Tendenz</option>
+    </select>
    </div>
-   <div class="answer" id="yesno"></div>
-   <p class="reading" id="summary"></p>
+   <div class="controls">
+    <button class="primary" onclick="drawTarot()" data-de="Karten ziehen" data-ar="اسحب الأوراق">Karten ziehen</button>
+    <button class="secondary" onclick="resetTarot()" data-de="Neue Legung" data-ar="قراءة جديدة">Neue Legung</button>
+   </div>
+   <div class="result" id="tarotResult" aria-live="polite">
+    <div class="section-head">
+     <div class="eyebrow" data-de="Deine persönliche Legung" data-ar="قراءتك الخاصة">Deine persönliche Legung</div>
+     <h2 id="tarotHeading">Deine Karten</h2>
+     <p id="questionEcho"></p>
+    </div>
+    <div class="cards" id="cardDisplay"></div>
+    <div id="tarotReading"></div>
+   </div>
+   <div class="notice" data-de="Die Karten dienen als symbolischer Impuls zur Selbstreflexion. Sie können keine sichere Zukunft vorhersagen und ersetzen keine professionelle Beratung."
+        data-ar="الأوراق رموز للتأمل والتفكير. لا يمكنها التنبؤ بالمستقبل بشكل مؤكد ولا تحل محل الاستشارة المتخصصة.">
+    Die Karten dienen als symbolischer Impuls zur Selbstreflexion. Sie können keine sichere Zukunft vorhersagen und ersetzen keine professionelle Beratung.
+   </div>
   </div>
-  <div class="panel" id="details"></div>
+ </div>
+</section>
+
+<section id="yesno" style="background:linear-gradient(180deg,#090909,#151109 50%,#090909)">
+ <div class="wrap">
+  <div class="section-head">
+   <div class="eyebrow" data-de="Eine klare Frage – ein eigener Impuls" data-ar="سؤال واضح – رسالة مستقلة">Eine klare Frage – ein eigener Impuls</div>
+   <h2 data-de="Ja-Nein-Orakel" data-ar="أوراق نعم أو لا">Ja-Nein-Orakel</h2>
+   <p data-de="Dieser Bereich ist unabhängig von der Tarot-Legung. Formuliere eine konkrete Frage, auf die du symbolisch eine Ja-, Nein- oder Vielleicht-Tendenz erhalten möchtest."
+      data-ar="هذا القسم مستقل عن قراءة التاروت. اكتب سؤالاً واضحاً لتحصل على إشارة رمزية: نعم أو لا أو ربما.">
+    Dieser Bereich ist unabhängig von der Tarot-Legung. Formuliere eine konkrete Frage, auf die du symbolisch eine Ja-, Nein- oder Vielleicht-Tendenz erhalten möchtest.
+   </p>
+  </div>
   <div class="panel">
-   <h2 id="adviceTitle">Die Botschaft für dich</h2>
-   <p class="reading" id="advice"></p>
+   <div class="formrow">
+    <input id="yesQuestion" style="width:min(100%,560px)" placeholder="Welche Frage möchtest du stellen?" data-placeholder-de="Welche Frage möchtest du stellen?" data-placeholder-ar="ما السؤال الذي تريد طرحه؟">
+   </div>
+   <div class="controls">
+    <button class="primary" onclick="drawYesNo()" data-de="Antwort ziehen" data-ar="اسحب الإجابة">Antwort ziehen</button>
+    <button class="secondary" onclick="resetYesNo()" data-de="Zurücksetzen" data-ar="إعادة ضبط">Zurücksetzen</button>
+   </div>
+   <div class="result" id="yesResult" aria-live="polite">
+    <div class="eyebrow" data-de="Dein Orakel-Impuls" data-ar="إشارة الأوراق">Dein Orakel-Impuls</div>
+    <div class="answer" id="yesAnswer"></div>
+    <h3 class="serif gold" id="yesCard"></h3>
+    <p id="yesText"></p>
+   </div>
+   <div class="notice" data-de="Ein Ja oder Nein aus diesem Orakel ist keine Garantie und keine Entscheidungsgrundlage für medizinische, rechtliche oder finanzielle Angelegenheiten."
+        data-ar="إجابة نعم أو لا ليست ضماناً ولا ينبغي اعتمادها لاتخاذ قرارات طبية أو قانونية أو مالية.">
+    Ein Ja oder Nein aus diesem Orakel ist keine Garantie und keine Entscheidungsgrundlage für medizinische, rechtliche oder finanzielle Angelegenheiten.
+   </div>
   </div>
-  <div style="text-align:center">
-   <button class="action" onclick="drawCard()" id="again">Eine neue Karte ziehen</button>
-  </div>
- </section>
- <p class="small" id="disclaimer">Tarot ist eine spirituelle und unterhaltsame Form der Selbstreflexion. Es ist keine sichere Vorhersage der Zukunft und ersetzt keine professionelle Beratung. Die Entscheidung liegt immer bei dir.</p>
+ </div>
+</section>
 </main>
-<footer>ELIAS SPIRIT ✦</footer>
+
+<footer>
+ <div class="brand">ELIAS SPIRIT</div>
+ <p data-de="Mystik · Reflexion · Innere Klarheit" data-ar="روحانية · تأمل · وضوح داخلي">Mystik · Reflexion · Innere Klarheit</p>
+ <p>© <span id="year"></span> Elias Spirit</p>
+</footer>
+
 <script>
-let lang='de';
-const majors=[
-['Der Narr','The Fool','☁','Vielleicht','Ein neuer Anfang liegt vor dir. Diese Karte spricht von Mut, Vertrauen und dem Schritt ins Unbekannte. Du musst nicht jede Einzelheit kennen, bevor du beginnst. Achte jedoch darauf, Freiheit nicht mit Unüberlegtheit zu verwechseln.','Der Narr zeigt eine offene Tür. Dein Wunsch kann sich entwickeln, wenn du dich traust, neue Wege zu betreten. Gleichzeitig solltest du die Folgen deiner Entscheidungen bedenken.','Ein Neuanfang, spontane Begegnungen, Leichtigkeit und neue Erfahrungen. In der Liebe kann eine unerwartete Annäherung entstehen. Im Beruf steht die Karte für einen neuen Weg oder eine Idee.'],
-['Der Magier','The Magician','✦','Ja','Der Magier steht für Fähigkeiten, Initiative und bewusste Gestaltung. Du besitzt mehr Möglichkeiten, als du im Moment vielleicht erkennst. Eine Idee kann Wirklichkeit werden, wenn du deine Energie bündelst und konsequent handelst.','Du hast Werkzeuge und Fähigkeiten, um die Situation zu beeinflussen. Warte nicht nur auf ein Zeichen von außen. Ein ehrliches Gespräch oder ein konkreter Schritt kann viel verändern.','In der Liebe stehen Kommunikation und Anziehung im Mittelpunkt. Beruflich ist dies ein Zeichen für Eigeninitiative, Verhandlungsgeschick und neue Chancen. Achte auf Menschen, die schöne Worte machen, aber wenig umsetzen.'],
-['Die Hohepriesterin','The High Priestess','☾','Vielleicht','Die Hohepriesterin symbolisiert Intuition, Stille und verborgenes Wissen. Nicht alles muss sofort ausgesprochen oder entschieden werden. Beobachte, höre aufmerksam zu und gib dir Zeit, zwischen Angst und innerer Klarheit zu unterscheiden.','Die Antwort ist noch nicht vollständig sichtbar. Vielleicht fehlen Informationen oder jemand zeigt noch nicht seine ganze Haltung. Geduld kann dir helfen, die Lage besser zu verstehen.','In Beziehungen geht es um unausgesprochene Gefühle und Vertrauen. Bei Geld und Arbeit solltest du Informationen prüfen, bevor du dich festlegst.'],
-['Die Herrscherin','The Empress','♕','Ja','Die Herrscherin steht für Wachstum, Fürsorge, Sinnlichkeit und Fülle. Etwas kann sich entwickeln, wenn du ihm Raum und Aufmerksamkeit gibst. Sie erinnert dich daran, dass echte Stärke nicht immer laut sein muss.','Eine positive Entwicklung ist möglich. Pflege das, was dir wichtig ist, aber verliere dich nicht darin, für alle anderen zu sorgen. Deine eigenen Bedürfnisse zählen genauso.','In der Liebe stehen Wärme und Zuneigung im Vordergrund. Beruflich kann ein kreatives Projekt wachsen. In der Familie erinnert die Karte an Nähe und gegenseitige Unterstützung.'],
-['Der Herrscher','The Emperor','♔','Ja','Der Herrscher symbolisiert Struktur, Verantwortung und klare Grenzen. Du brauchst einen stabilen Plan statt bloßer Hoffnung. Wenn du konsequent bleibst und deine Entscheidungen ernst nimmst, kann eine Situation an Festigkeit gewinnen.','Ein Ja ist möglich, wenn du Klarheit und Ordnung schaffst. Setze Grenzen und prüfe, ob die andere Seite ebenfalls Verantwortung übernimmt.','In der Liebe geht es um Verlässlichkeit und verbindliche Absichten. Beruflich steht diese Karte für Führung, Planung und Stabilität.'],
-['Der Hierophant','The Hierophant','♜','Ja','Der Hierophant steht für Werte, Tradition, Lernen und verbindliche Vereinbarungen. Er lädt dich ein, auf das zu achten, was langfristig Bestand hat. Nicht jeder schnelle Weg ist der richtige.','Eine positive Antwort ist möglich, besonders wenn Ehrlichkeit, gemeinsame Werte und klare Absprachen vorhanden sind.','In Beziehungen kann es um Ehe, Verbindlichkeit oder familiäre Erwartungen gehen. Beruflich stehen Ausbildung, Mentoren und etablierte Strukturen im Mittelpunkt.'],
-['Die Liebenden','The Lovers','♡','Ja','Die Liebenden stehen für Anziehung, Herzensentscheidungen und gegenseitige Wahl. Es geht nicht nur um Gefühle, sondern auch darum, ob zwei Menschen dieselben Werte und Vorstellungen teilen.','Eine Verbindung kann sich vertiefen, wenn beide ehrlich wählen und Verantwortung übernehmen. Frage dich, ob du aus Liebe handelst oder aus Angst vor dem Alleinsein.','In der Liebe ist diese Karte besonders bedeutungsvoll. Sie spricht von Nähe, Versöhnung und wichtigen Entscheidungen. Bei anderen Themen geht es um eine Wahl, die mit deinen Werten übereinstimmen sollte.'],
-['Der Wagen','The Chariot','⚔','Ja','Der Wagen symbolisiert Entschlossenheit, Bewegung und Selbstkontrolle. Zwei gegensätzliche Kräfte können in eine Richtung gelenkt werden. Du brauchst ein klares Ziel und darfst dich nicht von jeder Stimmung aus der Bahn werfen lassen.','Es gibt gute Möglichkeiten, voranzukommen. Der Erfolg hängt jedoch davon ab, dass du die Richtung bestimmst und konsequent bleibst.','Eine Beziehung kann in Bewegung kommen. Beruflich kann ein Projekt Fahrt aufnehmen. Auch Reisen, Ortswechsel und mutige Entscheidungen werden hervorgehoben.'],
-['Die Kraft','Strength','🦁','Ja','Die Kraft steht für innere Stärke, Geduld und einen ruhigen Umgang mit Herausforderungen. Nicht Druck, sondern Selbstvertrauen und Mitgefühl können eine Situation verändern.','Die Chancen sind positiv, wenn du ruhig und standhaft bleibst. Du musst niemanden kontrollieren, um deine Stärke zu beweisen.','In der Liebe geht es um Verständnis und emotionale Reife. Beruflich hilft dir Ausdauer. In schwierigen Beziehungen sind Respekt und gesunde Grenzen entscheidend.'],
-['Der Eremit','The Hermit','☽','Nein','Der Eremit steht für Rückzug, Selbstprüfung und die Suche nach einer eigenen Wahrheit. Im Moment kann Abstand hilfreicher sein als eine schnelle Antwort. Nicht jede Pause bedeutet ein endgültiges Ende.','Im Augenblick ist die Energie eher zurückhaltend. Es kann sinnvoll sein, nicht zu drängen und zuerst herauszufinden, was du selbst möchtest.','In der Liebe kann Distanz oder Nachdenken eine Rolle spielen. Beruflich ist es eine Zeit für Konzentration, Weiterbildung und sorgfältige Planung.'],
-['Das Rad des Schicksals','Wheel of Fortune','☸','Vielleicht','Das Rad des Schicksals symbolisiert Veränderung, Zyklen und unerwartete Wendungen. Nicht alles liegt in deiner Kontrolle. Eine Situation kann sich bewegen, aber du solltest flexibel bleiben und Chancen bewusst erkennen.','Die Lage ist in Bewegung. Das Ergebnis lässt sich nicht zuverlässig festlegen. Sei offen für eine Entwicklung, die anders aussieht als ursprünglich erwartet.','In Liebe und Beruf können Wendepunkte entstehen. Finanziell mahnt die Karte, nicht allein auf Glück zu setzen.'],
-['Die Gerechtigkeit','Justice','⚖','Vielleicht','Die Gerechtigkeit steht für Wahrheit, Ausgleich und Konsequenzen. Entscheidungen sollten auf Fakten beruhen. Was fair ist, muss nicht immer bequem sein, kann aber langfristig Klarheit schaffen.','Die Antwort hängt von den tatsächlichen Umständen ab. Ehrlichkeit und faire Entscheidungen sind jetzt wichtiger als Wunschdenken.','In Beziehungen geht es um Gleichgewicht und klare Absprachen. Beruflich kann es um Verträge, Entscheidungen oder Verantwortlichkeit gehen.'],
-['Der Gehängte','The Hanged Man','⟡','Nein','Der Gehängte symbolisiert Stillstand, Geduld und eine neue Perspektive. Ein erzwungener Schritt bringt dich möglicherweise nicht weiter. Manchmal wird Klarheit erst sichtbar, wenn du aufhörst, an einer bestimmten Vorstellung festzuhalten.','Im Moment ist wenig Bewegung erkennbar. Versuche nicht, eine Antwort zu erzwingen. Prüfe, was du loslassen oder anders betrachten kannst.','In der Liebe kann eine Warteschleife bestehen. Beruflich ist es sinnvoll, Pläne zu überdenken und keine überstürzten Entscheidungen zu treffen.'],
-['Der Tod','Death','☠','Nein','Der Tod steht im Tarot für Abschluss, Wandlung und das Ende eines alten Kapitels. Er bedeutet normalerweise keinen körperlichen Tod. Etwas darf sich verändern, damit ein neuer Abschnitt beginnen kann.','Ein unverändertes Weitergehen ist eher unwahrscheinlich. Die Karte lädt dich ein, Abschied von einer alten Form zu nehmen und Raum für Entwicklung zu schaffen.','In der Liebe kann ein altes Beziehungsmuster enden. Beruflich kann ein Wechsel oder eine Neuorientierung wichtig werden.'],
-['Die Mäßigkeit','Temperance','⚗','Ja','Die Mäßigkeit steht für Heilung, Geduld und harmonisches Zusammenführen. Extreme helfen dir jetzt weniger als ein ausgewogener Weg. Kleine, beständige Schritte können mehr bewirken als große Versprechen.','Ein positives Ergebnis ist möglich, wenn du nichts überstürzt und einen fairen Mittelweg findest.','In der Liebe geht es um Versöhnung und Ausgleich. Bei Geld und Arbeit ist eine ruhige, langfristige Strategie sinnvoll.'],
-['Der Teufel','The Devil','⛓','Nein','Der Teufel symbolisiert Abhängigkeit, Versuchung und Muster, die dich festhalten. Er fragt, ob du wirklich frei entscheidest oder ob Angst, Eifersucht, Kontrolle oder Gewohnheit dich bestimmen.','Ein klares Ja wäre im Moment nicht ratsam. Erkenne zuerst, was dich bindet und ob die Situation dir guttut.','In Beziehungen können Besitzdenken und ungesunde Abhängigkeiten sichtbar werden. Finanziell warnt die Karte vor riskanten Versprechen und impulsiven Entscheidungen.'],
-['Der Turm','The Tower','⚡','Nein','Der Turm steht für eine Erschütterung, eine plötzliche Erkenntnis oder den Zusammenbruch einer instabilen Vorstellung. Das kann unangenehm sein, aber auch helfen, auf einer ehrlicheren Grundlage neu aufzubauen.','Die bestehende Situation wirkt nicht stabil genug für ein unbeschwertes Ja. Prüfe, was wirklich tragfähig ist.','In der Liebe können Wahrheiten ans Licht kommen. Im Beruf kann ein Plan verändert werden müssen. Bleibe besonnen und sichere wichtige Grundlagen.'],
-['Der Stern','The Star','☆','Ja','Der Stern symbolisiert Hoffnung, Erneuerung und Vertrauen. Nach einer schwierigen Phase darf wieder Zuversicht entstehen. Er verspricht keine Wunder, erinnert dich aber daran, dass Heilung und neue Perspektiven möglich sind.','Eine hoffnungsvolle Entwicklung ist möglich. Bleibe offen, aber verbinde Hoffnung mit realistischen Schritten.','In der Liebe steht der Stern für ehrliche Nähe und neues Vertrauen. Beruflich kann eine inspirierende Möglichkeit entstehen.'],
-['Der Mond','The Moon','☾','Vielleicht','Der Mond steht für Gefühle, Unsicherheit und Dinge, die noch nicht klar erkennbar sind. Ängste können die Wahrnehmung beeinflussen. Prüfe Vermutungen und gib dir Zeit, bis die Situation deutlicher wird.','Noch ist nicht genug Klarheit vorhanden. Verlasse dich nicht allein auf Gerüchte, Träume oder Befürchtungen.','In der Liebe kann Unklarheit herrschen. Beruflich solltest du Vereinbarungen genau prüfen. Achte auf deine Gefühle, aber unterscheide sie von überprüfbaren Tatsachen.'],
-['Die Sonne','The Sun','☀','Ja','Die Sonne symbolisiert Freude, Offenheit und Lebenskraft. Sie lädt dich ein, Dinge klar anzusprechen und dich nicht kleiner zu machen, als du bist. Eine positive Phase kann entstehen, wenn du ehrlich und aktiv bleibst.','Die Karte gibt eine sehr positive symbolische Antwort. Vertraue auf deine Fähigkeiten und bleibe zugleich aufmerksam für die Realität.','In der Liebe stehen Wärme und Offenheit im Vordergrund. Beruflich können Anerkennung und sichtbare Fortschritte entstehen.'],
-['Das Gericht','Judgement','♢','Ja','Das Gericht steht für Erwachen, Rückblick und eine wichtige Entscheidung. Ein altes Thema kann erneut Aufmerksamkeit verlangen, damit du bewusst damit abschließen oder einen neuen Umgang finden kannst.','Eine neue Chance ist möglich, wenn du aus vergangenen Erfahrungen lernst und Verantwortung übernimmst.','In der Liebe kann eine Aussprache oder ein Wiedersehen Thema sein. Beruflich kann eine Entscheidung oder ein Neustart anstehen.'],
-['Die Welt','The World','◎','Ja','Die Welt symbolisiert Vollendung, Integration und einen erreichten Meilenstein. Ein längerer Weg kann zu einem sinnvollen Abschluss kommen. Sie erinnert dich daran, deine Entwicklung anzuerkennen und neue Ziele zu setzen.','Eine positive symbolische Antwort. Du bist möglicherweise näher an einem Abschluss, als du denkst. Bleibe konsequent bis zum letzten Schritt.','In Beziehungen kann eine reife Phase entstehen. Beruflich steht die Karte für Erfolg, Abschluss und neue Horizonte. Reisen und internationale Kontakte können eine Rolle spielen.']
+const cards = [
+["Der Narr","The Fool","الأحمق","Ein Neubeginn liegt in der Luft. Der Narr lädt dich ein, offen zu bleiben und einen Schritt ins Unbekannte zu wagen. Prüfe dabei, ob dein Mut von Vertrauen oder von unüberlegter Hast getragen wird.","بداية جديدة تلوح في الأفق. تدعوك هذه الورقة إلى الانفتاح وخوض تجربة جديدة، مع التمييز بين الشجاعة والتسرّع.","Große Offenheit, aber noch wenig Planung.","انفتاح كبير، لكن التخطيط ما زال محدوداً.","Major"],
+["Der Magier","The Magician","الساحر","Du verfügst über Fähigkeiten und Möglichkeiten, die du vielleicht unterschätzt. Jetzt geht es darum, Absicht und Handlung zusammenzubringen und deine Ressourcen bewusst einzusetzen.","لديك قدرات وإمكانيات قد لا تنتبه إليها. حان الوقت لتحويل نيتك إلى عمل واستخدام ما تملكه بوعي.","Starker Gestaltungswille und gute Voraussetzungen.","إرادة قوية وظروف مناسبة.","Major"],
+["Die Hohepriesterin","The High Priestess","الكاهنة الكبرى","Nicht jede Antwort entsteht durch Nachfragen. Beobachte Zwischentöne, Träume und deine Reaktionen. Gib einer Angelegenheit Zeit, bevor du dich festlegst.","ليست كل الإجابات تأتي من كثرة الأسئلة. انتبه إلى التفاصيل وأحاسيسك وأحلامك، وأعطِ الأمور وقتاً قبل اتخاذ القرار.","Intuition, Zurückhaltung und verborgenes Wissen.","حدس وهدوء ومعرفة غير ظاهرة.","Major"],
+["Die Herrscherin","The Empress","الإمبراطورة","Wachstum entsteht dort, wo Fürsorge und Geduld zusammenkommen. Diese Karte spricht von Kreativität, Geborgenheit und dem Wunsch, etwas Wertvolles wachsen zu lassen.","النمو يحتاج إلى الاهتمام والصبر. ترمز هذه الورقة إلى الإبداع والحنان والرغبة في بناء شيء جميل ومستقر.","Fruchtbarkeit, Wärme und Entwicklung.","عطاء ودفء وتطوّر.","Major"],
+["Der Herrscher","The Emperor","الإمبراطور","Struktur und klare Grenzen helfen dir, eine unübersichtliche Lage zu ordnen. Übernimm Verantwortung, ohne dabei starr zu werden oder andere zu kontrollieren.","يساعدك التنظيم ووضع الحدود الواضحة على ترتيب الأمور. تحمّل المسؤولية من دون تشدّد أو محاولة السيطرة على الآخرين.","Ordnung, Führung und Verbindlichkeit.","نظام وقيادة والتزام.","Major"],
+["Der Hierophant","The Hierophant","الكاهن","Tradition, Werte und verlässliche Orientierung stehen im Mittelpunkt. Frage dich, welche Regeln dir wirklich dienen und welche du nur aus Gewohnheit befolgst.","القيم والتقاليد والإرشاد الموثوق هي محور هذه الورقة. اسأل نفسك أي القواعد تناسبك وأيها تتبعها فقط بسبب العادة.","Lernen, Rat und gemeinsame Werte.","تعلّم ونصيحة وقيم مشتركة.","Major"],
+["Die Liebenden","The Lovers","العشّاق","Eine Herzensangelegenheit verlangt Ehrlichkeit und eine bewusste Entscheidung. Nähe entsteht nicht allein durch Anziehung, sondern auch durch Respekt und gemeinsame Werte.","هناك موضوع عاطفي يحتاج إلى الصراحة والاختيار الواعي. القرب الحقيقي لا يقوم على الانجذاب فقط، بل على الاحترام والقيم المشتركة.","Verbindung, Wahl und gegenseitige Achtung.","ارتباط واختيار واحترام متبادل.","Major"],
+["Der Wagen","The Chariot","العربة","Du kannst vorankommen, wenn du deine Kräfte bündelst. Unterschiedliche Wünsche müssen nicht gegeneinander arbeiten – gib ihnen eine klare Richtung.","يمكنك التقدّم عندما تجمع طاقتك وتركّزها. لا تدع الرغبات المختلفة تشتّتك، بل حدّد لها اتجاهاً واضحاً.","Entschlossenheit und zielgerichtete Bewegung.","إصرار وتقدّم نحو هدف.","Major"],
+["Die Kraft","Strength","القوة","Wahre Stärke zeigt sich in Selbstbeherrschung und Mitgefühl. Eine schwierige Situation lässt sich möglicherweise besser durch Ruhe als durch Druck beeinflussen.","القوة الحقيقية تظهر في ضبط النفس والرحمة. قد تتمكّن من التعامل مع موقف صعب بالهدوء بدلاً من الضغط.","Geduld, Mut und innere Stabilität.","صبر وشجاعة وثبات داخلي.","Major"],
+["Der Eremit","The Hermit","الناسك","Ein Rückzug kann dir helfen, deine eigene Stimme wieder wahrzunehmen. Suche nicht endlos nach Antworten im Außen – nimm dir bewusst Zeit für Klarheit.","قد تساعدك العزلة الهادئة على سماع صوتك الداخلي من جديد. لا تبحث دائماً عن الإجابات خارج نفسك، وخذ وقتاً للتفكير.","Innenschau, Abstand und Weisheit.","تأمّل وهدوء وحكمة.","Major"],
+["Das Rad des Schicksals","Wheel of Fortune","عجلة الحظ","Eine Veränderung des Rhythmus ist möglich. Nicht alles lässt sich kontrollieren; wichtig ist, wie flexibel du auf neue Umstände reagierst.","قد تتغيّر الظروف أو تتبدّل المرحلة. ليس كل شيء تحت سيطرتك، والمهم هو قدرتك على التكيّف.","Wendepunkt und Bewegung.","تحوّل وتغيير في المسار.","Major"],
+["Die Gerechtigkeit","Justice","العدالة","Klarheit entsteht durch Ehrlichkeit und einen nüchternen Blick auf Fakten. Achte auf Ausgewogenheit und übernimm deinen Anteil an einer Entscheidung.","يأتي الوضوح من الصراحة والنظر إلى الحقائق بهدوء. ابحث عن التوازن وتحمّل مسؤوليتك في القرار.","Fairness, Konsequenz und Wahrheit.","إنصاف ونتائج وحقائق.","Major"],
+["Der Gehängte","The Hanged Man","المعلّق","Ein Aufschub muss kein Scheitern sein. Betrachte die Situation aus einem anderen Blickwinkel und prüfe, ob Loslassen gerade hilfreicher ist als Erzwingen.","التأخير لا يعني الفشل دائماً. حاول رؤية الموضوع من زاوية مختلفة، فقد يكون ترك الأمور أفضل من إجبارها.","Pause, Perspektivwechsel und Hingabe.","توقّف وتغيير نظرة وتقبّل.","Major"],
+["Der Tod","Death","الموت","Diese Karte steht symbolisch für Abschluss und Wandlung, nicht für einen tatsächlichen Todesfall. Etwas Altes darf enden, damit du Raum für eine neue Lebensphase schaffst.","ترمز هذه الورقة إلى نهاية مرحلة وتحوّل، وليس إلى موت حقيقي. قد تحتاج إلى ترك شيء قديم لفتح المجال لبداية جديدة.","Abschluss und tiefgreifende Veränderung.","نهاية مرحلة وتغيير عميق.","Major"],
+["Die Mäßigkeit","Temperance","الاعتدال","Finde das richtige Maß. Gegensätze können sich ergänzen, wenn du ihnen Zeit gibst und nicht jede Entwicklung beschleunigen möchtest.","ابحث عن التوازن والاعتدال. قد تتكامل الأمور المتناقضة إذا منحتها الوقت ولم تحاول استعجال كل شيء.","Ausgleich, Geduld und Heilung im übertragenen Sinn.","توازن وصبر وراحة نفسية.","Major"],
+["Der Teufel","The Devil","الشيطان","Achte auf Abhängigkeiten, Versuchungen oder Muster, die dich klein halten. Die Karte fordert dich auf, ehrlich zu prüfen, wo du deine Freiheit zurückgewinnen kannst.","انتبه إلى التعلّق أو العادات التي تقيّدك. تدعوك الورقة إلى معرفة ما الذي يمنعك من استعادة حريتك.","Bindung, Verlockung und Selbstprüfung.","تعلّق وإغراء ومراجعة الذات.","Major"],
+["Der Turm","The Tower","البرج","Eine bisherige Vorstellung kann ins Wanken geraten. Auch wenn Veränderung unbequem ist, kann sie dir zeigen, worauf du wirklich bauen kannst.","قد تهتزّ فكرة أو قناعة قديمة. رغم أن التغيير قد يكون صعباً، إلا أنه يساعدك على معرفة ما يستحق أن تبني عليه.","Erschütterung, Erkenntnis und Neuordnung.","اهتزاز واكتشاف وإعادة ترتيب.","Major"],
+["Der Stern","The Star","النجم","Nach einer anstrengenden Phase darf wieder Hoffnung entstehen. Richte deinen Blick auf das, was dich stärkt, und nähre Zuversicht durch kleine konkrete Schritte.","بعد فترة متعبة يمكن أن يعود الأمل. ركّز على ما يمنحك القوة وابنِ الثقة بخطوات صغيرة وواضحة.","Hoffnung, Erneuerung und Inspiration.","أمل وتجدد وإلهام.","Major"],
+["Der Mond","The Moon","القمر","Nicht alles ist gerade klar erkennbar. Ängste und Vermutungen können die Wahrnehmung färben. Sammle Informationen, bevor du aus Unsicherheit Schlüsse ziehst.","ليست كل الأمور واضحة الآن. قد تؤثّر المخاوف والتوقّعات على نظرتك. اجمع المعلومات قبل إصدار الأحكام.","Unklarheit, Gefühle und innere Bilder.","غموض ومشاعر وصور داخلية.","Major"],
+["Die Sonne","The Sun","الشمس","Offenheit und Lebensfreude können wieder mehr Raum bekommen. Teile Erfolge, sprich ehrlich und erlaube dir, einen schönen Moment bewusst zu genießen.","قد يعود الفرح والوضوح إلى حياتك. شارك نجاحاتك وتحدّث بصراحة واسمح لنفسك بالاستمتاع باللحظات الجميلة.","Klarheit, Wärme und Zuversicht.","وضوح وفرح وثقة.","Major"],
+["Das Gericht","Judgement","الحُكم","Eine Erkenntnis lädt dich ein, Bilanz zu ziehen und eine alte Angelegenheit neu zu betrachten. Entscheidend ist, was du aus deiner Erfahrung machst.","هناك إدراك جديد يدعوك إلى مراجعة الماضي والنظر إلى موضوع قديم بطريقة مختلفة. الأهم هو ما تتعلّمه من تجربتك.","Erwachen, Rückblick und Neubewertung.","وعي ومراجعة وتقييم جديد.","Major"],
+["Die Welt","The World","العالم","Ein Kreis kann sich schließen. Würdige, was du erreicht hast, und erkenne, welche Fähigkeiten du auf deinem nächsten Weg mitnehmen möchtest.","قد تكتمل مرحلة من حياتك. قدّر ما أنجزته وحدّد المهارات والخبرات التي تريد أن تأخذها معك إلى المرحلة التالية.","Vollendung, Integration und Weitblick.","اكتمال وتكامل ونظرة واسعة.","Major"],
+
+["Ass der Stäbe","Ace of Wands","آس العصي","Ein Funke Begeisterung kann zu einem neuen Vorhaben werden. Beginne klein, aber gib deiner Idee eine echte Chance.","قد تتحوّل شرارة الحماس إلى مشروع جديد. ابدأ بخطوة صغيرة وامنح فكرتك فرصة حقيقية.","Neuer Antrieb und kreative Initiative.","حماس جديد ومبادرة إبداعية.","Wands"],
+["Zwei der Stäbe","Two of Wands","اثنان العصي","Du blickst über das Gewohnte hinaus. Plane den nächsten Schritt und vergleiche deine Möglichkeiten, bevor du dich festlegst.","أنت تنظر إلى ما هو أبعد من المعتاد. خطّط لخطوتك القادمة وقارن الخيارات قبل أن تقرّر.","Planung und Entscheidung zwischen Wegen.","تخطيط واختيار بين طرق.","Wands"],
+["Drei der Stäbe","Three of Wands","ثلاثة العصي","Deine Vorbereitung beginnt, Perspektiven zu öffnen. Bleib aufmerksam für Chancen, die durch Zusammenarbeit oder einen weiteren Horizont entstehen.","قد تبدأ استعداداتك بفتح آفاق جديدة. انتبه للفرص التي تأتي من التعاون أو توسيع نظرتك.","Erweiterung und erste Ergebnisse.","توسّع ونتائج أولى.","Wands"],
+["Vier der Stäbe","Four of Wands","أربعة العصي","Ein gemeinsamer Erfolg oder ein Gefühl von Zugehörigkeit verdient Anerkennung. Schaffe Raum für Begegnung und Stabilität.","يستحق النجاح المشترك أو الشعور بالانتماء الاحتفال. افتح مساحة للقاء والاستقرار.","Feier, Zuhause und Gemeinschaft.","احتفال وبيت ومجتمع.","Wands"],
+["Fünf der Stäbe","Five of Wands","خمسة العصي","Unterschiedliche Meinungen können Reibung erzeugen. Nutze den Wettbewerb als Antrieb, ohne aus jeder Meinungsverschiedenheit einen Kampf zu machen.","قد تؤدّي الآراء المختلفة إلى توتّر. استفد من التحدّي من دون تحويل كل اختلاف إلى معركة.","Wettstreit und unterschiedliche Interessen.","منافسة واختلاف مصالح.","Wands"],
+["Sechs der Stäbe","Six of Wands","ستة العصي","Ein Fortschritt wird sichtbar und kann Anerkennung bringen. Bleib bescheiden und vergiss nicht, wer dich auf dem Weg unterstützt hat.","قد يظهر تقدّمك ويحصل على التقدير. حافظ على تواضعك ولا تنسَ من وقف إلى جانبك.","Anerkennung und sichtbarer Erfolg.","تقدير ونجاح ظاهر.","Wands"],
+["Sieben der Stäbe","Seven of Wands","سبعة العصي","Stehe für deine Position ein, wenn sie dir wichtig ist. Wähle deine Auseinandersetzungen bewusst und schütze deine Grenzen.","دافع عن موقفك إذا كان مهماً بالنسبة إليك. اختر معاركك بوعي واحمِ حدودك.","Standhaftigkeit und Selbstbehauptung.","ثبات ودفاع عن النفس.","Wands"],
+["Acht der Stäbe","Eight of Wands","ثمانية العصي","Nach einer Wartezeit kann Bewegung entstehen. Halte deine Kommunikation klar und sei bereit, auf neue Informationen zu reagieren.","بعد فترة انتظار قد تتحرّك الأمور بسرعة. اجعل تواصلك واضحاً وكن مستعداً للتعامل مع المعلومات الجديدة.","Tempo, Nachrichten und Dynamik.","سرعة وأخبار وحركة.","Wands"],
+["Neun der Stäbe","Nine of Wands","تسعة العصي","Du hast bereits viel ausgehalten. Schütze deine Kraft, lerne aus früheren Erfahrungen und gib nicht aus reiner Erschöpfung auf.","لقد تجاوزت الكثير. احمِ طاقتك وتعلّم من تجاربك السابقة ولا تستسلم فقط بسبب التعب.","Ausdauer und gesunde Wachsamkeit.","صمود وانتباه وحذر صحي.","Wands"],
+["Zehn der Stäbe","Ten of Wands","عشرة العصي","Zu viele Aufgaben liegen auf deinen Schultern. Prüfe, was wirklich deine Verantwortung ist und wo du Unterstützung annehmen kannst.","تحمل على كتفيك مسؤوليات كثيرة. راجع ما يقع فعلاً على عاتقك وأين يمكنك قبول المساعدة.","Überlastung und Verantwortung.","ضغط ومسؤولية.","Wands"],
+["Bube der Stäbe","Page of Wands","صفحة العصي","Neugier und Entdeckergeist melden sich. Eine Idee verdient einen ersten Versuch, auch wenn du noch nicht alle Antworten kennst.","الفضول وروح الاكتشاف حاضران. تستحق فكرة جديدة أن تجرّبها حتى لو لم تكن كل الإجابات واضحة.","Neugier und neue Inspiration.","فضول وإلهام جديد.","Wands"],
+["Ritter der Stäbe","Knight of Wands","فارس العصي","Tatkraft bringt Schwung, kann aber auch ungeduldig werden. Handle mutig und prüfe, ob du deine Begeisterung langfristig tragen kannst.","الحماس يمنحك دفعة قوية، لكنه قد يتحوّل إلى استعجال. تحرّك بشجاعة وفكّر إن كنت قادراً على الاستمرار.","Abenteuer und impulsiver Tatendrang.","مغامرة واندفاع.","Wands"],
+["Königin der Stäbe","Queen of Wands","ملكة العصي","Selbstvertrauen und Ausstrahlung helfen dir, deinen Platz einzunehmen. Zeige deine Fähigkeiten, ohne dich mit anderen messen zu müssen.","الثقة بالنفس والحضور يساعدانك على إثبات مكانتك. أظهر قدراتك من دون مقارنة نفسك بالآخرين.","Charisma und selbstbewusste Kreativität.","كاريزما وإبداع وثقة.","Wands"],
+["König der Stäbe","King of Wands","ملك العصي","Eine Vision braucht Führung und konsequente Umsetzung. Übernimm Verantwortung und inspiriere andere durch dein Beispiel.","الرؤية تحتاج إلى قيادة وتنفيذ ثابت. تحمّل المسؤولية وألهم الآخرين من خلال أفعالك.","Vision und verantwortungsvolle Führung.","رؤية وقيادة مسؤولة.","Wands"],
+
+["Ass der Kelche","Ace of Cups","آس الكؤوس","Ein Gefühl möchte Raum bekommen. Offenheit, Versöhnung oder ein kreativer Neubeginn können entstehen, wenn du ehrlich mit dir selbst bist.","هناك شعور يحتاج إلى مساحة. قد يظهر انفتاح أو مصالحة أو بداية إبداعية عندما تكون صادقاً مع نفسك.","Gefühlsbeginn und emotionale Offenheit.","بداية عاطفية وانفتاح.","Cups"],
+["Zwei der Kelche","Two of Cups","اثنان الكؤوس","Eine Begegnung kann von gegenseitigem Respekt getragen sein. Achte darauf, ob Geben und Nehmen in einem ausgewogenen Verhältnis stehen.","قد تقوم علاقة أو لقاء على الاحترام المتبادل. انتبه إلى وجود توازن بين العطاء والأخذ.","Partnerschaft und Gegenseitigkeit.","شراكة وتبادل متوازن.","Cups"],
+["Drei der Kelche","Three of Cups","ثلاثة الكؤوس","Freundschaft und gemeinsames Erleben bringen Leichtigkeit. Suche den Kontakt zu Menschen, bei denen du dich angenommen fühlst.","الصداقة واللحظات المشتركة تمنحك الفرح. اقترب من الأشخاص الذين تشعر معهم بالقبول والراحة.","Freundschaft und gemeinsames Feiern.","صداقة وفرح مشترك.","Cups"],
+["Vier der Kelche","Four of Cups","أربعة الكؤوس","Unzufriedenheit kann deinen Blick verengen. Prüfe, ob du eine Möglichkeit übersiehst, weil du innerlich noch an einer Enttäuschung festhältst.","قد يجعل عدم الرضا نظرتك محدودة. اسأل نفسك إن كنت لا ترى فرصة موجودة بسبب تعلّقك بخيبة قديمة.","Rückzug und übersehene Möglichkeiten.","انسحاب وفرص غير ملحوظة.","Cups"],
+["Fünf der Kelche","Five of Cups","خمسة الكؤوس","Eine Enttäuschung verdient Anerkennung, aber sie ist nicht deine ganze Geschichte. Nimm dir Zeit für Trauer und richte den Blick langsam auf das Verfügbare.","تستحق خيبتك أن تعترف بها، لكنها ليست قصتك كلها. خذ وقتك للحزن ثم انظر تدريجياً إلى ما لا يزال متاحاً.","Verlustgefühl und behutsame Neuorientierung.","شعور بالخسارة وبداية تعافٍ.","Cups"],
+["Sechs der Kelche","Six of Cups","ستة الكؤوس","Erinnerungen und vertraute Menschen können wieder wichtig werden. Genieße schöne Rückblicke, ohne die Vergangenheit mit der Gegenwart zu verwechseln.","قد تعود الذكريات أو العلاقات القديمة إلى الواجهة. استمتع بالذكريات الجميلة من دون الخلط بين الماضي والحاضر.","Nostalgie und vertraute Nähe.","حنين وقرب مألوف.","Cups"],
+["Sieben der Kelche","Seven of Cups","سبعة الكؤوس","Viele Wünsche und Möglichkeiten stehen nebeneinander. Unterscheide zwischen einer echten Chance und einer schönen Vorstellung ohne Grundlage.","هناك رغبات واحتمالات كثيرة. ميّز بين الفرصة الحقيقية والخيال الجميل الذي لا يستند إلى واقع.","Fantasie und notwendige Klarheit.","خيال وحاجة إلى الوضوح.","Cups"],
+["Acht der Kelche","Eight of Cups","ثمانية الكؤوس","Etwas erfüllt dich nicht mehr wie früher. Der Schritt weg davon kann traurig sein, aber auch Platz für eine ehrlichere Richtung schaffen.","هناك أمر لم يعد يمنحك ما كان يمنحك سابقاً. الابتعاد عنه قد يكون مؤلماً لكنه قد يفتح طريقاً أكثر صدقاً.","Loslassen und Sinnsuche.","ترك شيء والبحث عن معنى.","Cups"],
+["Neun der Kelche","Nine of Cups","تسعة الكؤوس","Ein Wunsch oder persönlicher Erfolg verdient Anerkennung. Achte zugleich darauf, dass äußere Erfüllung mit innerer Zufriedenheit zusammenpasst.","يستحق أحد أمنياتك أو إنجازاتك التقدير. انتبه أيضاً إلى أن ينسجم النجاح الخارجي مع راحتك الداخلية.","Zufriedenheit und erfüllte Wünsche.","رضا وأمنيات تتحقق جزئياً أو كلياً.","Cups"],
+["Zehn der Kelche","Ten of Cups","عشرة الكؤوس","Gemeinschaft, Familie und emotionale Sicherheit rücken in den Mittelpunkt. Pflege Beziehungen, in denen Respekt und Zugehörigkeit gelebt werden.","العائلة والانتماء والأمان العاطفي في المقدمة. اهتم بالعلاقات التي يسودها الاحترام والشعور بالانتماء.","Harmonie und Verbundenheit.","انسجام وترابط.","Cups"],
+["Bube der Kelche","Page of Cups","صفحة الكؤوس","Eine zarte Botschaft, kreative Idee oder neue Gefühlsregung kann dich überraschen. Bleib offen, aber interpretiere nicht jedes Zeichen als Versprechen.","قد تفاجئك رسالة لطيفة أو فكرة إبداعية أو إحساس جديد. كن منفتحاً لكن لا تعتبر كل إشارة وعداً.","Sensibilität und emotionale Neugier.","حساسية وفضول عاطفي.","Cups"],
+["Ritter der Kelche","Knight of Cups","فارس الكؤوس","Romantik und Idealismus prägen die Situation. Lass dich von schönen Gesten berühren, achte aber darauf, dass Worte und Taten zusammenpassen.","الرومانسية والمثالية حاضرتان. استمتع بالكلمات الجميلة، لكن تأكد من توافق الأقوال مع الأفعال.","Romantik und Herzensangebot.","رومانسية وعرض عاطفي.","Cups"],
+["Königin der Kelche","Queen of Cups","ملكة الكؤوس","Einfühlungsvermögen ist eine Stärke. Höre auf deine Gefühle, ohne die Bedürfnisse anderer über deine eigenen Grenzen zu stellen.","التعاطف قوة لديك. استمع إلى مشاعرك من دون أن تضع احتياجات الآخرين فوق حدودك الشخصية.","Mitgefühl und emotionale Reife.","تعاطف ونضج عاطفي.","Cups"],
+["König der Kelche","King of Cups","ملك الكؤوس","Reife zeigt sich darin, Gefühle wahrzunehmen und dennoch besonnen zu handeln. Suche einen ruhigen Umgang mit intensiven Emotionen.","النضج يظهر في فهم المشاعر والتصرّف بحكمة. حاول التعامل بهدوء مع الأحاسيس القوية.","Emotionale Stabilität und Verständnis.","ثبات عاطفي وتفهّم.","Cups"],
+
+["Ass der Schwerter","Ace of Swords","آس السيوف","Ein klarer Gedanke kann einen Knoten lösen. Benenne die Wahrheit respektvoll und trenne Beobachtungen von Vermutungen.","قد تساعدك فكرة واضحة على حلّ مشكلة. عبّر عن الحقيقة باحترام وافصل بين الوقائع والتوقّعات.","Klarheit und geistiger Neubeginn.","وضوح وبداية فكرية.","Swords"],
+["Zwei der Schwerter","Two of Swords","اثنان السيوف","Eine Entscheidung wird vertagt, weil wichtige Informationen oder innere Bereitschaft fehlen. Schau hin, statt die Spannung dauerhaft auszublenden.","يتم تأجيل قرار بسبب نقص المعلومات أو عدم الاستعداد الداخلي. واجه الموضوع بدلاً من تجاهل التوتر.","Unentschlossenheit und Abwägung.","تردّد وموازنة الخيارات.","Swords"],
+["Drei der Schwerter","Three of Swords","ثلاثة السيوف","Worte oder Erfahrungen können verletzt haben. Erlaube dir, Schmerz ernst zu nehmen, und suche einen Weg, der Heilung statt endloser Wiederholung ermöglicht.","قد تكون كلمات أو تجارب سببت ألماً. اعترف بمشاعرك وابحث عن طريق يساعدك على التعافي بدلاً من تكرار الوجع.","Kummer und ehrliche Verarbeitung.","حزن ومعالجة صادقة.","Swords"],
+["Vier der Schwerter","Four of Swords","أربعة السيوف","Eine Pause ist sinnvoll, bevor du weiterkämpfst. Ruhe, Abstand und geordnete Gedanken können deine nächste Entscheidung verbessern.","الراحة ضرورية قبل مواصلة المواجهة. الهدوء والابتعاد قليلاً وترتيب الأفكار قد يساعدونك في قرارك القادم.","Erholung und mentale Entlastung.","راحة وتخفيف الضغط الذهني.","Swords"],
+["Fünf der Schwerter","Five of Swords","خمسة السيوف","Ein Streit kann einen hohen Preis haben, selbst wenn jemand scheinbar gewinnt. Frage dich, welches Ergebnis langfristig wirklich hilfreich ist.","قد تكون للخلاف كلفة كبيرة حتى لو بدا أن أحد الأطراف انتصر. اسأل نفسك ما النتيجة المفيدة على المدى البعيد.","Konflikt und fragwürdiger Sieg.","خلاف وانتصار غير مريح.","Swords"],
+["Sechs der Schwerter","Six of Swords","ستة السيوف","Du bewegst dich gedanklich oder praktisch aus einer belastenden Lage heraus. Der Übergang braucht Zeit, doch Abstand kann neue Perspektiven eröffnen.","أنت تنتقل ذهنياً أو عملياً بعيداً عن وضع متعب. يحتاج الانتقال إلى وقت، لكن المسافة قد تفتح آفاقاً جديدة.","Übergang und allmähliche Entlastung.","انتقال وراحة تدريجية.","Swords"],
+["Sieben der Schwerter","Seven of Swords","سبعة السيوف","Nicht alles wird offen ausgesprochen. Prüfe Informationen sorgfältig und handle integer, statt dich auf Täuschung oder heimliche Umwege zu verlassen.","ليس كل شيء يُقال بوضوح. تحقّق من المعلومات وتصرّف بنزاهة بدلاً من الاعتماد على الخداع أو الطرق الملتوية.","Vorsicht und strategisches Denken.","حذر وتفكير استراتيجي.","Swords"],
+["Acht der Schwerter","Eight of Swords","ثمانية السيوف","Du könntest dich stärker eingeschränkt fühlen, als du tatsächlich bist. Suche nach kleinen Handlungsspielräumen und hole dir Unterstützung, wenn nötig.","قد تشعر بأنك محاصر أكثر مما أنت عليه فعلاً. ابحث عن خطوات صغيرة تمنحك حرية أكبر واطلب المساعدة عند الحاجة.","Gedankliche Begrenzung und neue Optionen.","قيود ذهنية وخيارات جديدة.","Swords"],
+["Neun der Schwerter","Nine of Swords","تسعة السيوف","Sorgen können nachts größer wirken als am Tag. Teile deine Belastung mit einer vertrauten Person und unterscheide zwischen einer Angst und einem belegten Fakt.","قد تبدو المخاوف أكبر في الليل. شارك ما يثقل قلبك مع شخص تثق به وميّز بين الخوف والحقيقة المثبتة.","Sorgen und gedankliche Überlastung.","قلق وضغط فكري.","Swords"],
+["Zehn der Schwerter","Ten of Swords","عشرة السيوف","Ein belastendes Kapitel kann an seinen Endpunkt kommen. Nimm ernst, was vorbei ist, und richte deine Kraft auf Erholung und einen realistischen Neubeginn.","قد تصل مرحلة متعبة إلى نهايتها. تقبّل ما انتهى ووجّه طاقتك نحو الراحة وبداية جديدة واقعية.","Endpunkt und Erholung nach Belastung.","نهاية مرحلة وراحة بعد التعب.","Swords"],
+["Bube der Schwerter","Page of Swords","صفحة السيوف","Fragen, Lernen und genaue Beobachtung helfen dir weiter. Sammle Fakten, bevor du Informationen weitergibst oder vorschnell urteilst.","الأسئلة والتعلّم والملاحظة الدقيقة تساعدك. اجمع الحقائق قبل نقل الأخبار أو إصدار الأحكام.","Neugier und wacher Verstand.","فضول وذهن يقظ.","Swords"],
+["Ritter der Schwerter","Knight of Swords","فارس السيوف","Du möchtest schnell handeln und Dinge direkt ansprechen. Achte auf Ton und Timing, damit Entschlossenheit nicht in Rücksichtslosigkeit umschlägt.","تريد التحرّك بسرعة والتحدّث بصراحة. انتبه إلى أسلوبك وتوقيتك كي لا يتحوّل الحزم إلى قسوة.","Tempo und direkte Konfrontation.","سرعة ومواجهة مباشرة.","Swords"],
+["Königin der Schwerter","Queen of Swords","ملكة السيوف","Unterscheide klar zwischen Mitgefühl und Selbstaufgabe. Ehrliche Worte und gesunde Grenzen können eine Situation entwirren.","ميّزي بين التعاطف والتنازل عن نفسك. الكلمات الصادقة والحدود الصحية قد تساعد على توضيح الموقف.","Unabhängigkeit und klare Grenzen.","استقلالية وحدود واضحة.","Swords"],
+["König der Schwerter","King of Swords","ملك السيوف","Sachlichkeit und Verantwortung sind gefragt. Triff Entscheidungen auf Grundlage nachvollziehbarer Informationen und bleib dabei fair.","المطلوب هو الموضوعية والمسؤولية. اتخذ قراراتك بناءً على معلومات واضحة وحافظ على الإنصاف.","Logik und verantwortungsvolle Entscheidung.","منطق وقرار مسؤول.","Swords"],
+
+["Ass der Münzen","Ace of Pentacles","آس العملات","Eine praktische Chance kann entstehen. Prüfe die Grundlagen, plane sorgfältig und entwickle aus einer kleinen Möglichkeit etwas Beständiges.","قد تظهر فرصة عملية جديدة. افحص الأساسيات وخطّط بعناية وحوّل الإمكانية الصغيرة إلى شيء ثابت.","Materielle Chance und guter Anfang.","فرصة مادية وبداية جيدة.","Pentacles"],
+["Zwei der Münzen","Two of Pentacles","اثنان العملات","Mehrere Aufgaben verlangen Balance. Setze Prioritäten und passe deinen Plan an, statt zu versuchen, alles gleichzeitig perfekt zu machen.","هناك مسؤوليات متعددة تحتاج إلى توازن. رتّب أولوياتك وعدّل خطتك بدلاً من محاولة إنجاز كل شيء بشكل مثالي في الوقت نفسه.","Flexibilität und Organisation.","مرونة وتنظيم.","Pentacles"],
+["Drei der Münzen","Three of Pentacles","ثلاثة العملات","Gute Ergebnisse entstehen durch Können und Zusammenarbeit. Nimm konstruktives Feedback an und erkenne den Wert unterschiedlicher Fähigkeiten.","تأتي النتائج الجيدة من المهارة والتعاون. تقبّل الملاحظات المفيدة وقدّر اختلاف قدرات الآخرين.","Teamarbeit und handwerkliches Können.","عمل جماعي ومهارة.","Pentacles"],
+["Vier der Münzen","Four of Pentacles","أربعة العملات","Sicherheit ist dir wichtig, doch Festhalten kann Entwicklung bremsen. Prüfe, wo Vorsicht sinnvoll ist und wo Vertrauen mehr Raum braucht.","الأمان مهم بالنسبة إليك، لكن التمسّك الزائد قد يمنع التطوّر. ميّز بين الحذر الضروري والحاجة إلى الثقة.","Sicherheit und Besitzdenken.","أمان وتعلّق بالممتلكات.","Pentacles"],
+["Fünf der Münzen","Five of Pentacles","خمسة العملات","Ein Gefühl von Mangel oder Ausgeschlossenheit sollte nicht allein getragen werden. Suche praktische Hilfe und übersehe vorhandene Unterstützung nicht.","لا تحمل وحدك شعور النقص أو الوحدة. اطلب مساعدة عملية ولا تتجاهل الدعم الموجود حولك.","Knappheit und Suche nach Unterstützung.","ضيق وحاجة إلى الدعم.","Pentacles"],
+["Sechs der Münzen","Six of Pentacles","ستة العملات","Geben und Nehmen stehen im Mittelpunkt. Achte darauf, dass Hilfe respektvoll bleibt und keine unausgesprochenen Abhängigkeiten entstehen.","العطاء والأخذ هما محور هذه الورقة. احرص على أن تكون المساعدة باحترام ومن دون خلق تبعية غير معلنة.","Großzügigkeit und fairer Austausch.","كرم وتبادل عادل.","Pentacles"],
+["Sieben der Münzen","Seven of Pentacles","سبعة العملات","Deine Bemühungen brauchen möglicherweise länger, bis sie Früchte tragen. Überprüfe den Fortschritt und entscheide, welche Investition sich weiter lohnt.","قد تحتاج جهودك إلى وقت قبل أن تظهر نتائجها. راجع التقدّم وحدّد أين يستحق الأمر مواصلة الاستثمار.","Geduld und langfristige Entwicklung.","صبر وتطوّر طويل الأمد.","Pentacles"],
+["Acht der Münzen","Eight of Pentacles","ثمانية العملات","Wiederholung und Übung verfeinern deine Fähigkeiten. Konzentriere dich auf Qualität und kleine Verbesserungen, die sich mit der Zeit summieren.","التدريب والتكرار يطوّران مهاراتك. ركّز على الجودة والتحسينات الصغيرة التي تتراكم مع الوقت.","Fleiß und Meisterschaft.","اجتهاد وإتقان.","Pentacles"],
+["Neun der Münzen","Nine of Pentacles","تسعة العملات","Eigenständigkeit und die Früchte deiner Arbeit verdienen Anerkennung. Genieße deine Fortschritte und bewahre zugleich einen realistischen Blick.","الاستقلالية وثمار تعبك تستحق التقدير. استمتع بتقدّمك مع الحفاظ على نظرة واقعية.","Unabhängigkeit und Selbstwert.","استقلالية وتقدير الذات.","Pentacles"],
+["Zehn der Münzen","Ten of Pentacles","عشرة العملات","Langfristige Sicherheit, Familie und gemeinsame Werte werden wichtig. Denke darüber nach, was du aufbauen und an andere weitergeben möchtest.","الأمان الطويل الأمد والعائلة والقيم المشتركة أمور مهمة. فكّر بما تريد بناءه وما تحب أن تتركه للأجيال القادمة.","Beständigkeit und gemeinsames Fundament.","استقرار وأساس مشترك.","Pentacles"],
+["Bube der Münzen","Page of Pentacles","صفحة العملات","Eine Lern- oder Arbeitsmöglichkeit verdient Aufmerksamkeit. Mache einen konkreten Plan und bleib neugierig auf neue Fähigkeiten.","هناك فرصة للتعلّم أو العمل تستحق الاهتمام. ضع خطة واضحة وابقَ مستعداً لاكتساب مهارات جديدة.","Lernbereitschaft und praktische Chance.","استعداد للتعلّم وفرصة عملية.","Pentacles"],
+["Ritter der Münzen","Knight of Pentacles","فارس العملات","Verlässlichkeit schlägt hektische Aktivität. Gehe Schritt für Schritt vor und halte deine Zusagen ein, auch wenn Fortschritt langsam wirkt.","الثبات والالتزام أهم من الحركة العشوائية. تقدّم خطوة خطوة والتزم بوعودك حتى لو بدا التقدّم بطيئاً.","Ausdauer und Zuverlässigkeit.","صبر والتزام وموثوقية.","Pentacles"],
+["Königin der Münzen","Queen of Pentacles","ملكة العملات","Fürsorge braucht auch praktische Grundlagen. Verbinde Wärme mit guter Organisation und vergiss deine eigenen Bedürfnisse nicht.","الاهتمام بالآخرين يحتاج أيضاً إلى أساس عملي. اجمع بين الحنان والتنظيم ولا تنسَ احتياجاتك الخاصة.","Fürsorge und kluge Alltagsgestaltung.","رعاية وتنظيم حكيم للحياة اليومية.","Pentacles"],
+["König der Münzen","King of Pentacles","ملك العملات","Langfristiger Aufbau, Verantwortung und umsichtiges Wirtschaften stehen im Vordergrund. Erfolg wird stabiler, wenn er auf realistischen Entscheidungen beruht.","البناء الطويل الأمد والمسؤولية والإدارة الحكيمة هي الأساس. يصبح النجاح أكثر ثباتاً عندما يقوم على قرارات واقعية.","Beständigkeit und verantwortungsvoller Wohlstand.","استقرار وازدهار بمسؤولية.","Pentacles"]
 ];
 
-const suits=[
-['Stäbe','Wands','🔥',['Ass der Stäbe','Zwei der Stäbe','Drei der Stäbe','Vier der Stäbe','Fünf der Stäbe','Sechs der Stäbe','Sieben der Stäbe','Acht der Stäbe','Neun der Stäbe','Zehn der Stäbe','Page der Stäbe','Ritter der Stäbe','Königin der Stäbe','König der Stäbe']],
-['Kelche','Cups','♡',['Ass der Kelche','Zwei der Kelche','Drei der Kelche','Vier der Kelche','Fünf der Kelche','Sechs der Kelche','Sieben der Kelche','Acht der Kelche','Neun der Kelche','Zehn der Kelche','Page der Kelche','Ritter der Kelche','Königin der Kelche','König der Kelche']],
-['Schwerter','Swords','⚔',['Ass der Schwerter','Zwei der Schwerter','Drei der Schwerter','Vier der Schwerter','Fünf der Schwerter','Sechs der Schwerter','Sieben der Schwerter','Acht der Schwerter','Neun der Schwerter','Zehn der Schwerter','Page der Schwerter','Ritter der Schwerter','Königin der Schwerter','König der Schwerter']],
-['Münzen','Pentacles','◈',['Ass der Münzen','Zwei der Münzen','Drei der Münzen','Vier der Münzen','Fünf der Münzen','Sechs der Münzen','Sieben der Münzen','Acht der Münzen','Neun der Münzen','Zehn der Münzen','Page der Münzen','Ritter der Münzen','Königin der Münzen','König der Münzen']]
-];
+const positionsDE=["Dein gegenwärtiger Impuls","Was dich beeinflusst","Eine mögliche Entwicklung"];
+const positionsAR=["رسالتك في الحاضر","ما يؤثّر عليك","اتجاه محتمل"];
+let currentLanguage="de";
 
-const meanings={
-'Stäbe':['Anfang, Tatkraft und Begeisterung','Planung und Entscheidung','Horizonte und erste Ergebnisse','Stabilität und Feier','Wettbewerb und Reibung','Anerkennung und Erfolg','Standhaftigkeit und Grenzen','Nachrichten und schnelle Bewegung','Ausdauer und Vorsicht','Überlastung und Verantwortung','Neugier und Entdeckung','Mut und Abenteuer','Selbstvertrauen und Ausstrahlung','Führung und Vision'],
-'Kelche':['Gefühlsöffnung und Zuneigung','Gegenseitigkeit und Verbindung','Freundschaft und Freude','Unzufriedenheit und neue Sicht','Enttäuschung und Verarbeitung','Erinnerungen und Vergangenheit','Wünsche und Möglichkeiten','Loslassen und Suche','Zufriedenheit und Selbstliebe','Familienglück und Harmonie','Zarte Gefühle und Offenheit','Romantik und Einladung','Empathie und Intuition','Emotionale Reife und Großzügigkeit'],
-'Schwerter':['Klarheit und Wahrheit','Unentschlossenheit und Balance','Herzschmerz und Heilung','Pause und Erholung','Konflikt und Stolz','Übergang und Veränderung','Vorsicht und Strategie','Gedanken und Begrenzung','Sorgen und Grübeln','Abschluss und Neubeginn','Beobachtung und Fragen','Direktheit und Geschwindigkeit','Klarheit und Unabhängigkeit','Logik und Verantwortung'],
-'Münzen':['Gelegenheit und materieller Anfang','Balance und Anpassung','Zusammenarbeit und Können','Sicherheit und Festhalten','Mangelgefühl und Unterstützung','Geben und Empfangen','Geduld und Wachstum','Fleiß und Meisterschaft','Unabhängigkeit und Wohlstand','Familie und Vermächtnis','Lernen und praktische Chance','Beständigkeit und Zuverlässigkeit','Fürsorge und Bodenständigkeit','Verantwortung und Stabilität']
-};
-const yesNo={
-'Stäbe':['Ja','Vielleicht','Ja','Ja','Nein','Ja','Ja','Ja','Vielleicht','Nein','Ja','Ja','Ja','Ja'],
-'Kelche':['Ja','Ja','Ja','Nein','Nein','Vielleicht','Vielleicht','Nein','Ja','Ja','Ja','Ja','Ja','Ja'],
-'Schwerter':['Ja','Vielleicht','Nein','Nein','Nein','Ja','Nein','Nein','Nein','Nein','Vielleicht','Vielleicht','Ja','Ja'],
-'Münzen':['Ja','Vielleicht','Ja','Ja','Nein','Ja','Vielleicht','Ja','Ja','Ja','Ja','Ja','Ja','Ja']
-};
-let cards=[...majors.map((c,i)=>({name:c[0],en:c[1],symbol:c[2],answer:c[3],summary:c[4],advice:c[5],topics:c[6],type:'major',index:i})),...suits.flatMap((s,si)=>s[3].map((name,i)=>({name,en:s[1],symbol:s[2],answer:yesNo[s[0]][i],summary:`Diese Karte steht für ${meanings[s[0]][i].toLowerCase()}. Sie bringt ein Thema in den Mittelpunkt, das deine Frage berührt. Betrachte sie als Einladung, deine Situation genauer zu prüfen und nicht nur auf das gewünschte Ergebnis zu schauen.`,advice:`Die symbolische Botschaft lautet: ${meanings[s[0]][i]}. Achte auf konkrete Handlungen, klare Kommunikation und deine eigenen Grenzen. Eine Karte kann dir eine Perspektive anbieten, aber keine Entscheidung für dich treffen.`,topics:`In der Liebe zeigt sich das Thema ${meanings[s[0]][i].toLowerCase()}. Im Beruf geht es um deine nächsten praktischen Schritte. Bei Geld und Familie helfen Geduld, Übersicht und ehrliche Absprachen.`,type:'minor',suit:si,index:i})))] ;
-
-const arabicMajor=[
-'الأحمق','الساحر','الكاهنة العليا','الإمبراطورة','الإمبراطور','الكاهن','العشّاق','العربة','القوة','الناسك','عجلة الحظ','العدالة','المعلّق','الموت','الاعتدال','الشيطان','البرج','النجم','القمر','الشمس','الحُكم','العالم'
-];
-function setLang(l){
- lang=l;
- document.documentElement.lang=l;
- document.documentElement.dir=l==='ar'?'rtl':'ltr';
- deBtn.classList.toggle('active',l==='de');arBtn.classList.toggle('active',l==='ar');
- title.textContent=l==='de'?'Tarot – Ja oder Nein':'تاروت – نعم أو لا';
- introText.textContent=l==='de'?'Stelle eine klare Frage. Ziehe eine Tarotkarte und entdecke ihre symbolische Botschaft. Nimm dir einen Moment Zeit und konzentriere dich auf das, was dich wirklich beschäftigt.':'اسأل سؤال واضح، واسحب ورقة تاروت لتكتشف رسالتها الرمزية. خُد لحظة وركّز على الشي اللي شاغل بالك.';
- nameLabel.textContent=l==='de'?'Dein Name':'اسمك';
- questionLabel.textContent=l==='de'?'Deine Ja-oder-Nein-Frage':'سؤالك اللي جوابه نعم أو لا';
- visitor.placeholder=l==='de'?'Wie heißt du?':'شو اسمك؟';
- question.placeholder=l==='de'?'Wird sich meine Liebessituation verändern?':'هل رح تتغيّر حياتي العاطفية؟';
- drawButton.textContent=l==='de'?'✦ Meine Tarotkarte ziehen ✦':'✦ اسحب ورقة التاروت ✦';
- again.textContent=l==='de'?'Eine neue Karte ziehen':'اسحب ورقة جديدة';
- adviceTitle.textContent=l==='de'?'Die Botschaft für dich':'الرسالة إلك';
- disclaimer.textContent=l==='de'?'Tarot ist eine spirituelle und unterhaltsame Form der Selbstreflexion. Es ist keine sichere Vorhersage der Zukunft und ersetzt keine professionelle Beratung. Die Entscheidung liegt immer bei dir.':'التاروت للتسلية والتأمل بالنفس، ومش تنبؤ أكيد بالمستقبل ولا بديل عن الاستشارة المتخصصة. القرار بالنهاية إلك.';
+function textFor(de,ar){return currentLanguage==="de"?de:ar}
+function toggleLanguage(){
+ currentLanguage=currentLanguage==="de"?"ar":"de";
+ document.documentElement.lang=currentLanguage;
+ document.body.classList.toggle("arabic",currentLanguage==="ar");
+ document.querySelectorAll("[data-de]").forEach(el=>el.textContent=el.dataset[currentLanguage]);
+ document.querySelectorAll("[data-placeholder-de]").forEach(el=>el.placeholder=el.dataset["placeholder"+(currentLanguage==="de"?"De":"Ar")]);
+ document.getElementById("languageButton").textContent=currentLanguage==="de"?"عربي":"Deutsch";
+ document.getElementById("visitorName").placeholder=textFor("Wie dürfen wir dich nennen?","شو منناديك؟");
 }
-function drawCard(){
- const name=visitor.value.trim(),q=question.value.trim();
- if(!name||!q){alert(lang==='de'?'Bitte gib deinen Namen und deine Frage ein.':'لو سمحت اكتب اسمك وسؤالك.');return;}
- const c=cards[Math.floor(Math.random()*cards.length)];
- const reversed=Math.random()<.28;
- const answer=reversed?(c.answer==='Ja'?'Vielleicht':c.answer==='Nein'?'Nein':'Nein'):c.answer;
- result.style.display='block';
- greeting.textContent=lang==='de'?`Diese Karte ist für dich, ${name}`:`هالورقة إلك يا ${name}`;
- card.classList.toggle('reversed',reversed);
- symbol.textContent=c.symbol;
- cardName.textContent=lang==='de'?c.name:(c.type==='major'?arabicMajor[c.index]:c.name);
- orientation.textContent=lang==='de'?(reversed?'Umgekehrte Karte':'Aufrechte Karte'):(reversed?'الورقة مقلوبة':'الورقة مستقيمة');
- yesno.textContent=lang==='de'?`Antwort: ${answer}`:`الجواب: ${answer==='Ja'?'نعم':answer==='Nein'?'لا':'ممكن'}`;
- summary.textContent=lang==='de'?c.summary:(`هالورقة بتحكي عن ${c.name}. رسالتها الرمزية بتدعوك تتأمّل بوضعك، وتنتبه للتفاصيل والتصرّفات، مش بس للكلام أو التمنّيات. بالنسبة لسؤالك: «${q}»، خُد هالمعنى كوجهة نظر للتفكير، مش كحقيقة مؤكّدة عن المستقبل.`);
- details.innerHTML='';
- const sections=lang==='de'?[
- ['Deine Frage',`Du hast gefragt: „${q}“. Die Karte lädt dich ein, diese Frage aus einer neuen Perspektive zu betrachten. Achte darauf, welche konkreten Hinweise deine aktuelle Lebenssituation tatsächlich bietet.`],
- ['Liebe und Beziehung',c.topics+' Eine gesunde Verbindung braucht gegenseitigen Respekt, ehrliche Gespräche und verlässliche Taten.'],
- ['Vergangene Liebe und Ex-Partner','Erinnerungen können stark sein, aber sie beweisen nicht, dass eine Rückkehr stattfinden wird. Entscheidend ist, ob beide Menschen heute bereit sind, Verantwortung zu übernehmen und alte Muster zu verändern.'],
- ['Ehe und Zukunft','Langfristige Partnerschaft entsteht durch gemeinsame Werte, Vertrauen und klare Entscheidungen. Achte auf Übereinstimmung zwischen Worten und Handlungen.'],
- ['Beruf und Geld','Prüfe Chancen realistisch. Plane Ausgaben, bewerte Angebote sorgfältig und entwickle deine Fähigkeiten Schritt für Schritt.'],
- ['Familie und Freundschaften','Pflege Beziehungen, die von Gegenseitigkeit geprägt sind. Du darfst freundlich sein und trotzdem Grenzen setzen.'],
- ['Reise und Veränderung','Eine Veränderung kann neue Perspektiven eröffnen. Informiere dich, plane sorgfältig und entscheide nicht nur aus einem kurzfristigen Gefühl heraus.'],
- ['Dein innerer Weg','Nimm deine Bedürfnisse ernst. Du musst nicht alles heute lösen. Kleine, bewusste Schritte sind oft nachhaltiger als große Versprechen.']
- ]:[
- ['سؤالك',`سألت: «${q}». هالورقة بتدعوك تشوف الموضوع من زاوية جديدة. انتبه للوقائع والتصرّفات بحياتك، مش بس للأمنيات.`],
- ['الحب والعلاقات',`بالحب، الأهم يكون في احترام متبادل وحكي صريح واهتمام بالأفعال. مش كل شعور لحاله بيكفي لبناء علاقة ثابتة.`],
- ['الحب القديم والحبيب السابق','الذكريات ممكن تكون قوية، بس ما بتعني أكيد إن الشخص رح يرجع. المهم إذا الطرفين تغيّروا وصاروا جاهزين يتعاملوا مع الماضي بطريقة أنضج.'],
- ['الزواج والمستقبل','الزواج بده ثقة وتفاهم وقيم مشتركة. شوف إذا الوعود عم تتحوّل لأفعال حقيقية.'],
- ['الشغل والمصاري','قيّم الفرص بهدوء، نظّم مصروفك، وما تاخد قرار مالي كبير بس لأنك متحمّس أو خايف.'],
- ['العيلة والأصحاب','قرّب من الناس اللي بيحترموك وبيوقفوا حدّك. ومن حقك تحط حدود بطريقة محترمة.'],
- ['السفر والتغيير','التغيير ممكن يفتحلك آفاق جديدة. خطّط منيح وخلي قراراتك مبنية على معلومات واضحة.'],
- ['رسالتك الداخلية','اسمع لحالك وخد وقتك. مش ضروري تحل كل شي اليوم. خطوة صغيرة ومدروسة أحسن من وعد كبير بلا أساس.']
- ];
- sections.forEach(([h,t])=>{let d=document.createElement('div');d.className='topic';let hd=document.createElement('h3');hd.textContent=h;let p=document.createElement('p');p.className='reading';p.textContent=t;d.append(hd,p);details.append(d)});
- advice.textContent=lang==='de'?(reversed?'In umgekehrter Lage kann die Karte auf eine blockierte oder übertriebene Seite ihres Themas hinweisen. Verlangsame den Prozess, prüfe deine Erwartungen und handle nicht aus Angst. ':'')+c.advice:(reversed?'لما الورقة تطلع مقلوبة، ممكن معناها إن في عرقلة أو مبالغة بهالموضوع. خفّف الضغط على حالك، وراجع توقّعاتك قبل ما تقرّر. ':'')+`تذكّر: ${c.advice} `;
- result.scrollIntoView({behavior:'smooth'});
+function getName(){
+ const name=document.getElementById("visitorName").value.trim();
+ return name || (currentLanguage==="de"?"Du":"أنت");
 }
+document.getElementById("visitorName").addEventListener("input",()=>{
+ const n=document.getElementById("visitorName").value.trim();
+ document.getElementById("welcome").textContent=n?(currentLanguage==="de"?"Willkommen, "+n+". Schön, dass du hier bist.":"أهلاً "+n+"، منوّر/ة Elias Spirit."):"";
+});
+function shufflePick(amount){
+ const pool=[...cards];
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+ return pool.slice(0,amount);
+}
+function drawTarot(){
+ const question=document.getElementById("tarotQuestion").value.trim();
+ const count=Number(document.getElementById("spread").value);
+ const drawn=shufflePick(count);
+ document.getElementById("tarotResult").classList.add("show");
+ document.getElementById("tarotHeading").textContent=textFor("Deine Tarotkarten","أوراق التاروت الخاصة بك");
+ document.getElementById("questionEcho").textContent=question?(textFor("Dein Thema: ","موضوعك: ")+question):textFor("Ein allgemeiner Impuls für dich.","رسالة عامة لك.");
+ document.getElementById("cardDisplay").innerHTML=drawn.map(c=>`
+  <article class="tarot-card">
+   <div class="suit">${currentLanguage==="de"?c[6]:c[6]==="Major"?"الأوراق الكبرى":c[6]==="Wands"?"العصي":c[6]==="Cups"?"الكؤوس":c[6]==="Swords"?"السيوف":"العملات"}</div>
+   <h3>${currentLanguage==="de"?c[0]:c[2]}</h3>
+   <div style="font-size:11px;color:#c5b99f">${currentLanguage==="de"?c[1]:"Elias Spirit"}</div>
+  </article>`).join("");
+ document.getElementById("tarotReading").innerHTML=drawn.map((c,i)=>`
+  <article class="reading">
+   <div class="position">${count===1?textFor("Deine Karte", "ورقتك"):textFor(positionsDE[i],positionsAR[i])}</div>
+   <h3>${currentLanguage==="de"?c[0]:c[2]}</h3>
+   <p>${currentLanguage==="de"?c[3]:c[4]}</p>
+   <p><strong class="gold">${textFor("Zusätzlicher Impuls:","رسالة إضافية:")}</strong> ${currentLanguage==="de"?c[5]:c[4]}</p>
+  </article>`).join("");
+}
+function resetTarot(){
+ document.getElementById("tarotResult").classList.remove("show");
+ document.getElementById("tarotQuestion").value="";
+}
+const yesPool=[
+ {answer:"JA",ar:"نعم",card:"Die Sonne",cardAr:"الشمس",de:"Die Sonne steht für Klarheit, Offenheit und Zuversicht. Symbolisch spricht sie für eine günstige Tendenz. Bleib ehrlich mit dir selbst und achte darauf, welche konkreten Schritte deine Frage unterstützen.",arText:"ترمز الشمس إلى الوضوح والانفتاح والتفاؤل. الإشارة الرمزية هنا إيجابية. كن صادقاً مع نفسك وانتبه إلى الخطوات العملية التي تساعدك."},
+ {answer:"JA",ar:"نعم",card:"Der Stern",cardAr:"النجم",de:"Der Stern steht für Hoffnung und Erneuerung. Die Tendenz ist ermutigend, doch Geduld und Vertrauen in den eigenen Weg bleiben wichtig.",arText:"يرمز النجم إلى الأمل والتجدّد. الإشارة مشجّعة، لكن الصبر والثقة بخطواتك يظلان مهمّين."},
+ {answer:"JA",ar:"نعم",card:"Der Magier",cardAr:"الساحر",de:"Der Magier erinnert dich daran, dass du Einfluss nehmen kannst. Die Tendenz ist positiv, wenn du deine Möglichkeiten aktiv und bewusst nutzt.",arText:"يذكّرك الساحر بأن لديك قدرة على التأثير. الإشارة إيجابية إذا استخدمت إمكانياتك بوعي وبخطوات فعلية."},
+ {answer:"JA",ar:"نعم",card:"Die Welt",cardAr:"العالم",de:"Die Welt symbolisiert Vollendung und einen gelungenen Abschluss. Ein Ja ist als Impuls möglich, wenn die Grundlagen bereits vorhanden sind.",arText:"يرمز العالم إلى الاكتمال والإنجاز. الإشارة تميل إلى نعم إذا كانت الأسس اللازمة موجودة."},
+ {answer:"NEIN",ar:"لا",card:"Der Turm",cardAr:"البرج",de:"Der Turm weist auf instabile Grundlagen oder notwendige Veränderungen hin. Die Tendenz ist eher Nein – prüfe zuerst, was noch nicht tragfähig ist.",arText:"يشير البرج إلى أساس غير ثابت أو تغيير ضروري. الإشارة تميل إلى لا، ومن الأفضل مراجعة الأمور قبل المتابعة."},
+ {answer:"NEIN",ar:"لا",card:"Der Mond",cardAr:"القمر",de:"Der Mond steht für Unklarheit und Unsicherheit. Eine eindeutige Zustimmung wäre voreilig. Sammle weitere Informationen und warte, bis du klarer sehen kannst.",arText:"يرمز القمر إلى الغموض وعدم اليقين. الموافقة الآن قد تكون متسرّعة. اجمع معلومات أكثر وانتظر حتى تتضح الصورة."},
+ {answer:"NEIN",ar:"لا",card:"Der Teufel",cardAr:"الشيطان",de:"Diese Karte fragt nach Abhängigkeit und ungesunden Bindungen. Die Tendenz ist Nein, solange du dich unter Druck gesetzt oder nicht wirklich frei fühlst.",arText:"تطرح هذه الورقة سؤال التعلّق والارتباط غير الصحي. الإشارة تميل إلى لا ما دمت تشعر بالضغط أو بأنك غير حرّ في اختيارك."},
+ {answer:"VIELLEICHT",ar:"ربما",card:"Die Hohepriesterin",cardAr:"الكاهنة الكبرى",de:"Noch ist nicht alles sichtbar. Die Antwort lautet Vielleicht: Gib der Situation Zeit und höre auf deine Wahrnehmung, ohne Vermutungen mit Tatsachen zu verwechseln.",arText:"لم تتضح كل التفاصيل بعد. الإجابة هي ربما: امنح الموضوع وقتاً واستمع إلى حدسك من دون الخلط بين التوقعات والحقائق."},
+ {answer:"VIELLEICHT",ar:"ربما",card:"Der Gehängte",cardAr:"المعلّق",de:"Eine Pause oder ein Perspektivwechsel könnte nötig sein. Die Antwort ist noch offen. Erzwinge nichts und prüfe, was du bisher übersehen hast.",arText:"قد تحتاج إلى التوقف قليلاً أو رؤية الموضوع من زاوية مختلفة. الإجابة ما زالت مفتوحة. لا تجبر الأمور وحاول ملاحظة ما فاتك."}
+];
+function drawYesNo(){
+ const q=document.getElementById("yesQuestion").value.trim();
+ if(!q){document.getElementById("yesQuestion").focus();return;}
+ const item=yesPool[Math.floor(Math.random()*yesPool.length)];
+ document.getElementById("yesResult").classList.add("show");
+ document.getElementById("yesAnswer").textContent=currentLanguage==="de"?item.answer:item.ar;
+ document.getElementById("yesCard").textContent=currentLanguage==="de"?item.card:item.cardAr;
+ document.getElementById("yesText").textContent=currentLanguage==="de"?item.de:item.arText;
+}
+function resetYesNo(){
+ document.getElementById("yesResult").classList.remove("show");
+ document.getElementById("yesQuestion").value="";
+}
+document.getElementById("year").textContent=new Date().getFullYear();
 </script>
 </body>
 </html>
