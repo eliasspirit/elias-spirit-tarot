@@ -1,358 +1,645 @@
 
-<div id="elias-pro">
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELIAS SPIRIT</title>
 <style>
-#elias-pro{
- --gold:#d8ad5b;--light:#ffe9b0;--ink:#080b12;
- --panel:rgba(7,10,16,.82);--line:rgba(224,180,91,.58);
- color:#fff4dc;background:#070a10;
- font-family:"Palatino Linotype",Georgia,serif;
- position:relative;isolation:isolate;overflow:hidden;
- min-height:100vh;
+:root {
+  --gold:#d6ad61;
+  --gold-light:#f5dfa4;
+  --black:#080808;
+  --panel:#15120e;
+  --muted:#b9a783;
 }
-#elias-pro *{box-sizing:border-box}
-#elias-pro .background{
- position:absolute;inset:0;z-index:-2;
- background:
- linear-gradient(180deg,rgba(3,5,10,.34),rgba(3,5,10,.72) 58%,#070a10 100%),
- url("HIER-BILDADRESSE-EINFUEGEN") center 28%/cover no-repeat;
+*{box-sizing:border-box}
+body{
+  margin:0;color:#f5eee1;
+  font-family:Georgia,'Times New Roman',serif;
+  background:
+    radial-gradient(ellipse at 15% 15%,#30271b 0,transparent 35%),
+    radial-gradient(ellipse at 85% 75%,#211b14 0,transparent 40%),
+    linear-gradient(135deg,#050505,#17130e,#050505);
+  min-height:100vh;
 }
-#elias-pro .ambient{
- position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:radial-gradient(ellipse at 50% 27%,rgba(218,161,65,.13),transparent 42%);
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  opacity:.22;
+  background:repeating-linear-gradient(125deg,
+    transparent 0 90px,#b58a43 91px,#21190e 93px,transparent 95px 180px);
 }
-#elias-pro .topbar{
- max-width:1380px;margin:auto;padding:22px 5%;
- display:flex;align-items:center;justify-content:space-between;gap:20px;
- border-bottom:1px solid rgba(220,177,95,.22);
+header{text-align:center;padding:35px 15px 20px;position:relative}
+.eye{font-size:45px;color:var(--gold)}
+h1{font-size:clamp(35px,7vw,65px);letter-spacing:9px;
+color:var(--gold-light);margin:8px 0;text-shadow:0 0 22px #9b713b}
+.subtitle{letter-spacing:4px;color:#c5a66c;font-size:12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+padding:15px;position:relative}
+button,select,input,textarea{
+  font:inherit
 }
-#elias-pro .brand{display:flex;align-items:center;gap:17px}
-#elias-pro .eye{
- color:var(--gold);font-size:38px;
- text-shadow:0 0 22px #dca642;
+button{
+  background:linear-gradient(145deg,#2b2114,#100d09);
+  color:var(--gold-light);border:1px solid #9c753d;
+  padding:11px 17px;cursor:pointer;border-radius:3px;
+  transition:.2s
 }
-#elias-pro .brandname{
- font-size:clamp(25px,4vw,43px);letter-spacing:5px;
- color:var(--light);text-shadow:0 2px 18px #c28b36;
+button:hover{background:#49351d;box-shadow:0 0 14px #9c753d}
+select,input,textarea{
+  width:100%;padding:12px;background:#0d0b08;color:#f5eee1;
+  border:1px solid #94703d;border-radius:3px;margin:7px 0 14px
 }
-#elias-pro .tagline{
- color:#d5b875;font:11px Arial,sans-serif;
- letter-spacing:4px;margin-top:5px;
+main{max-width:1050px;margin:auto;padding:15px;position:relative}
+.panel{
+  border:1px solid #806037;background:rgba(12,10,8,.94);
+  padding:24px;margin:18px 0;box-shadow:0 8px 35px #000;
 }
-#elias-pro .languages{display:flex;gap:9px}
-#elias-pro button{
- cursor:pointer;font:inherit;transition:.25s;
+h2,h3{color:var(--gold-light)}
+h2{text-align:center;letter-spacing:3px}
+p{line-height:1.75}
+.gold{color:var(--gold)}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:13px}
+.tarot-card{
+  min-height:190px;border:1px solid #c39a54;
+  background:linear-gradient(145deg,#302316,#090807 60%,#4b351c);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:12px;cursor:pointer;
+  box-shadow:inset 0 0 18px #000,0 5px 15px #000;
 }
-#elias-pro .language{
- border:1px solid var(--line);border-radius:30px;
- padding:10px 17px;color:#f8e6bf;background:#090c12;
- font:13px Arial,sans-serif;
+.tarot-card .symbol{font-size:37px;color:var(--gold)}
+.tarot-card .cardname{font-size:14px;color:#f3dfb2;margin-top:12px}
+.tarot-card.back{background:
+  repeating-linear-gradient(45deg,#21180e 0 5px,#3c2a16 6px 7px);
 }
-#elias-pro .language.active{
- background:linear-gradient(120deg,#f6d58b,#a96d22);
- color:#160e05;border-color:#ffe5a0;
-}
-#elias-pro .hero{
- min-height:390px;padding:45px 20px 34px;
- display:flex;flex-direction:column;justify-content:center;align-items:center;
- text-align:center;
-}
-#elias-pro .hero-mark{
- width:112px;height:112px;border:1px solid rgba(235,190,99,.6);
- border-radius:50%;display:grid;place-items:center;
- color:var(--light);font-size:62px;
- box-shadow:0 0 35px #d9a64a44,inset 0 0 25px #d9a64a22;
- margin-bottom:22px;
-}
-#elias-pro .hero h2{
- font-size:clamp(34px,6vw,65px);font-weight:400;
- color:#ffebbd;margin:0;text-shadow:0 3px 25px #000;
-}
-#elias-pro .hero p{
- font:15px Arial,sans-serif;letter-spacing:2px;
- color:#ead3a1;margin:15px 0 0;
-}
-#elias-pro .ornament{
- width:min(440px,75%);height:1px;margin:25px auto;
- background:linear-gradient(90deg,transparent,var(--gold),transparent);
- position:relative;
-}
-#elias-pro .ornament:after{
- content:"✧";position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);color:var(--gold);
- background:#080b12;padding:0 12px;font-size:21px;
-}
-#elias-pro .section-heading{text-align:center;padding:8px 15px 25px}
-#elias-pro .section-heading h3{
- color:var(--light);font-size:25px;font-weight:400;margin:0 0 8px;
-}
-#elias-pro .section-heading p{
- color:#c8b994;font:13px Arial,sans-serif;margin:0;
-}
-#elias-pro .tools{
- max-width:1320px;margin:auto;padding:0 24px 45px;
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px;
-}
-#elias-pro .tool{
- position:relative;min-height:230px;padding:26px 19px 22px;
- text-align:center;border:1px solid var(--line);
- background:linear-gradient(145deg,rgba(24,22,19,.91),rgba(5,8,13,.94));
- box-shadow:0 12px 35px #0008,inset 0 0 24px #d5a34b0b;
- display:flex;flex-direction:column;align-items:center;
- justify-content:center;overflow:hidden;
-}
-#elias-pro .tool:before{
- content:"";position:absolute;inset:5px;
- border:1px solid rgba(229,190,111,.18);pointer-events:none;
-}
-#elias-pro .tool:after{
- content:"✧";position:absolute;top:8px;right:12px;
- color:#d8ad5b;font-size:16px;
-}
-#elias-pro .tool:hover{
- transform:translateY(-5px);border-color:#ffe1a0;
- box-shadow:0 15px 40px #d19b3b22;
-}
-#elias-pro .tool-icon{
- font-size:43px;color:var(--light);margin-bottom:13px;
- text-shadow:0 0 18px #e4ad4b;
-}
-#elias-pro .tool h4{
- font-size:25px;font-weight:400;color:#ffe8b5;margin:0 0 9px;
-}
-#elias-pro .tool p{
- color:#d0c2a3;font:13px/1.6 Arial,sans-serif;
- max-width:250px;min-height:40px;margin:0 0 17px;
-}
-#elias-pro .gold-button{
- border:1px solid #f5d38c;border-radius:30px;
- background:linear-gradient(120deg,#f6d99a,#b77b2d);
- color:#1b1208;padding:11px 22px;
- font:bold 13px Arial,sans-serif;
- box-shadow:0 4px 18px #d4a04433;
-}
-#elias-pro .gold-button:hover{filter:brightness(1.13);transform:translateY(-2px)}
-#elias-pro .workspace{
- display:none;max-width:950px;margin:10px auto 55px;padding:30px;
- background:rgba(5,8,13,.94);border:1px solid var(--line);
- box-shadow:0 15px 55px #0009;
-}
-#elias-pro .workspace.visible{display:block}
-#elias-pro .workspace h3{
- color:var(--light);font-size:30px;font-weight:400;text-align:center;
-}
-#elias-pro .workspace label{
- display:block;color:#e7c98e;font:13px Arial,sans-serif;margin:17px 0 8px;
-}
-#elias-pro .workspace input,
-#elias-pro .workspace textarea,
-#elias-pro .workspace select{
- display:block;width:100%;padding:14px;
- background:#10141b;color:#fff0d0;border:1px solid #8e713f;
- border-radius:4px;font:15px Arial,sans-serif;
-}
-#elias-pro .workspace textarea{min-height:105px}
-#elias-pro .workspace .gold-button{margin-top:17px}
-#elias-pro .result{
- margin-top:22px;padding:20px;border:1px solid #8f713d;
- background:#11131a;color:#f6e5c1;line-height:1.8;
- white-space:pre-line;min-height:55px;
-}
-#elias-pro .close{
- display:block;margin:20px auto 0;background:transparent;
- border:1px solid #a9874d;color:#e8d3a9;
- padding:9px 22px;border-radius:25px;
-}
-#elias-pro .footer{
- text-align:center;padding:34px 15px 45px;
- border-top:1px solid #b68b493d;
- color:#d9b66e;
-}
-#elias-pro .footer strong{
- display:block;font-size:24px;font-weight:400;letter-spacing:3px;
- margin-bottom:9px;
-}
-#elias-pro .footer span{font:12px Arial,sans-serif;color:#c5b48e}
-#elias-pro [dir=rtl]{text-align:right}
-#elias-pro [dir=rtl] .topbar{direction:rtl}
-#elias-pro [dir=rtl] .brand{direction:rtl}
-#elias-pro [dir=rtl] .tools{text-align:center}
-@media(max-width:850px){
- #elias-pro .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
- #elias-pro .hero{min-height:330px}
-}
-@media(max-width:560px){
- #elias-pro .topbar{flex-direction:column;padding:18px 12px}
- #elias-pro .brandname{font-size:27px;letter-spacing:3px}
- #elias-pro .tagline{letter-spacing:2px}
- #elias-pro .tools{grid-template-columns:1fr;padding:0 17px 35px}
- #elias-pro .tool{min-height:205px}
- #elias-pro .hero{min-height:290px;padding-top:30px}
- #elias-pro .hero-mark{width:85px;height:85px;font-size:48px}
- #elias-pro .workspace{margin:10px 12px 35px;padding:20px 15px}
-}
+.result{border-left:2px solid var(--gold);padding:12px 17px;margin:15px 0;background:#17120c}
+.result h3{margin-top:0}
+footer{text-align:center;padding:35px;color:#a78a58;font-size:13px}
+[dir=rtl]{text-align:right}
+[dir=rtl] .result{border-left:0;border-right:2px solid var(--gold)}
 </style>
+</head>
+<body>
+<header>
+<div class="eye">◉</div>
+<h1>ELIAS SPIRIT</h1>
+<div class="subtitle" id="subtitle">DEINE SPIRITUELLE REISE BEGINNT HIER</div>
+<p class="gold">✦ ✧ ✦</p>
+<label for="language" id="languageLabel">Sprache / اللغة</label>
+<select id="language" onchange="setLanguage(this.value)" style="max-width:230px">
+<option value="de">Deutsch</option>
+<option value="lb">العربية اللبنانية</option>
+</select>
+</header>
 
-<div class="background"></div><div class="ambient"></div>
-<div class="topbar">
- <div class="brand">
-  <div class="eye">𓂀</div>
-  <div>
-   <div class="brandname">ELIAS SPIRIT</div>
-   <div class="tagline" data-de="MYSTIK · WEISHEIT · SCHICKSALE" data-ar="روحانية · حكمة · أسرار">MYSTIK · WEISHEIT · SCHICKSALE</div>
-  </div>
- </div>
- <div class="languages">
-  <button class="language active" data-lang="de">🇩🇪 Deutsch</button>
-  <button class="language" data-lang="ar">🇱🇧 العربية</button>
- </div>
-</div>
+<nav id="navigation">
+<button onclick="showSection('tarot')" data-de="Tarot" data-lb="التاروت">Tarot</button>
+<button onclick="showSection('oracle')" data-de="Orakel" data-lb="الأوراكل">Orakel</button>
+<button onclick="showSection('pendulum')" data-de="Pendel" data-lb="البندول">Pendel</button>
+<button onclick="showSection('numerology')" data-de="Numerologie" data-lb="علم الأرقام">Numerologie</button>
+<button onclick="showSection('dreams')" data-de="Träume" data-lb="تفسير الأحلام">Träume</button>
+<button onclick="showSection('astrology')" data-de="Sternzeichen" data-lb="الأبراج">Sternzeichen</button>
+<button onclick="showSection('year')" data-de="Jahr 2027" data-lb="سنة ٢٠٢٧">Jahr 2027</button>
+</nav>
 
-<section class="hero">
- <div class="hero-mark">✧</div>
- <h2 data-de="Dein spiritueller Weg" data-ar="طريقك الروحاني">Dein spiritueller Weg</h2>
- <p data-de="ENTDECKE ERKENNTNIS · KLARHEIT · HARMONIE"
- data-ar="اكتشف المعرفة · الوضوح · الانسجام">ENTDECKE ERKENNTNIS · KLARHEIT · HARMONIE</p>
- <div class="ornament"></div>
+<main>
+<section id="welcome" class="panel">
+<h2 id="welcomeTitle">Willkommen bei ELIAS SPIRIT</h2>
+<p id="welcomeText">Nimm dir einen Moment für dich. Wähle einen Bereich und stelle dir in Ruhe deine Frage.</p>
+<label id="nameLabel">Wie dürfen wir dich nennen?</label>
+<input id="visitorName" placeholder="Dein Name">
 </section>
 
-<div class="section-heading">
- <h3 data-de="Entdecke deine Möglichkeiten" data-ar="اكتشف عوالمك">Entdecke deine Möglichkeiten</h3>
- <p data-de="Wähle deinen persönlichen Weg zur Selbsterkenntnis."
- data-ar="اختار طريقك الخاص لاكتشاف ذاتك.">Wähle deinen persönlichen Weg zur Selbsterkenntnis.</p>
-</div>
-
-<section class="tools">
- <article class="tool">
-  <div class="tool-icon">✧</div><h4 data-de="Tarot" data-ar="التاروت">Tarot</h4>
-  <p data-de="78 Karten, Legungen und tiefgehende Kartenbedeutungen."
-  data-ar="٧٨ بطاقة ومعاني وقراءات مفصّلة.">78 Karten, Legungen und tiefgehende Kartenbedeutungen.</p>
-  <button class="gold-button" data-open="tarot" data-de="Tarot entdecken →" data-ar="اكتشف التاروت ←">Tarot entdecken →</button>
- </article>
- <article class="tool">
-  <div class="tool-icon">◉</div><h4 data-de="Orakel" data-ar="الأوراكل">Orakel</h4>
-  <p data-de="Inspirierende Botschaften und persönliche Impulse."
-  data-ar="رسائل ملهمة وإشارات شخصية.">Inspirierende Botschaften und persönliche Impulse.</p>
-  <button class="gold-button" data-open="oracle" data-de="Orakel öffnen →" data-ar="افتح الأوراكل ←">Orakel öffnen →</button>
- </article>
- <article class="tool">
-  <div class="tool-icon">◈</div><h4 data-de="Pendel" data-ar="البندول">Pendel</h4>
-  <p data-de="Stelle deine Frage und erhalte eine Pendelantwort."
-  data-ar="اسأل سؤالك واحصل على جواب البندول.">Stelle deine Frage und erhalte eine Pendelantwort.</p>
-  <button class="gold-button" data-open="pendulum" data-de="Pendel starten →" data-ar="ابدأ البندول ←">Pendel starten →</button>
- </article>
- <article class="tool">
-  <div class="tool-icon">❀</div><h4 data-de="Numerologie" data-ar="علم الأرقام">Numerologie</h4>
-  <p data-de="Entdecke die Bedeutung deiner persönlichen Zahlen."
-  data-ar="اكتشف معنى أرقامك الشخصية.">Entdecke die Bedeutung deiner persönlichen Zahlen.</p>
-  <button class="gold-button" data-open="numbers" data-de="Zahlen entdecken →" data-ar="اكتشف أرقامك ←">Zahlen entdecken →</button>
- </article>
- <article class="tool">
-  <div class="tool-icon">☾</div><h4 data-de="Traumdeutung" data-ar="تفسير الأحلام">Traumdeutung</h4>
-  <p data-de="Erkunde Symbole, Bilder und Themen deiner Träume."
-  data-ar="اكتشف رموز وصور ومعاني أحلامك.">Erkunde Symbole, Bilder und Themen deiner Träume.</p>
-  <button class="gold-button" data-open="dreams" data-de="Träume deuten →" data-ar="فسّر أحلامك ←">Träume deuten →</button>
- </article>
- <article class="tool">
-  <div class="tool-icon">✷</div><h4 data-de="Astrologie" data-ar="علم الفلك">Astrologie</h4>
-  <p data-de="Erfahre mehr über Sternzeichen und ihre Eigenschaften."
-  data-ar="تعرّف على الأبراج وصفاتها.">Erfahre mehr über Sternzeichen und ihre Eigenschaften.</p>
-  <button class="gold-button" data-open="stars" data-de="Sternzeichen finden →" data-ar="اكتشف برجك ←">Sternzeichen finden →</button>
- </article>
+<section id="tarot" class="panel hidden">
+<h2 id="tarotTitle">TAROT – DEINE KARTEN</h2>
+<p id="tarotIntro">Konzentriere dich auf deine Frage. Mische die Karten und wähle bis zu drei verdeckte Karten.</p>
+<button onclick="shuffleCards()" id="shuffleBtn">Karten mischen</button>
+<button onclick="resetCards()" id="resetBtn">Neu beginnen</button>
+<p id="remaining">100 Karten im Deck</p>
+<div id="cardGrid" class="grid"></div>
+<div id="reading"></div>
 </section>
 
-<section class="workspace" id="es-workspace">
- <h3 id="es-work-title">ELIAS SPIRIT</h3>
- <div id="es-work-content"></div>
- <button class="close" id="es-close" data-de="Zurück zur Übersicht" data-ar="العودة للقائمة">Zurück zur Übersicht</button>
+<section id="oracle" class="panel hidden">
+<h2 id="oracleTitle">ORAKEL</h2>
+<p id="oracleIntro">Was möchtest du gerade wissen?</p>
+<input id="oracleQuestion" placeholder="Schreibe deine Frage ...">
+<button onclick="oracleAnswer()" id="oracleBtn">Antwort erhalten</button>
+<div id="oracleResult"></div>
 </section>
 
-<footer class="footer">
- <strong>✧ ELIAS SPIRIT ✧</strong>
- <span data-de="MYSTIK · WEISHEIT · SCHICKSALE"
- data-ar="روحانية · حكمة · أسرار">MYSTIK · WEISHEIT · SCHICKSALE</span>
-</footer>
+<section id="pendulum" class="panel hidden">
+<h2 id="pendulumTitle">PENDEL</h2>
+<p id="pendulumIntro">Formuliere eine klare Frage, auf die du eine Ja-, Nein- oder Vielleicht-Antwort möchtest.</p>
+<input id="pendulumQuestion" placeholder="Deine Frage ...">
+<button onclick="pendulumAnswer()" id="pendulumBtn">Pendel befragen</button>
+<div id="pendulumResult"></div>
+</section>
+
+<section id="numerology" class="panel hidden">
+<h2 id="numerologyTitle">NUMEROLOGIE</h2>
+<label id="birthLabel">Geburtsdatum</label>
+<input type="date" id="birthDate">
+<label id="fullNameLabel">Vollständiger Name (optional)</label>
+<input id="fullName" placeholder="Vor- und Nachname">
+<button onclick="calculateNumerology()" id="numberBtn">Meine Zahlen berechnen</button>
+<div id="numberResult"></div>
+</section>
+
+<section id="dreams" class="panel hidden">
+<h2 id="dreamTitle">TRAUMDEUTUNG</h2>
+<p id="dreamIntro">Erzähl von deinem Traum. Beschreibe auch, wie du dich dabei gefühlt hast.</p>
+<textarea id="dreamText" rows="5" placeholder="Was hast du geträumt?"></textarea>
+<button onclick="interpretDream()" id="dreamBtn">Traum ansehen</button>
+<div id="dreamResult"></div>
+</section>
+
+<section id="astrology" class="panel hidden">
+<h2 id="astroTitle">STERNZEICHEN</h2>
+<label id="astroBirthLabel">Geburtsdatum</label>
+<input type="date" id="astroDate">
+<button onclick="showZodiac()" id="astroBtn">Mein Sternzeichen finden</button>
+<div id="astroResult"></div>
+</section>
+
+<section id="year" class="panel hidden">
+<h2 id="yearTitle">DEIN JAHR 2027</h2>
+<p id="yearIntro">Gib dein Geburtsdatum ein, damit dein Sternzeichen automatisch bestimmt wird.</p>
+<input type="date" id="yearDate">
+<button onclick="yearForecast()" id="yearBtn">Mein Jahr 2027 ansehen</button>
+<div id="yearResult"></div>
+</section>
+</main>
+
+<footer>ELIAS SPIRIT · ✦ · LEBANON 🇱🇧</footer>
 
 <script>
-(function(){
-const root=document.getElementById('elias-pro');
 let lang='de';
-const words={
+let selected=[];
+const $=id=>document.getElementById(id);
+
+const ui={
 de:{
-tarot:'Tarot',oracle:'Orakel',pendulum:'Pendel',numbers:'Numerologie',dreams:'Traumdeutung',stars:'Astrologie',
-question:'Deine Frage',ask:'Frage eingeben',draw:'Karte ziehen',message:'Botschaft erhalten',
-date:'Geburtsdatum',calculate:'Berechnen',dream:'Beschreibe deinen Traum',interpret:'Traum deuten',
-choose:'Sternzeichen wählen',show:'Bedeutung anzeigen',close:'Zurück zur Übersicht',
-oracleText:['Eine neue Möglichkeit kann sich zeigen. Bleibe offen für Veränderungen.','Vertraue deiner inneren Stärke und nimm deine Fähigkeiten ernst.','Geduld kann dir helfen, die richtige Richtung zu erkennen.','Ein ehrliches Gespräch kann neue Klarheit schaffen.','Lass Raum für neue Erfahrungen und unerwartete Begegnungen.'],
-yes:['Ja – die Tendenz ist positiv.','Nein – im Moment eher nicht.','Vielleicht – es fehlen noch Informationen.'],
-numbers:['Neuanfang, Eigenständigkeit und Initiative.','Zusammenarbeit, Sensibilität und Harmonie.','Kreativität, Ausdruck und Lebensfreude.','Stabilität, Ordnung und Ausdauer.','Freiheit, Bewegung und Veränderung.','Verantwortung, Fürsorge und Verbundenheit.','Innenschau, Erkenntnis und Wissen.','Umsetzung, Organisation und Zielstrebigkeit.','Mitgefühl, Weisheit und Abschluss.'],
-dreamText:'Dein Traum kann persönliche Gefühle und Erlebnisse widerspiegeln. Achte auf die Stimmung und die Einzelheiten, die dir besonders in Erinnerung geblieben sind.',
-signs:['Widder – mutig, entschlossen und voller Tatkraft.','Stier – beständig, sinnlich und zuverlässig.','Zwillinge – neugierig, kommunikativ und vielseitig.','Krebs – einfühlsam, intuitiv und beschützend.','Löwe – herzlich, kreativ und selbstbewusst.','Jungfrau – aufmerksam, analytisch und hilfsbereit.','Waage – diplomatisch, harmonieorientiert und gerecht.','Skorpion – intensiv, tiefgründig und willensstark.','Schütze – freiheitsliebend, optimistisch und wissbegierig.','Steinbock – verantwortungsbewusst und ausdauernd.','Wassermann – unabhängig, originell und zukunftsorientiert.','Fische – fantasievoll, mitfühlend und intuitiv.']
+subtitle:'DEINE SPIRITUELLE REISE BEGINNT HIER',
+welcome:'Willkommen bei ELIAS SPIRIT',
+welcomeText:'Nimm dir einen Moment für dich. Wähle einen Bereich und stelle dir in Ruhe deine Frage.',
+name:'Wie dürfen wir dich nennen?',
+tarot:'TAROT – DEINE KARTEN',
+tarotIntro:'Konzentriere dich auf deine Frage. Mische die Karten und wähle bis zu drei verdeckte Karten.',
+shuffle:'Karten mischen',reset:'Neu beginnen',remaining:'Karten im Deck',
+oracle:'ORAKEL',oracleIntro:'Was möchtest du gerade wissen?',
+oraclePlaceholder:'Schreibe deine Frage ...',oracleBtn:'Antwort erhalten',
+pendulum:'PENDEL',pendulumIntro:'Formuliere eine klare Frage.',
+pendulumPlaceholder:'Deine Frage ...',pendulumBtn:'Pendel befragen',
+birth:'Geburtsdatum',fullName:'Vollständiger Name (optional)',
+numberBtn:'Meine Zahlen berechnen',
+dream:'TRAUMDEUTUNG',dreamIntro:'Erzähl von deinem Traum. Beschreibe auch, wie du dich dabei gefühlt hast.',
+dreamPlaceholder:'Was hast du geträumt?',dreamBtn:'Traum ansehen',
+astro:'STERNZEICHEN',astroBirth:'Geburtsdatum',astroBtn:'Mein Sternzeichen finden',
+year:'DEIN JAHR 2027',yearIntro:'Gib dein Geburtsdatum ein, damit dein Sternzeichen automatisch bestimmt wird.',
+yearBtn:'Mein Jahr 2027 ansehen',
+ask:'Bitte gib zuerst eine Frage ein.',select:'Wähle eine Karte.',
+yes:'Ja',no:'Nein',maybe:'Vielleicht'
 },
-ar:{
-tarot:'التاروت',oracle:'الأوراكل',pendulum:'البندول',numbers:'علم الأرقام',dreams:'تفسير الأحلام',stars:'علم الفلك',
-question:'سؤالك',ask:'اكتب سؤالك',draw:'اسحب بطاقة',message:'احصل على رسالة',
-date:'تاريخ الميلاد',calculate:'احسب',dream:'اوصف حلمك',interpret:'فسّر الحلم',
-choose:'اختار برجك',show:'اعرض المعنى',close:'العودة للقائمة',
-oracleText:['يمكن تفتح قدامك فرصة جديدة. خليك منفتح للتغيير.','ثق بقوتك الداخلية وبقدراتك.','الصبر بيساعدك تعرف الاتجاه المناسب.','حوار صريح ممكن يجيب الوضوح.','خلي مجال لتجارب ولقاءات جديدة.'],
-yes:['نعم – المؤشرات إيجابية.','لا – حالياً الاحتمال أضعف.','يمكن – بعد في معلومات ناقصة.'],
-numbers:['بداية جديدة واستقلال ومبادرة.','تعاون وحساسية وانسجام.','إبداع وتعبير وفرح.','استقرار وتنظيم وصبر.','حرية وحركة وتغيير.','مسؤولية واهتمام وترابط.','تأمل ومعرفة وبحث داخلي.','إنجاز وتنظيم وطموح.','تعاطف وحكمة واكتمال.'],
-dreamText:'حلمك ممكن يعكس مشاعرك وتجاربك. انتبه للإحساس والتفاصيل اللي بقيت بذاكرتك.',
-signs:['الحمل – جريء وحماسي وبتحب المبادرة.','الثور – صبور وعملي وبتحب الاستقرار.','الجوزاء – فضولي واجتماعي ومتعدد الاهتمامات.','السرطان – حساس وحنون وحدسك قوي.','الأسد – كريم ومبدع وواثق من حالك.','العذراء – دقيق ومنظم وبتنتبه للتفاصيل.','الميزان – بتحب التوازن والعدل.','العقرب – عميق وقوي وبتحب الصراحة.','القوس – بتحب الحرية والتعلم.','الجدي – مسؤول وطموح وصبور.','الدلو – مستقل ومبتكر.','الحوت – حساس وخيالك واسع.']
+lb:{
+subtitle:'رحلتك الروحانية بتبلّش من هون',
+welcome:'أهلا وسهلا فيك بـ ELIAS SPIRIT',
+welcomeText:'خدلك لحظة لإلك. اختار القسم اللي بدّك ياه وفكّر بسؤالك على مهلك.',
+name:'شو منناديك؟',
+tarot:'التاروت – ورقك',
+tarotIntro:'ركّز على سؤالك، اخلط الورق واختار لحدّ ٣ ورقات مقلوبين.',
+shuffle:'اخلط الورق',reset:'بلّش من جديد',remaining:'ورقة بالمجموعة',
+oracle:'الأوراكل',oracleIntro:'شو حابب تعرف هلّق؟',
+oraclePlaceholder:'اكتب سؤالك هون...',oracleBtn:'طلّعلي جواب',
+pendulum:'البندول',pendulumIntro:'اسأل سؤال واضح ومحدّد.',
+pendulumPlaceholder:'سؤالك...',pendulumBtn:'اسأل البندول',
+birth:'تاريخ ميلادك',fullName:'اسمك الكامل (اختياري)',
+numberBtn:'احسبلي أرقامي',
+dream:'تفسير الأحلام',dreamIntro:'خبرنا شو حلمت، وكمان كيف كنت حاسس بالحلم.',
+dreamPlaceholder:'شو شفت بحلمك؟',dreamBtn:'فسّرلي الحلم',
+astro:'الأبراج',astroBirth:'تاريخ ميلادك',astroBtn:'اعرف برجي',
+year:'سنتك بـ ٢٠٢٧',yearIntro:'حط تاريخ ميلادك لنعرف برجك تلقائياً.',
+yearBtn:'فرجيني سنتي بـ ٢٠٢٧',
+ask:'اكتب سؤالك بالأول.',select:'اختار ورقة.',
+yes:'إيه',no:'لأ',maybe:'يمكن'
 }
 };
-const q=s=>root.querySelector(s);
-function text(key){return words[lang][key]}
-function rand(a){return a[Math.floor(Math.random()*a.length)]}
-function renderPanel(name){
- const panel=q('#es-workspace'),content=q('#es-work-content');
- q('#es-work-title').textContent=text(name);
- let html='';
- if(name==='tarot'){
- html=`<label>${text('question')}</label><textarea id="es-question" placeholder="${text('ask')}"></textarea><button class="gold-button" id="es-action">${text('draw')}</button><div class="result" id="es-result"></div>`;
- }else if(name==='oracle'||name==='pendulum'){
- html=`<label>${text('question')}</label><textarea id="es-question" placeholder="${text('ask')}"></textarea><button class="gold-button" id="es-action">${text('message')}</button><div class="result" id="es-result"></div>`;
- }else if(name==='numbers'){
- html=`<label>${text('date')}</label><input id="es-date" type="date"><button class="gold-button" id="es-action">${text('calculate')}</button><div class="result" id="es-result"></div>`;
- }else if(name==='dreams'){
- html=`<label>${text('dream')}</label><textarea id="es-dream"></textarea><button class="gold-button" id="es-action">${text('interpret')}</button><div class="result" id="es-result"></div>`;
- }else{
- const signs=lang==='de'?['Widder','Stier','Zwillinge','Krebs','Löwe','Jungfrau','Waage','Skorpion','Schütze','Steinbock','Wassermann','Fische']:['الحمل','الثور','الجوزاء','السرطان','الأسد','العذراء','الميزان','العقرب','القوس','الجدي','الدلو','الحوت'];
- html=`<label>${text('choose')}</label><select id="es-sign">${signs.map((s,i)=>`<option value="${i}">${s}</option>`).join('')}</select><button class="gold-button" id="es-action">${text('show')}</button><div class="result" id="es-result"></div>`;
- }
- content.innerHTML=html;panel.classList.add('visible');
- panel.scrollIntoView({behavior:'smooth',block:'start'});
- q('#es-action').onclick=()=>run(name);
+
+function setLanguage(value){
+ lang=value;
+ document.documentElement.lang=value==='lb'?'ar':'de';
+ document.documentElement.dir=value==='lb'?'rtl':'ltr';
+ const t=ui[lang];
+ $('subtitle').textContent=t.subtitle;
+ $('welcomeTitle').textContent=t.welcome;
+ $('welcomeText').textContent=t.welcomeText;
+ $('nameLabel').textContent=t.name;
+ $('tarotTitle').textContent=t.tarot;
+ $('tarotIntro').textContent=t.tarotIntro;
+ $('shuffleBtn').textContent=t.shuffle;
+ $('resetBtn').textContent=t.reset;
+ $('oracleTitle').textContent=t.oracle;
+ $('oracleIntro').textContent=t.oracleIntro;
+ $('oracleQuestion').placeholder=t.oraclePlaceholder;
+ $('oracleBtn').textContent=t.oracleBtn;
+ $('pendulumTitle').textContent=t.pendulum;
+ $('pendulumIntro').textContent=t.pendulumIntro;
+ $('pendulumQuestion').placeholder=t.pendulumPlaceholder;
+ $('pendulumBtn').textContent=t.pendulumBtn;
+ $('numerologyTitle').textContent=lang==='de'?'NUMEROLOGIE':'علم الأرقام';
+ $('birthLabel').textContent=t.birth;
+ $('fullNameLabel').textContent=t.fullName;
+ $('numberBtn').textContent=t.numberBtn;
+ $('dreamTitle').textContent=t.dream;
+ $('dreamIntro').textContent=t.dreamIntro;
+ $('dreamText').placeholder=t.dreamPlaceholder;
+ $('dreamBtn').textContent=t.dreamBtn;
+ $('astroTitle').textContent=t.astro;
+ $('astroBirthLabel').textContent=t.astroBirth;
+ $('astroBtn').textContent=t.astroBtn;
+ $('yearTitle').textContent=t.year;
+ $('yearIntro').textContent=t.yearIntro;
+ $('yearBtn').textContent=t.yearBtn;
+ document.querySelectorAll('#navigation button').forEach(b=>b.textContent=b.dataset[lang]);
+ renderCards();
 }
-function run(name){
- const result=q('#es-result');
- if(name==='tarot'){
- const cards=lang==='de'?['Der Narr','Der Magier','Die Hohepriesterin','Die Herrscherin','Der Herrscher','Die Liebenden','Der Wagen','Die Kraft','Der Eremit','Der Stern','Der Mond','Die Sonne','Die Welt']:['الأحمق','الساحر','الكاهنة','الإمبراطورة','الإمبراطور','العشاق','العربة','القوة','الناسك','النجم','القمر','الشمس','العالم'];
- result.textContent=rand(cards)+'\n\n'+rand(text('oracleText'));
- }else if(name==='oracle'){
- result.textContent=rand(text('oracleText'))+'\n\n'+rand(text('yes'));
- }else if(name==='pendulum'){
- if(!q('#es-question').value.trim()){result.textContent=text('ask');return}
- result.textContent=rand(text('yes'));
- }else if(name==='numbers'){
- const v=q('#es-date').value;if(!v){result.textContent=text('date');return}
- const sum=v.replace(/\D/g,'').split('').reduce((a,b)=>a+Number(b),0);
- let n=sum;while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((a,b)=>a+Number(b),0);
- result.textContent=(lang==='de'?'Deine Lebenszahl: ':'رقم مسار حياتك: ')+n+'\n\n'+(text('numbers')[n-1]||text('numbers')[0]);
- }else if(name==='dreams'){
- if(!q('#es-dream').value.trim()){result.textContent=text('dream');return}
- result.textContent=text('dreamText');
- }else{
- result.textContent=text('signs')[Number(q('#es-sign').value)];
- }
+function showSection(id){
+ document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+ $(id).classList.remove('hidden');
 }
-root.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>renderPanel(b.dataset.open)));
-q('#es-close').addEventListener('click',()=>{q('#es-workspace').classList.remove('visible');root.querySelector('.tools').scrollIntoView({behavior:'smooth'})});
-root.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{
- lang=b.dataset.lang;root.dir=lang==='ar'?'rtl':'ltr';
- root.querySelectorAll('.language').forEach(x=>x.classList.toggle('active',x===b));
- root.querySelectorAll('[data-de]').forEach(el=>el.textContent=el.dataset[lang]);
- if(q('#es-workspace').classList.contains('visible'))q('#es-workspace').classList.remove('visible');
+const cardNames=[
+'Der Narr','Der Magier','Die Hohepriesterin','Die Herrscherin','Der Herrscher',
+'Der Hierophant','Die Liebenden','Der Wagen','Die Kraft','Der Eremit',
+'Das Rad des Schicksals','Die Gerechtigkeit','Der Gehängte','Der Tod','Die Mäßigkeit',
+'Der Teufel','Der Turm','Der Stern','Der Mond','Die Sonne','Das Gericht','Die Welt',
+'Ass der Stäbe','Zwei der Stäbe','Drei der Stäbe','Vier der Stäbe','Fünf der Stäbe',
+'Sechs der Stäbe','Sieben der Stäbe','Acht der Stäbe','Neun der Stäbe','Zehn der Stäbe',
+'Bube der Stäbe','Ritter der Stäbe','Königin der Stäbe','König der Stäbe',
+'Ass der Kelche','Zwei der Kelche','Drei der Kelche','Vier der Kelche','Fünf der Kelche',
+'Sechs der Kelche','Sieben der Kelche','Acht der Kelche','Neun der Kelche','Zehn der Kelche',
+'Bube der Kelche','Ritter der Kelche','Königin der Kelche','König der Kelche',
+'Ass der Schwerter','Zwei der Schwerter','Drei der Schwerter','Vier der Schwerter','Fünf der Schwerter',
+'Sechs der Schwerter','Sieben der Schwerter','Acht der Schwerter','Neun der Schwerter','Zehn der Schwerter',
+'Bube der Schwerter','Ritter der Schwerter','Königin der Schwerter','König der Schwerter',
+'Ass der Münzen','Zwei der Münzen','Drei der Münzen','Vier der Münzen','Fünf der Münzen',
+'Sechs der Münzen','Sieben der Münzen','Acht der Münzen','Neun der Münzen','Zehn der Münzen',
+'Bube der Münzen','Ritter der Münzen','Königin der Münzen','König der Münzen',
+'Der Spiegel','Die verborgene Tür','Der Schlüssel','Die Rose','Der Phönix',
+'Die Brücke','Der Anker','Die Krone','Der Weg','Das Licht',
+'Der Schatten','Der Kompass','Die Quelle','Der Berg','Der Schmetterling',
+'Das Versprechen','Die Maske','Der Regenbogen','Das offene Fenster'
+];
+
+const uniqueReadings=[
+'Du stehst an einer Schwelle. Ein neuer Abschnitt wartet, aber du musst nicht alles heute entscheiden.',
+'Du besitzt mehr Einfluss auf die Situation, als du gerade glaubst. Sprich aus, was du wirklich willst.',
+'Nicht jede Antwort liegt offen vor dir. Beobachte, was zwischen den Worten geschieht, und vertraue deinem Gespür.',
+'Du darfst dir mehr Raum nehmen. Deine Wünsche verdienen Aufmerksamkeit und müssen nicht immer zurückstehen.',
+'Jetzt ist es wichtig, klare Grenzen zu setzen. Übernimm Verantwortung, ohne die Probleme anderer zu deinen eigenen zu machen.',
+'Ein Gespräch über Werte und Erwartungen kann eine Verbindung stärken oder dir zeigen, wo ihr auseinandergeht.',
+'Zwischen zwei Menschen kann eine wichtige Entscheidung anstehen. Ehrlichkeit ist jetzt wichtiger als ein schönes Versprechen.',
+'Du kommst weiter, sobald du dich nicht mehr von widersprüchlichen Stimmen aus der Ruhe bringen lässt.',
+'Geduld und innere Stärke bringen dich weiter als Druck. Du musst niemandem beweisen, wie viel du aushältst.',
+'Ein wenig Abstand hilft dir, deine eigenen Wünsche wieder von den Erwartungen anderer zu unterscheiden.',
+'Eine unerwartete Wendung kann deine Pläne verändern. Bleib beweglich und nutze die Gelegenheit, wenn sie sich zeigt.',
+'Du brauchst eine faire Entscheidung. Schau nicht nur darauf, was du verlieren könntest, sondern auch darauf, was du verdienst.',
+'Erzwinge keine Entwicklung. Ein Perspektivwechsel kann dir zeigen, warum eine Pause gerade sinnvoll ist.',
+'Ein Kapitel darf zu Ende gehen. Lass los, was dich dauerhaft erschöpft, damit wieder Platz für Neues entsteht.',
+'Finde ein gesundes Gleichgewicht. Kleine, beständige Schritte bringen mehr als extreme Entscheidungen.',
+'Eine starke Anziehung ist nicht automatisch gut für dich. Achte darauf, ob Freiheit und Respekt erhalten bleiben.',
+'Was lange instabil war, lässt sich nicht mehr übersehen. Baue lieber ehrlich neu auf, statt an einer Fassade festzuhalten.',
+'Du darfst wieder Hoffnung zulassen. Ein kleiner positiver Schritt kann dir mehr Zuversicht geben, als du erwartest.',
+'Nicht jede Sorge ist eine Tatsache. Warte mit einem Urteil, bis du mehr Klarheit hast.',
+'Freude und Offenheit kehren zurück, wenn du dich nicht länger versteckst. Zeig dich so, wie du bist.',
+'Eine alte Angelegenheit verlangt nach einer ehrlichen Antwort. Du kannst aus der Vergangenheit lernen, ohne dort zu bleiben.',
+'Du näherst dich einem wichtigen Abschluss. Erkenne an, wie weit du gekommen bist, bevor du das nächste Ziel wählst.',
+'Eine neue Idee hat Kraft. Beginne klein und gib ihr eine echte Chance, statt sie aus Angst aufzuschieben.',
+'Du schaust weiter voraus als bisher. Prüfe, welcher Weg wirklich zu deinem Leben passt.',
+'Deine bisherigen Bemühungen können bald sichtbarer werden. Bleib konsequent und verliere dein Ziel nicht aus den Augen.',
+'Ein gemeinsamer Moment kann neue Nähe schaffen. Lass Freude zu, ohne gleich alles kontrollieren zu wollen.',
+'Unterschiedliche Meinungen müssen kein Streit werden. Hör zu und bleib trotzdem bei deiner Haltung.',
+'Du erhältst Anerkennung für etwas, das du lange aufgebaut hast. Nimm sie an, ohne dich kleinzureden.',
+'Eine Herausforderung prüft deine Entschlossenheit. Du darfst dich schützen und trotzdem deinen Weg weitergehen.',
+'Eine Nachricht oder Begegnung kann Bewegung in eine festgefahrene Situation bringen.',
+'Du bist müde vom ständigen Durchhalten. Teile deine Kraft bewusst ein und gönn dir Erholung.',
+'Du hast schon viel geschafft. Lass dich von einem letzten Hindernis nicht davon abbringen.',
+'Eine spontane Idee verdient Aufmerksamkeit. Prüfe sie, bevor du dich festlegst.',
+'Du willst Veränderung und Bewegung. Achte darauf, nicht aus Ungeduld etwas Wertvolles zurückzulassen.',
+'Deine Ausstrahlung wirkt stärker, wenn du dich nicht verstellst. Steh zu deiner Persönlichkeit.',
+'Führe mit Ruhe und Klarheit. Andere orientieren sich daran, wie verlässlich du handelst.',
+'Ein Gefühl möchte wieder Raum bekommen. Du musst nicht jede Emotion erklären, aber du solltest sie ernst nehmen.',
+'Eine Begegnung kann auf gegenseitigem Interesse beruhen. Achte darauf, ob beide Seiten gleich viel investieren.',
+'Freunde und vertraute Menschen können dir gerade guttun. Nimm Unterstützung an, statt alles allein zu tragen.',
+'Du bist vielleicht weniger offen für das, was dir angeboten wird. Frage dich, ob du wirklich nichts willst oder nur enttäuscht bist.',
+'Ein Verlust beschäftigt dich noch. Schau auch auf das, was geblieben ist und weiterhin wachsen kann.',
+'Eine Erinnerung kann Wärme auslösen. Verwechsle Vertrautheit aber nicht automatisch mit einer guten Zukunft.',
+'Viele Möglichkeiten liegen vor dir. Entscheide nicht nur nach Wunschbildern, sondern auch nach dem, was realistisch ist.',
+'Du entfernst dich innerlich von einer Situation, die dich nicht mehr erfüllt. Das darf ein mutiger Schritt sein.',
+'Du darfst dir etwas Gutes zugestehen. Freude ist kein Luxus, den du dir erst verdienen musst.',
+'Ein stabiles Miteinander entsteht durch ehrliche Zuneigung und verlässliche Taten. Achte auf beides.',
+'Eine Nachricht mit emotionalem Inhalt könnte dich beschäftigen. Reagiere erst, wenn du deine Gefühle sortiert hast.',
+'Romantik braucht auch Verlässlichkeit. Achte darauf, ob schöne Worte von konkreten Handlungen begleitet werden.',
+'Deine Empathie ist eine Stärke. Setze trotzdem Grenzen, wenn du die Stimmung anderer ständig auffängst.',
+'Du kannst liebevoll sein und gleichzeitig klare Entscheidungen treffen. Das eine schließt das andere nicht aus.',
+'Ein klarer Gedanke hilft dir, ein Problem zu lösen. Schreib auf, was du weißt und was du nur vermutest.',
+'Du stehst zwischen zwei Möglichkeiten. Gib dir Zeit, bis du die Konsequenzen beider Wege erkennst.',
+'Eine Enttäuschung braucht Raum, aber sie muss nicht deine ganze Zukunft bestimmen.',
+'Dein Kopf braucht Ruhe. Nicht jede Frage muss sofort beantwortet werden.',
+'Ein Konflikt kann unnötig Energie kosten. Entscheide, welche Auseinandersetzung wirklich wichtig ist.',
+'Du erkennst langsam, welche Umgebung dir guttut. Suche den Weg, der dir mehr innere Ruhe gibt.',
+'Nicht alles muss ausgesprochen werden, aber wichtige Dinge sollten nicht durch Ausweichen ungelöst bleiben.',
+'Du hast dich vielleicht selbst eingeschränkt. Prüfe, welche Grenze real ist und welche aus Angst entstanden ist.',
+'Gedanken kreisen, wenn dir Sicherheit fehlt. Hol dir Fakten und sprich mit jemandem, dem du vertraust.',
+'Ein belastender Abschnitt kann seinen Höhepunkt erreicht haben. Jetzt darfst du dich Schritt für Schritt erholen.',
+'Stell kluge Fragen und hör genau hin. Eine Information kann dir eine neue Perspektive eröffnen.',
+'Handle nicht nur aus einem Impuls heraus. Deine Worte können mehr bewirken, wenn du sie bewusst wählst.',
+'Du erkennst klarer, was du akzeptierst und was nicht. Bleib respektvoll, aber verwässere deine Grenzen nicht.',
+'Eine sachliche und gerechte Haltung hilft dir, auch schwierige Gespräche zu führen.',
+'Eine konkrete Chance kann sich finanziell oder beruflich entwickeln. Prüfe die Grundlage und fang realistisch an.',
+'Du balancierst mehrere Verpflichtungen. Setze Prioritäten, damit nicht alles gleichzeitig an dir zieht.',
+'Zusammenarbeit kann dir Türen öffnen. Zeig, was du kannst, und erkenne auch die Leistung anderer an.',
+'Du hältst vielleicht zu fest an Sicherheit fest. Überlege, ob ein kleiner Schritt nach vorn möglich ist.',
+'Du fühlst dich mit einer Sorge allein. Bitte um Hilfe, bevor eine vorübergehende Schwierigkeit zu groß wird.',
+'Geben und Nehmen sollten im Gleichgewicht sein. Du musst dich nicht ständig beweisen, um Unterstützung zu verdienen.',
+'Geduld zahlt sich aus, wenn du deine Fortschritte regelmäßig überprüfst.',
+'Deine Fähigkeiten wachsen durch Übung. Bleib dran, auch wenn Ergebnisse nicht sofort sichtbar werden.',
+'Du kannst dir mehr Unabhängigkeit aufbauen. Genieße deine Erfolge, ohne dich mit anderen zu vergleichen.',
+'Langfristige Sicherheit entsteht durch kluge Planung und verlässliche Beziehungen.',
+'Eine Lernchance steht vor dir. Sei offen für Feedback und trau dich, Fragen zu stellen.',
+'Beständigkeit bringt dich ans Ziel. Ein ruhiger Plan ist gerade wertvoller als ein riskanter Sprung.',
+'Du kannst Fürsorge zeigen, ohne dich selbst zu vergessen. Achte auf deine eigenen Bedürfnisse.',
+'Führe umsichtig und denke langfristig. Gute Entscheidungen brauchen nicht immer schnelle Ergebnisse.',
+'Ein ehrlicher Blick auf dich selbst kann eine alte Unsicherheit lösen.',
+'Eine verschlossene Möglichkeit könnte sich öffnen, wenn du einen anderen Zugang ausprobierst.',
+'Du hast bereits einen wichtigen Hinweis erhalten. Nimm ihn ernst und geh den nächsten Schritt bewusst.',
+'Zärtlichkeit und Wertschätzung brauchen keine großen Gesten. Kleine aufrichtige Zeichen zählen.',
+'Nach einer schwierigen Zeit kannst du neue Kraft sammeln. Gib dir die Zeit, die du wirklich brauchst.',
+'Eine Verbindung zwischen zwei Lebensbereichen wird deutlicher. Nutze das, was du aus beiden gelernt hast.',
+'Bleib mit beiden Füßen auf dem Boden. Sicherheit entsteht nicht nur durch Festhalten, sondern auch durch Vertrauen.',
+'Du darfst deinen Wert anerkennen. Warte nicht darauf, dass andere dir erlauben, stolz auf dich zu sein.',
+'Ein neuer Weg wird sichtbar, wenn du dich nicht von alten Erwartungen lenken lässt.',
+'Ein Lichtblick kommt oft durch eine kleine Veränderung. Achte auf das, was bereits besser wird.',
+'Du musst dich deinen schwierigen Gefühlen nicht schämen. Versteh sie, bevor du aus ihnen heraus handelst.',
+'Orientiere dich an deinen Werten. So findest du auch dann Richtung, wenn andere widersprüchliche Ratschläge geben.',
+'Etwas in dir möchte wieder lebendig werden. Hör auf das, was dich wirklich nährt.',
+'Ein großes Ziel wirkt leichter, wenn du es in machbare Etappen aufteilst.',
+'Veränderung kann zuerst ungewohnt sein. Gib dir die Erlaubnis, dich neu zu entdecken.',
+'Ein Versprechen zählt erst dann, wenn Taten folgen. Achte auf Verlässlichkeit.',
+'Nicht jeder zeigt sein ganzes Gesicht. Lass dir Zeit, Menschen wirklich kennenzulernen.',
+'Nach einer unruhigen Phase kannst du wieder Zuversicht gewinnen. Geh Schritt für Schritt.'
+];
+
+const cards=cardNames.map((name,i)=>({
+ name,
+ de:uniqueReadings[i],
+ lb:[
+ 'إنت واقف على بداية مرحلة جديدة. مش ضروري تقرّر كل شي اليوم.',
+ 'عندك تأثير أكبر عالوضع ممّا بتتخيّل. عبّر عن اللي بدّك ياه بوضوح.',
+ 'مش كل الأجوبة بتكون واضحة من الأول. انتبه للتفاصيل واسمع إحساسك.',
+ 'إلك حق تاخد مساحتك وتهتمّ بحالك وبالأشياء اللي بتفرّحك.',
+ 'حطّ حدود واضحة، وما تحمل حالك مسؤولية مشاكل غيرك.',
+ 'حكي صريح عن التوقّعات والقيم ممكن يقرّب بين شخصين.',
+ 'يمكن يكون في قرار مهم بينك وبين شخص. الصراحة أهمّ من الوعود الحلوة.',
+ 'بتوصل لهدفك لما ما تخلي آراء الناس تشتّتك.',
+ 'الصبر والقوة الداخلية بيساعدوك أكتر من الضغط عحالك.',
+ 'شوية بُعد ممكن يخلّوك تفهم شو بدّك عن جدّ.',
+ 'تغيير مفاجئ ممكن يبدّل خططك. خليك مرن وانتبه للفرص.',
+ 'بدّك قرار عادل. فكّر كمان شو بتستاهل، مش بس شو ممكن تخسر.',
+ 'ما تضغط الأمور. جرّب تشوف الموضوع من زاوية تانية.',
+ 'في فصل من حياتك لازم يخلص. اترك اللي عم يتعبك.',
+ 'التوازن أهمّ من التطرّف. خطوة صغيرة وثابتة أحسن.',
+ 'الانجذاب القوي مش دايماً دليل إن العلاقة مناسبة إلك.',
+ 'في شي مش مستقرّ ما عاد فيك تتجاهله. بلّش من جديد على أساس صريح.',
+ 'في مجال يرجع الأمل لقلبك. خطوة صغيرة ممكن تفرّق معك.',
+ 'مش كل خوف يعني إنو شي سيّئ رح يصير. استنّى لتتوضّح الصورة.',
+ 'فرحتك وثقتك بحالك بيرجعوا لما تبطّل تخبّي شخصيتك.',
+ 'في موضوع قديم بدّو جواب صريح. تعلّم من الماضي بس ما تعيش فيه.',
+ 'عم تقرّب من نهاية مرحلة مهمة. قدّر قديش قطعت طريق.',
+ 'فكرة جديدة عندك فيها طاقة. جرّبها بدل ما تأجّلها من الخوف.',
+ 'عم تطلّع لقدّام أكتر. اختار الطريق اللي بيشبه حياتك.',
+ 'تعبك ومجهودك ممكن يبينوا قريب. كمّل وما تضيّع هدفك.',
+ 'لحظة حلوة مع شخص ممكن ترجع تقرّب المسافات.',
+ 'اختلاف الرأي مش لازم يتحوّل لخناقة. اسمع وتمسّك بموقفك.',
+ 'في تقدير إلك على شي اشتغلت عليه من زمان. تقبّله وما تصغّر حالك.',
+ 'في تحدّي عم يختبر عزيمتك. فيك تحمي حالك وتكمّل طريقك.',
+ 'خبر أو لقاء ممكن يحرّك وضع كان واقف محلّه.',
+ 'تعبت من إنك تتحمّل كل شي. وزّع طاقتك وارتاح.',
+ 'عملت كتير. ما تخلي عقبة أخيرة توقفك.',
+ 'فكرة عالسريع ممكن تستاهل فرصة. فكّر فيها قبل القرار.',
+ 'بدّك تغيير وحركة، بس ما تترك شي مهم بس لأنك مستعجل.',
+ 'حضورك بيكون أقوى لما تكون على طبيعتك.',
+ 'الهدوء والوضوح بيخلّوا الناس تثق فيك.',
+ 'في إحساس بدّه مساحة. خده بجدّية وما تكبته.',
+ 'ممكن يكون في اهتمام متبادل. شوف إذا الطرفين عم يعطوا نفس المجهود.',
+ 'الناس القريبين منك ممكن يخفّفوا عنك. ما تشيل كل شي لحالك.',
+ 'يمكن ما عم تشوف الفرص اللي قدّامك لأنك بعدك متأثّر بخيبة.',
+ 'في خسارة بعدها مأثّرة فيك. بس في أشياء بعدها موجودة وبتستاهل اهتمامك.',
+ 'ذكرى قديمة ممكن ترجعلك مشاعر حلوة، بس مش كل شي مألوف مناسب للمستقبل.',
+ 'قدّامك أكتر من احتمال. اختار بعقلك كمان، مش بس بخيالك.',
+ 'عم تبعد من جوّاتك عن وضع ما عاد بيريّحك. هيدا ممكن يكون قرار شجاع.',
+ 'بتستاهل تفرح وتدلّل حالك من دون ما تحسّ بالذنب.',
+ 'العلاقة القوية بدها محبة صادقة وتصرفات ثابتة.',
+ 'ممكن توصلك رسالة فيها مشاعر. رتّب أفكارك قبل ما تردّ.',
+ 'الرومانسية حلوة، بس بدها كمان اهتمام والتزام بالفعل.',
+ 'طيبتك قوّة، بس ما تخلي مشاعر غيرك تستنزفك.',
+ 'فيك تكون حنون وواضح بنفس الوقت. ما في تناقض بين التنين.',
+ 'فكرة واضحة ممكن تحلّ مشكلة. فرّق بين اللي بتعرفه واللي بس بتتوقّعه.',
+ 'قدّامك خيارين. خُد وقتك لتفهم نتيجة كل طريق.',
+ 'الخيبة بدها وقت، بس مش لازم تتحكّم بكل مستقبلك.',
+ 'عقلك بحاجة لراحة. مش كل سؤال لازم يلاقي جواب هلّق.',
+ 'الخلاف ممكن ياخد من طاقتك. اختار المعارك اللي بتستاهل.',
+ 'عم تعرف أكتر شو الجوّ والأشخاص اللي بيريحوك.',
+ 'في أمور لازم تنحكى بدل ما تضلّ معلّقة.',
+ 'يمكن تكون حابس حالك بسبب الخوف. جرّب تميّز بين الخطر الحقيقي والقلق.',
+ 'الأفكار الكتيرة بتزيد لما ما يكون في أمان. دور على معلومات واضحة.',
+ 'مرحلة متعبة ممكن تكون وصلت لنهايتها. عطِ حالك فرصة ترتاح.',
+ 'اسأل منيح واسمع للآخر. معلومة صغيرة ممكن تغيّر نظرتك.',
+ 'ما تتصرّف بس من الاندفاع. اختار كلماتك بوعي.',
+ 'صرت تعرف شو بتقبل وشو ما بقى بتقبل. خليك واضح ومحترم.',
+ 'العدل والهدوء بيساعدوك بالحكي الصعب.',
+ 'فرصة عملية أو مالية ممكن تبلّش تكبر. تأكّد من أساسها وخطّط.',
+ 'عندك مسؤوليات كتيرة. رتّب أولوياتك وما تحاول تعمل كل شي سوا.',
+ 'التعاون ممكن يفتحلك باب. بيّن شطارتك وقدّر شغل غيرك.',
+ 'يمكن عم تتمسّك بالأمان زيادة عن اللزوم. جرّب خطوة صغيرة لقدّام.',
+ 'مش لازم تواجه كل شي لحالك. اطلب المساعدة قبل ما يكبر الحمل.',
+ 'العطاء والأخذ لازم يكونوا متوازنين. مش لازم تثبت قيمتك كل مرة.',
+ 'الصبر بيفيدك إذا عم تراقب تقدّمك بانتظام.',
+ 'مهاراتك عم تكبر مع التدريب. كمّل حتى لو النتيجة بعدها مش واضحة.',
+ 'فيك تبني استقلالية أكتر. قدّر نجاحك وما تقارن حالك بغيرك.',
+ 'الأمان للمستقبل بيجي من التخطيط والعلاقات الموثوقة.',
+ 'قدّامك فرصة تتعلّم. تقبّل الملاحظات وما تخاف تسأل.',
+ 'الاستمرارية بتوصّلك. الخطة الهادية أحسن من مجازفة بلا حساب.',
+ 'اهتمّ بالناس اللي بتحبّن، بس ما تنسى احتياجاتك.',
+ 'فكّر على المدى الطويل. القرار المنيح مش ضروري يكون سريع.',
+ 'نظرة صريحة لحالك ممكن تخلّصك من خوف قديم.',
+ 'باب مسكّر ممكن ينفتح إذا جرّبت طريقة مختلفة.',
+ 'في إشارة وصلتك من قبل. انتبه إلها وخد خطوتك بوعي.',
+ 'المحبة والاهتمام مش بحاجة لحركات كبيرة. التفاصيل الصادقة بتكفي.',
+ 'بعد فترة صعبة فيك ترجع تجمع قوّتك. ما تستعجل حالك.',
+ 'في رابط بين شغلتين بحياتك عم يصير أوضح. استفيد من اللي تعلّمته.',
+ 'خليك واقعي. الأمان مش بس بالتمسّك، كمان بالثقة.',
+ 'قدّر قيمتك وما تستنّى حدا يعطيك الإذن لتفتخر بحالك.',
+ 'طريق جديد ممكن يبين لما تبطّل تمشي حسب توقّعات غيرك.',
+ 'تغيير صغير ممكن يعطيك أمل. انتبه للأشياء اللي صارت أحسن.',
+ 'ما تخجل من مشاعرك الصعبة. افهمها قبل ما تتصرّف على أساسها.',
+ 'خليك قريب من قيمك. هيك بتعرف وين تروح حتى لو الآراء حواليك مختلفة.',
+ 'في شي جوّاتك بدّه يرجع ينبض. اسمع للأشياء اللي بتغذّي روحك.',
+ 'قسّم هدفك الكبير لخطوات صغيرة بتقدر تعملها.',
+ 'التغيير ممكن يكون غريب بالبداية. اسمح لحالك تكتشف نسخة جديدة من حالك.',
+ 'الوعد ما بيكفي إذا ما تبعته أفعال. ركّز على الالتزام.',
+ 'مش كل الناس بتفرجي حقيقتها من الأول. خُد وقتك لتعرفهم.',
+ 'بعد فترة من التوتر فيك ترجع تثق بالأمور شوي شوي.'
+ ][i]
 }));
-})();
+
+let deck=[];
+function shuffleCards(){
+ deck=[...cards].sort(()=>Math.random()-.5);
+ selected=[];
+ renderCards();
+}
+function resetCards(){selected=[];shuffleCards();$('reading').innerHTML='';}
+function renderCards(){
+ if(!deck.length)deck=[...cards];
+ $('remaining').textContent=deck.length+' '+ui[lang].remaining;
+ $('cardGrid').innerHTML='';
+ deck.forEach((card,index)=>{
+  if(selected.includes(index))return;
+  const el=document.createElement('div');
+  el.className='tarot-card back';
+  el.innerHTML='<div class="symbol">✦</div><div class="cardname">ELIAS SPIRIT</div>';
+  el.onclick=()=>drawCard(index);
+  $('cardGrid').appendChild(el);
+ });
+}
+function drawCard(index){
+ if(selected.length>=3)return;
+ selected.push(index);
+ const c=deck[index];
+ const box=document.createElement('div');
+ box.className='result';
+ const name=lang==='de'?c.name:'ورقة من ورقك';
+ box.innerHTML='<h3>'+name+'</h3><p>'+c[lang]+'</p>';
+ $('reading').appendChild(box);
+ renderCards();
+}
+function showResult(id,title,text){
+ $(id).innerHTML='<div class="result"><h3>'+title+'</h3><p>'+text+'</p></div>';
+}
+const choose=a=>a[Math.floor(Math.random()*a.length)];
+function oracleAnswer(){
+ const q=$('oracleQuestion').value.trim();
+ if(!q){showResult('oracleResult','',ui[lang].ask);return}
+ const answers=lang==='de'?[
+ 'Gib der Situation noch etwas Zeit. Eine Antwort wird klarer, wenn du nicht aus Ungeduld handelst.',
+ 'Du darfst auf dein Gefühl hören, aber prüfe auch die Fakten. Beides gehört zu einer guten Entscheidung.',
+ 'Ein Gespräch kann mehr klären als langes Grübeln. Warte auf einen passenden Moment und sprich offen.',
+ 'Nicht alles liegt in deiner Hand. Konzentriere dich auf den nächsten Schritt, den du selbst beeinflussen kannst.',
+ 'Eine Möglichkeit verdient eine Chance. Geh langsam vor und achte darauf, wie sich die Situation entwickelt.'
+ ]:[
+ 'عطي الموضوع شوية وقت. الجواب بيصير أوضح لما ما تتصرّف من العجلة.',
+ 'اسمع لإحساسك، بس تأكّد كمان من الحقائق قبل ما تقرّر.',
+ 'حكي صريح ممكن يوضّح أكتر من التفكير لساعات. استنّى الوقت المناسب واحكي.',
+ 'مش كل شي بإيدك. ركّز عالخطوة اللي فيك تعملها هلّق.',
+ 'في فرصة بتستاهل تعطيها مجال. امشِ شوي شوي وشوف كيف بتتطوّر الأمور.'
+ ];
+ showResult('oracleResult',lang==='de'?'Deine Antwort':'جوابك',choose(answers));
+}
+function pendulumAnswer(){
+ if(!$('pendulumQuestion').value.trim()){showResult('pendulumResult','',ui[lang].ask);return}
+ const r=Math.floor(Math.random()*3);
+ const words=[ui[lang].yes,ui[lang].no,ui[lang].maybe];
+ const notes=lang==='de'?[
+ 'Nimm das als spielerischen Impuls und prüfe, ob die Antwort zu deiner eigenen Einschätzung passt.',
+ 'Überlege, ob du etwas übersiehst oder ob ein anderer Weg besser zu dir passt.',
+ 'Die Lage ist noch offen. Sammle weitere Informationen, bevor du dich entscheidest.'
+ ]:[
+ 'خدها كإشارة للتسلية، وشوف إذا الجواب قريب من إحساسك الحقيقي.',
+ 'فكّر إذا في شي مش منتبهله أو إذا في طريق تاني أنسب إلك.',
+ 'الموضوع بعده مش واضح. اجمع معلومات أكتر قبل القرار.'
+ ];
+ showResult('pendulumResult',words[r],notes[r]);
+}
+function reduceNumber(n){
+ while(n>9&&![11,22,33].includes(n))n=String(n).split('').reduce((a,b)=>a+Number(b),0);
+ return n;
+}
+function calculateNumerology(){
+ const d=$('birthDate').value;
+ if(!d){showResult('numberResult','',ui[lang].ask);return}
+ const digits=d.replaceAll('-','').split('').reduce((a,b)=>a+Number(b),0);
+ const life=reduceNumber(digits);
+ const meaning={
+ 1:['Du hast einen starken Wunsch nach Eigenständigkeit. Beginne, statt auf die perfekte Gelegenheit zu warten.','عندك رغبة قوية بالاستقلال. بلّش وما تستنّى الفرصة المثالية.'],
+ 2:['Du brauchst Verbindung und Ausgleich. Achte darauf, deine eigenen Wünsche nicht zu übergehen.','بتحتاج للتفاهم والتوازن. ما تهمل رغباتك كرمال ترضي غيرك.'],
+ 3:['Deine Kreativität und Kommunikation sind wichtige Stärken. Zeig mehr von deinen Ideen.','إبداعك وطريقة تعبيرك من نقاط قوّتك. فرجي الناس أفكارك أكتر.'],
+ 4:['Du kannst langfristig etwas aufbauen. Ordnung und Geduld helfen dir dabei.','فيك تبني شي ثابت للمستقبل. التنظيم والصبر بيساعدوك.'],
+ 5:['Du brauchst Bewegung und neue Erfahrungen. اختَر التغيير بوعي، مش بس هروباً من الروتين.','بتحب التغيير والتجارب الجديدة. اختار التغيير بوعي، مش بس هروب من الروتين.'],
+ 6:['Fürsorge ist wichtig für dich. Behalte auch deine eigenen Bedürfnisse im Blick.','الاهتمام بالناس مهم عندك. بس ما تنسى تهتمّ بحالك كمان.'],
+ 7:['Du suchst Tiefe und möchtest Dinge verstehen. Gib dir Zeit für Ruhe und klare Gedanken.','بتحب تفهم الأمور من جذورها. عطِ حالك وقت للهدوء وترتيب أفكارك.'],
+ 8:['Du hast einen starken Bezug zu Zielen und Verantwortung. Nutze deinen Ehrgeiz mit Augenmass.','عندك طموح وإحساس بالمسؤولية. استعمل طاقتك بطريقة متوازنة.'],
+ 9:['Mitgefühl und Erfahrung prägen dich. Lass los, was seinen Platz in deinem Leben verloren hat.','قلبك حساس وخبرتك عم تعلّمك. اترك الأشياء اللي ما عاد إلها محل بحياتك.']
+ };
+ const m=meaning[life]||['Du verbindest verschiedene Fähigkeiten und kannst deinen eigenen Weg gestalten.','عندك أكتر من قدرة، وفيك ترسم طريقك بطريقتك.'];
+ showResult('numberResult',(lang==='de'?'Deine Lebenszahl: ':'رقم مسار حياتك: ')+life,m[lang==='de'?0:1]);
+}
+function interpretDream(){
+ const v=$('dreamText').value.trim();
+ if(!v){showResult('dreamResult','',ui[lang].ask);return}
+ const text=lang==='de'?
+ 'Achte besonders auf das Gefühl, das im Traum am stärksten war. Angst kann auf ein Bedürfnis nach Sicherheit hinweisen; Freude kann mit Hoffnung oder Sehnsucht verbunden sein. Überlege, welche Person, welcher Ort oder welches Ereignis dich im Alltag gerade beschäftigt. Deine eigenen Erinnerungen sind wichtiger als eine starre Traumregel.':
+ 'ركّز على الإحساس اللي كان الأقوى بالحلم. الخوف ممكن يكون مرتبط بحاجة للأمان، والفرح ممكن يكون إلو علاقة بالأمل أو الاشتياق. فكّر مين أو شو عم يشغل بالك بهالفترة. ذكرياتك ومشاعرك أهمّ من أي تفسير ثابت.';
+ showResult('dreamResult',lang==='de'?'Dein Traum':'حلمك',text);
+}
+const signs=[
+ ['Steinbock','الجدي', '22.12','19.01'],
+ ['Wassermann','الدلو','20.01','18.02'],
+ ['Fische','الحوت','19.02','20.03'],
+ ['Widder','الحمل','21.03','19.04'],
+ ['Stier','الثور','20.04','20.05'],
+ ['Zwillinge','الجوزاء','21.05','20.06'],
+ ['Krebs','السرطان','21.06','22.07'],
+ ['Löwe','الأسد','23.07','22.08'],
+ ['Jungfrau','العذراء','23.08','22.09'],
+ ['Waage','الميزان','23.09','22.10'],
+ ['Skorpion','العقرب','23.10','21.11'],
+ ['Schütze','القوس','22.11','21.12']
+];
+function getSign(date){
+ const d=new Date(date+'T12:00:00');
+ if(isNaN(d))return null;
+ const m=d.getMonth()+1,day=d.getDate();
+ const ranges=[
+ [1,20,'Wassermann'],[2,19,'Fische'],[3,21,'Widder'],
+ [4,20,'Stier'],[5,21,'Zwillinge'],[6,21,'Krebs'],
+ [7,23,'Löwe'],[8,23,'Jungfrau'],[9,23,'Waage'],
+ [10,23,'Skorpion'],[11,22,'Schütze'],[12,22,'Steinbock']
+ ];
+ let sign='Steinbock';
+ for(let i=0;i<ranges.length;i++){
+  const [month,start,name]=ranges[i];
+  if(m===month&&day>=start)sign=name;
+ }
+ if(m===1&&day<20)sign='Steinbock';
+ return signs.find(s=>s[0]===sign);
+}
+function showZodiac(){
+ const s=getSign($('astroDate').value);
+ if(!s){showResult('astroResult','',ui[lang].ask);return}
+ showResult('astroResult',lang==='de'?s[0]:s[1],
+ lang==='de'?'Nimm deine Stärken ernst und achte darauf, was dir in Beziehungen, Beruf und Alltag wirklich wichtig ist.':'قدّر نقاط قوّتك وانتبه شو مهمّ إلك بعلاقاتك وشغلك وحياتك اليومية.');
+}
+function yearForecast(){
+ const s=getSign($('yearDate').value);
+ if(!s){showResult('yearResult','',ui[lang].ask);return}
+ const title=lang==='de'?'Dein Blick auf 2027: ':'نظرتك لسنة ٢٠٢٧: ';
+ const text=lang==='de'?
+ 'Liebe: Ehrliche Gespräche helfen dir, Nähe und Vertrauen aufzubauen. Beruf: Plane langfristig und nutze Gelegenheiten, deine Fähigkeiten zu zeigen. Geld: Behalte Ausgaben und Ziele im Blick. Familie: Nimm dir Zeit für wichtige Menschen und setze gesunde Grenzen. Persönlich: Entscheide bewusster, was du mitnehmen und was du hinter dir lassen möchtest.':
+ 'الحب: الحكي الصريح بيساعدك تقوّي القرب والثقة. الشغل: خطّط للمستقبل وفرجي قدراتك وقت تجيك الفرصة. المصاري: انتبه لمصاريفك وحطّ أهداف واضحة. العيلة: خصّص وقت للناس المهمّين بحياتك وحطّ حدود صحّية. شخصياً: قرّر شو بدّك تكفّي معك وشو لازم تتركه وراك.';
+ showResult('yearResult',title+(lang==='de'?s[0]:s[1]),text);
+}
+shuffleCards();
 </script>
-</div>
+</body>
+</html>
