@@ -292,6 +292,7 @@ footer .fbrand{font-family:'Cormorant Garamond',serif;letter-spacing:.28em;color
 .fback a:hover{color:var(--gold2);border-color:rgba(216,173,97,.6)}
 .copy{font-size:.7rem;color:#7f738f;margin-top:14px;letter-spacing:.06em}
 .disclaimer{font-size:.7rem;color:#7a7090;max-width:640px;margin:10px auto 0;line-height:1.7}
+.readnote{margin-top:20px;padding-top:14px;border-top:1px solid rgba(216,173,97,.22);font-size:.79rem;line-height:1.85;color:#a396b6;letter-spacing:.01em}
 </style>
 </head>
 <body data-sec="home">
@@ -1075,6 +1076,7 @@ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelect
 var store={get:function(k){try{return localStorage.getItem('es_tarot_'+k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem('es_tarot_'+k,v)}catch(e){}}};
 var lang=store.get('lang')||'ar';
 var vname=store.get('name')||'';
+function curName(){var v='';try{v=localStorage.getItem('es_tarot_name')||''}catch(e){}return (v||vname||'').trim()}
 var shown={};
 var HEAD={
  ar:{cur:'حيث أنت اليوم',past:'الماضي واللي وراك',hid:'شي مخبّى عنك',adv:'النصيحة',out:'النتيجة',day:'رسالة اليوم',sym:'الرمز',dream:'تفسير الحلم',gen:'الرسالة العامة',me:'إنت',lum:'نظرة عامة'},
@@ -1211,6 +1213,10 @@ function buildReading(cards,name,seed,short){
  secs.push({h:H.adv,p:pickN(d.advice,2,seed+113,used)});
  secs.push({h:H.out,p:pickN(d.outcome,2,seed+127,used)});
  secs.push({h:'',p:pickU(d.readClose,seed+131,used)});
+ if(!short&&window.esNarrative){
+  var narr=window.esNarrative(seed+617,name||curName(),'tarot');
+  if(narr&&narr.length){secs=secs.slice(0,-3).concat(narr).concat(secs.slice(-3))}
+ }
  if(short){secs=secs.slice(0,4).concat(secs.slice(-2))}
  return secs;
 }
@@ -1224,6 +1230,9 @@ function renderReading(box,secs){
   el.style.animationDelay=(i*90)+'ms';
   box.appendChild(el);
  });
+ var note=document.createElement('div');note.className='readnote';
+ note.textContent=(L().ui&&L().ui.readNote)||'';
+ if(note.textContent)box.appendChild(note);
 }
 function drawDaily(){
  var box=$('#dailyTable'),out=$('#dailyOut');if(!box)return;
@@ -1311,6 +1320,7 @@ $('#oracleBtn').addEventListener('click',function(){
   var tl=(d.oracle.topics.filter(function(x){return x.v===top})[0]||{l:top}).l;
   var body=pick(d.oracle.open,seed)+' '+pick(d.oracle.ans[type]||d.oracle.ans.yn,seed+7)+' '+pick(d.oracle.close,seed+13);
   out.innerHTML='<div class="oraclecard"><div class="ot">'+esc(tl)+' · '+esc((d.oracle.types.filter(function(x){return x.v===type})[0]||{l:''}).l)+'</div><div class="om">'+esc(body)+'</div></div>';
+  if(window.esNarrative){var rd=document.createElement('div');rd.className='out';out.appendChild(rd);renderReading(rd,window.esNarrative(seed+331,curName(),'oracle'))}
  },700);
 });
 /* ---------- pendulum ---------- */
@@ -1326,6 +1336,7 @@ $('#pendBtn').addEventListener('click',function(){
   viz.className='pend ans-'+(kind==='yes'?'yes':kind==='no'?'no':'maybe');
   var body=pick(d.pend.intro,seed+3)+' '+pick(d.pend[kind],seed+9);
   out.innerHTML='<div class="oraclecard"><div class="ot">'+esc(kind==='yes'?'YES':kind==='no'?'NO':'?')+'</div><div class="om">'+esc(body)+'</div></div>';
+  if(window.esNarrative){var rd2=document.createElement('div');rd2.className='out';out.appendChild(rd2);renderReading(rd2,window.esNarrative(seed+419,curName(),'pendulum'))}
   btn.disabled=false;
  },2600);
 });
@@ -1359,6 +1370,7 @@ $('#numBtn').addEventListener('click',function(){
  if(nn)secs.push({h:d.num.lblName+' — '+nn,p:d.num.numbers[nn]||d.num.numbers[1]});
  secs.push({h:d.num.lblYear+' — '+py,p:d.num.years[py]||d.num.years[1]});
  secs.push({h:d.num.lblMonth+' — '+pm,p:d.num.numbers[pm]||d.num.numbers[2]});
+ if(window.esNarrative)secs=secs.concat(window.esNarrative(seed+523,curName(),'numbers'));
  out.innerHTML=html;
  var rd=document.createElement('div');rd.className='out';out.appendChild(rd);
  renderReading(rd,secs);
@@ -1394,6 +1406,7 @@ $('#dreamBtn').addEventListener('click',function(){
  });
  secs.push({h:HEAD[lang].gen,p:pick(d.dreams.generic,seed+61)});
  secs.push({h:'',p:pick(d.dreams.close,seed+71)});
+ if(window.esNarrative)secs=secs.concat(window.esNarrative(seed+641,curName(),'dreams'));
  renderReading(out,secs);
 });
 /* ---------- zodiac ---------- */
@@ -1410,6 +1423,7 @@ function buildZodiac(){
    secs.push({h:d.ui.hdWeekly,p:pick(d.zod.weekly,seed+9)});
    secs.push({h:d.ui.hdMonthly,p:pick(d.zod.monthly,seed+17)});
    secs.push({h:d.ui.hdYearly,p:pick(d.zod.yearly,seed+23)});
+   if(window.esNarrative)secs=secs.concat(window.esNarrative(seed+757,'','zodiac'));
    $$('.zcell',g).forEach(function(x){x.style.borderColor=''});
    b.style.borderColor='var(--gold)';
    renderReading($('#zOut'),secs);
@@ -1433,20 +1447,493 @@ LNG.ar.ui.watchT='إلياس عم يشفلك ورقة يا {name}';
 LNG.ar.ui.watchNoName='إلياس عم يشفلك ورقة';
 LNG.ar.ui.watchSub='خد نفس… القراءة عم تتحضّر';
 LNG.ar.ui.gateNameL='اسمك أو اسم مستعار';
-LNG.ar.ui.gateNameNote='اختياري — منستعمله بقراءتك';
+LNG.ar.ui.gateNameNote='مطلوب للقراءات — الأبراج بلا اسم';
 LNG.ar.ui.gateNamePh='اكتب اسمك هون...';
 LNG.en.ui.watchT='Elias is looking at your card, {name}';
 LNG.en.ui.watchNoName='Elias is looking at your card';
 LNG.en.ui.watchSub='Take a breath… your reading is being prepared';
 LNG.en.ui.gateNameL='Your name or a pseudonym';
-LNG.en.ui.gateNameNote='Optional — we use it in your reading';
+LNG.en.ui.gateNameNote='Required for readings — zodiac needs no name';
 LNG.en.ui.gateNamePh='Write your name here...';
 LNG.de.ui.watchT='Elias schaut deine Karte an, {name}';
 LNG.de.ui.watchNoName='Elias schaut deine Karte an';
 LNG.de.ui.watchSub='Atme einmal… deine Legung wird vorbereitet';
 LNG.de.ui.gateNameL='Dein Name oder ein Pseudonym';
-LNG.de.ui.gateNameNote='Optional — wir nutzen ihn in deiner Legung';
+LNG.de.ui.gateNameNote='Pflicht für Legungen — Sternzeichen ohne Name';
 LNG.de.ui.gateNamePh='Schreib deinen Namen hier...';
+
+LNG.ar.ui.readNote='كل نص هون بيتغيّر مع الوقت عن طريق إلياس، والصفحة كل فترة بيتحقق منها.';
+LNG.en.ui.readNote='Every text here changes with the passing of time through Elias, and the page is checked regularly.';
+LNG.de.ui.readNote='Jeder Text hier verändert sich mit der Zeit durch Elias, und die Seite wird regelmäßig geprüft.';
+/* ==== full narrative engine: long flowing readings, time + visitor seeded, 3 languages ==== */
+(function(){
+'use strict';
+var NARR={};
+
+/* ---------------- ARABIC ---------------- */
+NARR.ar={
+open:[
+'{name}، خلّيني احكي معك بصراحة، لأنّ هالقراءة إلك إنت مش لحدا غيرك.',
+'{name}، في كلام كتير لازم يوصلك اليوم، فخد نفس واقرا كل شي بهدوء.',
+'{name}، إنت سألت والجواب جاي، بس بدّي إحكيلك شغلات ما كنت عم تتوقّعها.',
+'{name}، هالوقت من حياتك مهم أكتر مما بتظن، ورح تفهم ليش بعد شوي.',
+'{name}، خلّينا نمشي على مهلنا من الأول للآخر، وكل شي رح يصير واضح.',
+'{name}، إنت مش أول مرّة تمرق بهيك إحساس، بس هالمرة إنت أقدر تتعامل معو.'
+],
+openN:[
+'خلّيني احكي معك بصراحة، لأنّ هالقراءة إلك إنت مش لحدا غيرك.',
+'في كلام كتير لازم يوصلك اليوم، فخد نفس واقرا كل شي بهدوء.',
+'هالوقت من حياتك مهم أكتر مما بتظن، ورح تفهم ليش بعد شوي.',
+'خلّينا نمشي على مهلنا من الأول للآخر، وكل شي رح يصير واضح.'
+],
+lead:{
+now:'خلّينا نبلّش من وين إنت واقف اليوم.',
+self:'وبالنسبة إلك إنت، في شي لازم ينقال.',
+love:'خلّينا نحكي عن القلب شوي.',
+work:'وهون لازم إحكيلك عن الشغل.',
+money:'موضوع المال كمان إلو كلمة اليوم.',
+health:'وصحتك، ما لازم نمرّ عليها بسرعة.',
+family:'بالبيت والعيلة، في تفصيل صغير بيفرق كتير.',
+friends:'الصحاب والدايرة يلي حواليك إلهم دور هالفترة.',
+spirit:'الروح عندك كمان بدها حقها من هالحكي.',
+travel:'وفي شي عن السفر والتنقّل لازم تعرفو.',
+study:'الدراسة والتعلّم إلهم علاقة بكل هيدا.',
+warn:'بس خلّيني حذّرك من شغلات، لأنّ التحذير جزء من القراءة.',
+timing:'وبالنسبة للتوقيت، هيدا أحسن شي عندك هالفترة.'
+},
+warn:[
+'لا تحكي شي بوقت الغضب، كلمة وحدة بتكلّفك علاقة كاملة.',
+'إنت عم تعطي ثقة بسرعة لناس ما جرّبتهم، خد وقتك معهم.',
+'المبلغ يلي رح تصرفو على شي كمالي، فكّر فيه مرتين قبل ما تدفع.',
+'شي عم تتجاهلو بصحتك من فترة، ما عاد ينفع يتأجّل أكتر.',
+'وعود كتير عم توعد فيها حالك، اختار وحدة وخلّصها قبل ما تبلّش غيرها.',
+'في ناس قريبين منك ما لازم يعرفوا كل تفاصيل حياتك، خصّص خصوصيتك.',
+'لا توقّع ولا توافق على شي اليوم وإنت مستعجل، الاستعجال أغلى من التأخير.',
+'إنت عم تحمل مسؤولية مش إلك، وهالشي هوّ يلي عم ياخد طاقتك.'
+],
+timing:[
+'أحسن وقت عندك هالأسبوع الصبح الباكر، وقت يكون العالم لسا ساكت.',
+'القرارات المالية أحسن تأخذها بعد الظهر، مش عالريق.',
+'أقوى نهار عندك هالفترة نهار الأربع، وأهدأ نهار نهار السبت مسا.',
+'بين الخمسة والسبعة مسا عندك أوضح أفكار، استغل هالوقت.',
+'أول ساعة بعد ما تفيق، لا تفتح فيها التلفون، هيدا وقتك إنت.',
+'آخر الأسبوع رح يكون أهدى، خصّصو لشي إنت بتحبّو.',
+'الليلة يلي بعدها نوم مبكر رح يغيّر مزاجك كلّو، جرّب.'
+],
+close:[
+'هيدي قراءتك اليوم، وإذا رجعت تفتحها بوقت تاني رح تلاقي كلام غير، لأنّ الوقت بيتغيّر وإنت بتتغيّر معو.',
+'خد من هالحكي يلي بيفيدك اليوم، والباقي رح يوضح لحالو مع الأيام.',
+'إنت أقوى مما بتظن، وأضعف بس بالأشياء يلي ما لازم تحملها.',
+'خلّي هالرسالة معك، وارجع إلها لما تحتاج تذكّر حالك إنّك على الطريق الصح.',
+'ما في شي بهالقراءة لازم يخوّفك، كلّها إشارات بتساعدك تختار أهدى.'
+],
+extra:{
+love:[
+'الحب عندك هالفترة ما بدّو كلام كبير، بدّو حضور صادق ووقت حقيقي.',
+'حدا قريب منك عم يستنّى منك خطوة صغيرة، وإنت عم تفكّر إنّك عم تعمل كتير.',
+'ما تعيد الغلطة يلي تعلّمت منها، القلب بيربح لما بيحكي بوقتو.',
+'إذا في كلام مخبّى بينك وبين حدا، هالأسبوع أحسن وقت تنحكى فيه.'
+],
+work:[
+'بالشغل، حدّ صار يعتمد عليك أكتر من قبل، وهذا بيفتحلك باب ما كنت متوقّعو.',
+'مشكلتك اليوم مش الشغل نفسه، مشكلة ترتيب الوقت.',
+'الفكرة يلي كنت خايف تحكيها بالاجتماع هي بالضبط يلي رح تفرق.',
+'لا توقّع قبل ما تقرا التفاصيل، سطر صغير بيوفّر عليك شهر تعب.'
+],
+money:[
+'المال عندك ماشي ببطء بس ثابت، والثبات هون أحسن من قفزة.',
+'قرار مالي عم تأجّلو من فترة، وإنت عارف إنّ التأجيل عم يكلّفك أكتر.',
+'حدا رح يعرض عليك شراكة أو مساعدة، اسأل عن الشروط قبل ما توافق.',
+'خصّص مبلغ صغير للطوارئ، هيدا الشي بيعطيك راحة بال أكتر من يلي بتتوقّع.'
+],
+health:[
+'جسمك عم يحكي معك بهدوء، نام أبكر شوي ورح تحسّ فرق واضح.',
+'تعبك مش من الشغل، من كتر ما إنت عم تحمل هموم غيرك.',
+'المشي عشر دقايق بالنهار بيعمل أكتر من أي كلام عن الرجيم.',
+'شدّ الرقبة والكتاف عندك علامة إنّك عم تفكّر كتير بلا ما تهدى.'
+],
+family:[
+'بالبيت، حدّ من الأهل عم يحتاج منك سؤال بسيط أكتر من نصيحة.',
+'خلاف قديم بالعيلة إنت قادر تسكّرو بكلمة وحدة، بس لازم تختار وقت مناسب.',
+'زيارة أو اتصال كنت عم تأجّلو رح يفرق كتير مع حدّ قريب.',
+'ما تتحمّل مسؤولية كل شي بالبيت، التوزيع بيخفف عنك وعنهم.'
+],
+friends:[
+'صاحب قديم رح يرجع للتواصل، وهاد الشي رح يفاجئك.',
+'حدّ من دايرتك عم يمدحك من ورا ضهرك، إنت أحسن مما بتظن.',
+'صاحب عم ياخد منك أكتر مما بيعطي، ما لازم تقطع، بس لازم توضّح حدودك.',
+'طلعة بسيطة مع ناس منيحين رح تعيدلك طاقتك أكتر من أي راحة.'
+],
+spirit:[
+'السلام الداخلي عندك هالفترة مرتبط بقرار ما أخدتو بعد.',
+'في شي عم تعملو بلا اقتناع، وروحك حاسّة فيه.',
+'دقيقة سكوت بالنهار بتسوى أكتر من ساعة كلام.',
+'إنت عم تكبر روحياً بلا ما تحسّ، لأنّك صرت تسامح أسرع من قبل.'
+],
+travel:[
+'سفرة أو تغيير مكان رح يجيبلك نفس جديد، حتى لو كانت قصيرة.',
+'خبر من مكان بعيد رح يوصلك ويفتح موضوع قديم.',
+'إذا في طريق أو ورقة سفر ناقصة، خلّصها هالأسبوع بلا تأجيل.',
+'إنت بحاجة تغيّر الجو، مش بالضرورة تسافر، بس تطلع من الروتين.'
+],
+study:[
+'تعلّم شي جديد هالفترة رح يفتحلك باب رزق بعد شهور.',
+'إنت بتفهم أسرع لما تسمع مش لما تقرا، استعمل هالشي لصالحك.',
+'امتحان أو تقييم قريب، ثقتك أكبر من تحضيرك، وازن بينهم.',
+'سؤال كنت خايف تسألو هو مفتاح المواضيع يلي ما فهمتها.'
+],
+},
+now:[
+'هلق إنت بمرحلة بين شي خلص وشي لسا ما بلّش، وهالمرحلة مربكة بس أساسية.',
+'الطاقة عندك هالفترة مش هادية، في شي عم يتحرّك جوّاتك بلا ما تلاقيلو اسم.',
+'إنت عم تحاول توازن بين يلي بدك ياه ويلي الناس بتتوقّعو منك، وهون التعب الحقيقي.',
+'هالأيام عندك فرصة تعيد ترتيب أولوياتك، وإنت حاسّ فيها بس عم تأجّلها.',
+'في هدوء غريب حواليك هالفترة، ما تخاف منّو، هيدا وقت تجميع القوة.',
+'إنت أحسن حالاً مما كنت قبل سنة، بس ما حدا قالك، فخلّيني قولها.'
+],
+ask:{t:'قبل ما نبلّش، شو اسمك؟',p:'اكتب اسمك أو اسم مستعار، ومنستعملو بقراءتك.',b:'يلا نبلّش',n:'مطلوب لكل القراءات ما عدا الأبراج.'}
+};
+
+/* ---------------- ENGLISH ---------------- */
+NARR.en={
+open:[
+'{name}, let me speak to you honestly, because this reading is for you and nobody else.',
+'{name}, a lot needs to reach you today, so breathe and read it slowly.',
+'{name}, you asked and the answer is coming, but I need to tell you things you did not expect.',
+'{name}, this period of your life matters more than you think, and you will see why in a moment.',
+'{name}, let us walk through it calmly from the beginning to the end, and everything will become clear.',
+'{name}, this is not the first time you feel this way, but this time you can handle it better.'
+],
+openN:[
+'Let me speak to you honestly, because this reading is for you and nobody else.',
+'A lot needs to reach you today, so breathe and read it slowly.',
+'This period of your life matters more than you think, and you will see why in a moment.',
+'Let us walk through it calmly from the beginning to the end, and everything will become clear.'
+],
+lead:{
+now:'Let us start with where you are standing today.',
+self:'And about you, there is something worth saying.',
+love:'Let us talk about the heart for a moment.',
+work:'Here I have to tell you about work.',
+money:'Money has its own word today.',
+health:'And your health, we should not pass over it quickly.',
+family:'At home and with family, a small detail makes a big difference.',
+friends:'Your friends and the circle around you have a role now.',
+spirit:'Your spirit also deserves its share of this.',
+travel:'And something about travel and movement you should know.',
+study:'Study and learning are connected to all of this.',
+warn:'But let me warn you about a few things, a warning is part of a reading.',
+timing:'And about timing, this is what works best for you now.'
+},
+warn:[
+'Do not speak in anger, one sentence can cost you a whole relationship.',
+'You trust people before they are tested, give them time.',
+'The money you are about to spend on something optional deserves a second thought.',
+'Something in your health you have ignored for a while can no longer wait.',
+'You promise yourself too many things, choose one and finish it before starting another.',
+'Some people close to you do not need every detail of your life, keep something for yourself.',
+'Do not sign or agree to anything while you are in a hurry, haste costs more than delay.',
+'You are carrying a responsibility that is not yours, and that is what takes your energy.'
+],
+timing:[
+'Your best hour this week is early morning, while the world is still quiet.',
+'Money decisions are better after noon, not on an empty stomach.',
+'Your strongest day is Wednesday, your calmest is Saturday evening.',
+'Between five and seven in the evening your thinking is clearest, use that window.',
+'Do not open your phone in the first hour after waking, that hour belongs to you.',
+'The end of the week will be calmer, give it to something you enjoy.',
+'An early night will change your whole mood tomorrow, try it.'
+],
+close:[
+'This is your reading today, open it again another time and you will find different words, because time changes and you change with it.',
+'Take what serves you today, the rest will explain itself in the coming days.',
+'You are stronger than you think, and weaker only in what you were never meant to carry.',
+'Keep this message near you, and return to it when you need to remember you are on the right road.',
+'Nothing here should frighten you, these are signals to help you choose more calmly.'
+],
+extra:{
+love:[
+'Love right now does not need big words from you, it needs honest presence and real time.',
+'Someone close is waiting for one small step from you, while you think you are already doing too much.',
+'Do not repeat the mistake you already learned from, the heart wins when it speaks on time.',
+'If something has been left unsaid between you and someone, this week is the right time to say it.'
+],
+work:[
+'At work, someone now relies on you more than before, and that opens a door you did not expect.',
+'Your problem today is not the work itself, it is how your hours are arranged.',
+'The idea you were afraid to say in the meeting is exactly the one that will make the difference.',
+'Do not sign before you read the details, one small line can save you a month of strain.'
+],
+money:[
+'Your money is moving slowly but steadily, and steady beats a leap right now.',
+'You keep postponing a financial decision, and you know the delay is costing you more.',
+'Someone will offer you a partnership or help, ask about the conditions before you agree.',
+'Set aside a small amount for emergencies, it buys you more peace than you expect.'
+],
+health:[
+'Your body is speaking softly, sleep a little earlier and you will feel a clear difference.',
+'Your tiredness is not from work, it is from carrying other people worries.',
+'Ten minutes of walking in daylight does more than any talk about diet.',
+'The tension in your neck and shoulders is a sign you are thinking too much without pausing.'
+],
+family:[
+'At home, one of your people needs a simple question from you more than advice.',
+'An old family tension can be closed with one sentence, if you choose the right moment.',
+'A visit or a call you keep delaying will matter a great deal to someone close.',
+'You do not have to carry every responsibility at home, sharing it lightens you and them.'
+],
+friends:[
+'An old friend will come back into contact, and it will surprise you.',
+'Someone in your circle praises you when you are not there, you are better than you think.',
+'A friend takes more than they give, you do not need to cut them off, just set your limits.',
+'A simple evening with good people will restore your energy more than rest.'
+],
+spirit:[
+'Your inner peace right now is tied to a decision you have not made yet.',
+'There is something you do without believing in it, and your spirit feels it.',
+'A minute of silence in the day is worth more than an hour of talk.',
+'You are growing quietly, because you forgive faster than you used to.'
+],
+travel:[
+'A trip or a change of place will bring you fresh air, even a short one.',
+'News from far away will reach you and reopen an old subject.',
+'If a document or a route is still unfinished, settle it this week without delay.',
+'You need a change of atmosphere, not necessarily travel, just out of routine.'
+],
+study:[
+'Learning something new now will open a better door for you in a few months.',
+'You absorb faster by hearing than by reading, use that in your favour.',
+'A test or an evaluation is close, your confidence is ahead of your preparation, balance them.',
+'The question you were afraid to ask is the key to what you did not understand.'
+],
+},
+now:[
+'You are between something that ended and something that has not begun, and that space is confusing but necessary.',
+'Your energy is not calm these days, something is moving inside you without a name yet.',
+'You are trying to balance what you want with what people expect, and that is where the real tiredness comes from.',
+'These days carry a chance to reorder your priorities, you feel it and you keep postponing it.',
+'There is an unusual quiet around you, do not fear it, this is a time for gathering strength.',
+'You are better than you were a year ago, nobody told you, so let me say it.'
+],
+ask:{t:'Before we begin, what is your name?',p:'Write your name or a pseudonym, and we use it in your reading.',b:'Let us begin',n:'Required for every reading except the zodiac.'}
+};
+
+/* ---------------- GERMAN ---------------- */
+NARR.de={
+open:[
+'{name}, lass mich ehrlich mit dir sprechen, denn diese Legung ist für dich und für niemanden sonst.',
+'{name}, heute muss viel bei dir ankommen, also atme einmal und lies es langsam.',
+'{name}, du hast gefragt und die Antwort kommt, aber ich muss dir Dinge sagen, die du nicht erwartet hast.',
+'{name}, diese Zeit deines Lebens ist wichtiger als du denkst, und du wirst gleich verstehen warum.',
+'{name}, gehen wir es ruhig durch, von Anfang bis Ende, und alles wird klar werden.',
+'{name}, das ist nicht das erste Mal, dass du so fühlst, aber diesmal kannst du besser damit umgehen.'
+],
+openN:[
+'Lass mich ehrlich mit dir sprechen, denn diese Legung ist für dich und für niemanden sonst.',
+'Heute muss viel bei dir ankommen, also atme einmal und lies es langsam.',
+'Diese Zeit deines Lebens ist wichtiger als du denkst, und du wirst gleich verstehen warum.',
+'Gehen wir es ruhig durch, von Anfang bis Ende, und alles wird klar werden.'
+],
+lead:{
+now:'Fangen wir dort an, wo du heute stehst.',
+self:'Und zu dir selbst gibt es etwas zu sagen.',
+love:'Sprechen wir einen Moment über das Herz.',
+work:'Hier muss ich dir über die Arbeit erzählen.',
+money:'Auch das Geld hat heute sein Wort.',
+health:'Und deine Gesundheit, die sollten wir nicht schnell übergehen.',
+family:'Zu Hause und in der Familie macht ein kleines Detail einen großen Unterschied.',
+friends:'Deine Freunde und dein Umfeld spielen jetzt eine Rolle.',
+spirit:'Auch deine Seele bekommt hier ihren Anteil.',
+travel:'Und etwas über Reisen und Bewegung solltest du wissen.',
+study:'Lernen und Studium hängen mit all dem zusammen.',
+warn:'Aber lass mich dich vor einigen Dingen warnen, eine Warnung gehört zu einer Legung.',
+timing:'Und zum Zeitpunkt, das passt jetzt am besten zu dir.'
+},
+warn:[
+'Sprich nichts im Zorn, ein einziger Satz kann dich eine ganze Beziehung kosten.',
+'Du vertraust Menschen, bevor du sie geprüft hast, gib ihnen Zeit.',
+'Das Geld, das du für etwas Optionales ausgeben willst, verdient einen zweiten Gedanken.',
+'Etwas an deiner Gesundheit, das du lange ignoriert hast, kann nicht länger warten.',
+'Du versprichst dir zu viele Dinge, wähle eines und bringe es zu Ende.',
+'Nicht jeder in deiner Nähe muss jedes Detail deines Lebens kennen, behalte etwas für dich.',
+'Unterschreibe nichts in Eile, Eile kostet mehr als Verzögerung.',
+'Du trägst eine Verantwortung, die nicht deine ist, und genau das nimmt dir die Kraft.'
+],
+timing:[
+'Deine beste Stunde diese Woche ist der frühe Morgen, wenn die Welt noch still ist.',
+'Geldentscheidungen triffst du besser nach Mittag, nicht auf nüchternen Magen.',
+'Dein stärkster Tag ist der Mittwoch, dein ruhigster der Samstagabend.',
+'Zwischen fünf und sieben am Abend denkst du am klarsten, nutze dieses Fenster.',
+'Öffne in der ersten Stunde nach dem Aufwachen nicht das Handy, diese Stunde gehört dir.',
+'Das Ende der Woche wird ruhiger, schenke es etwas, das dir Freude macht.',
+'Eine frühe Nacht verändert morgen deine ganze Stimmung, probiere es.'
+],
+close:[
+'Das ist deine Legung für heute, öffne sie ein anderes Mal und du findest andere Worte, denn die Zeit ändert sich und du änderst dich mit ihr.',
+'Nimm mit, was dir heute dient, der Rest erklärt sich in den nächsten Tagen.',
+'Du bist stärker als du denkst und nur dort schwächer, wo du nie tragen solltest.',
+'Bewahre diese Botschaft auf und kehre zu ihr zurück, wenn du erinnern musst, dass du auf dem richtigen Weg bist.',
+'Nichts hier soll dir Angst machen, das sind Zeichen, die dir helfen ruhiger zu wählen.'
+],
+extra:{
+love:[
+'Die Liebe braucht jetzt keine großen Worte von dir, sie braucht ehrliche Nähe und echte Zeit.',
+'Jemand Nahes wartet auf einen kleinen Schritt von dir, während du denkst, du tust schon zu viel.',
+'Wiederhole nicht den Fehler, aus dem du schon gelernt hast, das Herz gewinnt, wenn es zur richtigen Zeit spricht.',
+'Wenn zwischen dir und jemandem etwas unausgesprochen ist, ist diese Woche der richtige Moment.'
+],
+work:[
+'In der Arbeit verlässt sich jemand mehr auf dich als früher, und das öffnet eine Tür, die du nicht erwartet hast.',
+'Dein Problem heute ist nicht die Arbeit selbst, sondern wie deine Zeit geordnet ist.',
+'Die Idee, die du im Meeting nicht sagen wolltest, ist genau die, die den Unterschied macht.',
+'Unterschreibe nichts, bevor du die Details gelesen hast, eine kleine Zeile spart dir einen Monat Mühe.'
+],
+money:[
+'Dein Geld bewegt sich langsam, aber stetig, und Stetigkeit ist jetzt besser als ein Sprung.',
+'Du verschiebst eine finanzielle Entscheidung, und du weißt, dass die Verzögerung mehr kostet.',
+'Jemand wird dir eine Partnerschaft oder Hilfe anbieten, frage nach den Bedingungen, bevor du zusagst.',
+'Lege einen kleinen Betrag für Notfälle zurück, das gibt dir mehr Ruhe als du denkst.'
+],
+health:[
+'Dein Körper spricht leise mit dir, schlafe etwas früher und du wirst einen klaren Unterschied spüren.',
+'Deine Müdigkeit kommt nicht von der Arbeit, sondern davon, dass du Sorgen anderer trägst.',
+'Zehn Minuten Gehen am Tageslicht bewirken mehr als jedes Gespräch über Diäten.',
+'Die Spannung in Nacken und Schultern zeigt, dass du zu viel denkst, ohne innezuhalten.'
+],
+family:[
+'Zu Hause braucht jemand aus deiner Familie eine einfache Frage von dir mehr als einen Rat.',
+'Ein alter Familienkonflikt lässt sich mit einem Satz schließen, wenn du den richtigen Moment wählst.',
+'Ein Besuch oder Anruf, den du immer verschiebst, wird für einen nahen Menschen viel bedeuten.',
+'Du musst nicht jede Verantwortung zu Hause tragen, Teilen entlastet dich und die anderen.'
+],
+friends:[
+'Ein alter Freund wird sich wieder melden, und das wird dich überraschen.',
+'Jemand aus deinem Kreis lobt dich, wenn du nicht dabei bist, du bist besser als du denkst.',
+'Ein Freund nimmt mehr, als er gibt, du musst nicht abbrechen, aber Grenzen setzen.',
+'Ein einfacher Abend mit guten Menschen gibt dir mehr Energie zurück als Ruhe.'
+],
+spirit:[
+'Dein innerer Frieden hängt gerade an einer Entscheidung, die du noch nicht getroffen hast.',
+'Du tust etwas ohne Überzeugung, und deine Seele spürt es.',
+'Eine Minute Stille am Tag ist mehr wert als eine Stunde Gespräch.',
+'Du wächst leise, weil du schneller verzeihst als früher.'
+],
+travel:[
+'Eine Reise oder ein Ortswechsel bringt dir frische Luft, auch eine kurze.',
+'Eine Nachricht von weit weg erreicht dich und öffnet ein altes Thema.',
+'Wenn ein Dokument oder eine Route noch offen ist, erledige es diese Woche ohne Aufschub.',
+'Du brauchst einen Wechsel der Atmosphäre, nicht unbedingt eine Reise, nur heraus aus der Routine.'
+],
+study:[
+'Etwas Neues zu lernen öffnet dir in einigen Monaten eine bessere Tür.',
+'Du nimmst durch Hören schneller auf als durch Lesen, nutze das für dich.',
+'Eine Prüfung oder Bewertung steht nah, dein Selbstvertrauen ist deiner Vorbereitung voraus, bringe beides in Balance.',
+'Die Frage, die du nicht zu stellen wagtest, ist der Schlüssel zu dem, was du nicht verstanden hast.'
+],
+},
+now:[
+'Du stehst zwischen etwas, das endete, und etwas, das noch nicht begonnen hat, und dieser Raum ist verwirrend, aber notwendig.',
+'Deine Energie ist dieser Tage nicht ruhig, etwas bewegt sich in dir, das noch keinen Namen hat.',
+'Du versuchst auszugleichen, was du willst, und was andere erwarten, und daher kommt die echte Müdigkeit.',
+'Diese Tage tragen die Chance, deine Prioritäten neu zu ordnen, du fühlst es und schiebst es auf.',
+'Es ist ungewöhnlich still um dich, fürchte es nicht, das ist eine Zeit, Kraft zu sammeln.',
+'Du bist besser dran als vor einem Jahr, niemand hat es dir gesagt, also sage ich es.'
+],
+ask:{t:'Bevor wir beginnen, wie heißt du?',p:'Schreibe deinen Namen oder ein Pseudonym, wir nutzen ihn in deiner Legung.',b:'Los geht es',n:'Pflicht für jede Legung außer den Sternzeichen.'}
+};
+
+/* ---- extend the shared life-area pools with the new sentences ---- */
+['ar','en','de'].forEach(function(l){
+ if(!window.LNG||!window.LNG[l]||!NARR[l])return;
+ var a=window.LNG[l].areas, e=NARR[l].extra;
+ Object.keys(e).forEach(function(k){ if(a[k]) a[k]=a[k].concat(e[k]); });
+});
+window.NARR=NARR;
+
+/* ---- helpers (own copies, the app scope is private) ---- */
+function rnd(seed){var x=Math.sin(Math.abs(seed)*12.9898+78.233)*43758.5453;return x-Math.floor(x)}
+function pick(pool,seed){if(!pool||!pool.length)return '';return pool[Math.floor(Math.max(0,rnd(seed))*pool.length)%pool.length]}
+function pickU(pool,seed,used){
+ if(!pool||!pool.length)return '';
+ var n=pool.length,start=Math.floor(Math.max(0,rnd(seed))*n),out='';
+ for(var i=0;i<n;i++){var idx=(start+i)%n;if(!used['p'+idx]){used['p'+idx]=1;out=pool[idx];break}}
+ if(!out){out=pool[start]}
+ return out;
+}
+function nmx(txt,name){
+ if(!txt)return '';
+ if(!name)return txt.replace(/^\s*\{name\}\s*[،,]?\s*/,'').replace(/\s*\{name\}\s*/g,' ').replace(/\s{2,}/g,' ').replace(/\s+([،,.!?])/g,'$1').trim();
+ return txt.replace(/\{name\}/g,name);
+}
+function langCode(){
+ var l=(document.documentElement.getAttribute('lang')||'').slice(0,2);
+ return NARR[l]?l:'ar';
+}
+function seedStr(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))%99991}return h}
+
+/* ---- the narrative: ~14 paragraphs, all of life, talking voice ---- */
+window.esNarrative=function(seed0,name,sec){
+ var l=langCode(), N=NARR[l], d=window.LNG[l]||{}, a=d.areas||{};
+ var seed=Math.abs(seed0||1)+seedStr(String(sec||''))*17+seedStr(String(name||''))*7;
+ var used={}, out=[];
+ var opener=name?pickU(N.open,seed,used):pickU(N.openN,seed,used);
+ out.push({h:'',p:nmx(opener,name)});
+ var order=['now','self','love','work','money','health','family','friends','spirit','travel','study'];
+ var off=Math.floor(Math.max(0,rnd(seed+3))*order.length);
+ order=order.slice(off).concat(order.slice(0,off));
+ order.forEach(function(k,i){
+  var pool=a[k]||[];if(!pool.length)return;
+  var s1=pickU(pool,seed+i*137+11,used), s2=pickU(pool,seed+i*211+29,used);
+  var lead=(N.lead&&N.lead[k])||'';
+  var body=(lead?lead+' ':'')+s1+(s2&&s2!==s1?' '+s2:'');
+  out.push({h:'',p:nmx(body,name)});
+ });
+ out.push({h:'',p:nmx((N.lead.warn+' '+pickU(N.warn,seed+901,used)),name)});
+ out.push({h:'',p:nmx((N.lead.timing+' '+pickU(N.timing,seed+907,used)),name)});
+ out.push({h:'',p:nmx(pickU(d.advice||[],seed+911,used)+' '+pickU(d.outcome||[],seed+919,used),name)});
+ out.push({h:'',p:nmx(pickU(N.close,seed+929,used),name)});
+ return out;
+};
+
+/* ---- mandatory name before any reading (zodiac excluded) ---- */
+var CSS='.nmask{position:fixed;inset:0;z-index:80;background:rgba(6,4,12,.86);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transition:opacity .25s}'
++'.nmask.on{opacity:1}.nbox{width:100%;max-width:420px;background:linear-gradient(160deg,#1b1428,#120e1e);border:1px solid rgba(216,173,97,.5);border-radius:16px;padding:26px 22px;text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.6)}'
++'.nbox h3{font-family:"Amiri",serif;color:#f4d99e;font-size:1.28rem;margin:0 0 8px}html[lang=en] .nbox h3,html[lang=de] .nbox h3{font-family:"Cormorant Garamond",serif;font-size:1.4rem}'
++'.nbox p{font-size:.86rem;color:#c3b8d0;margin:0 0 16px;line-height:1.7}'
++'.nbox input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(216,173,97,.4);border-radius:10px;padding:13px 14px;color:#f6eddb;font-size:1rem;text-align:center;font-family:inherit;outline:none}'
++'.nbox input:focus{border-color:#d8ad61;box-shadow:0 0 0 3px rgba(216,173,97,.15)}'
++'.nbox button{margin-top:14px;width:100%;border:0;border-radius:10px;padding:13px;background:linear-gradient(120deg,#d8ad61,#f4d99e);color:#1a1320;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit}'
++'.nbox .nn{margin-top:10px;font-size:.72rem;color:#8d8298}';
+var styled=false;
+function askName(cb){
+ var l=langCode(), A=(NARR[l]||NARR.ar).ask;
+ if(!styled){var st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);styled=true}
+ var m=document.createElement('div');m.className='nmask';
+ m.innerHTML='<div class="nbox"><h3>'+A.t+'</h3><p>'+A.p+'</p><input id="nmIn" maxlength="40" autocomplete="off" spellcheck="false"><button type="button" id="nmGo">'+A.b+'</button><div class="nn">'+A.n+'</div></div>';
+ document.body.appendChild(m);
+ requestAnimationFrame(function(){m.classList.add('on')});
+ var inp=m.querySelector('#nmIn'),btn=m.querySelector('#nmGo');
+ setTimeout(function(){inp.focus()},260);
+ function close(){m.classList.remove('on');setTimeout(function(){if(m.parentNode)m.parentNode.removeChild(m)},260)}
+ function go(){
+  var v=(inp.value||'').trim().slice(0,40);
+  if(v.length<2){inp.style.borderColor='#c96a6a';inp.focus();return}
+  try{localStorage.setItem('es_tarot_name',v)}catch(e){}
+  var tn=document.querySelector('#tarotName');if(tn)tn.value=v;
+  close();setTimeout(cb,120);
+ }
+ btn.addEventListener('click',go);
+ inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go()}});
+}
+document.addEventListener('click',function(e){
+ var b=e.target.closest&&e.target.closest('#tarotShuffle,#oracleBtn,#pendBtn,#numBtn,#dreamBtn');
+ if(!b)return;
+ var nm='';try{nm=localStorage.getItem('es_tarot_name')||''}catch(x){}
+ if(nm&&nm.trim().length>1)return;
+ e.preventDefault();e.stopPropagation();
+ askName(function(){b.click()});
+},true);
+})();
 
 </script>
 </body>
