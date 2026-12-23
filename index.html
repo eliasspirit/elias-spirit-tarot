@@ -1415,12 +1415,16 @@ function buildZodiac(){
   var b=document.createElement('button');b.type='button';b.className='zcell';
   b.innerHTML='<span class="zs">'+s.s+'</span><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span>';
   b.addEventListener('click',function(){
-   var seed=tSeedMin()+s.k.length*41;
+   var _n=new Date(),base=s.k.length*41;
+   var _y=_n.getFullYear(),_m=_n.getMonth()+1,_dd=_n.getDate();
+   var _st=new Date(_y,0,1),_wk=Math.floor(((_n-_st)/86400000+_st.getDay())/7);
+   var sDay=_y*10000+_m*100+_dd,sWeek=_y*100+_wk,sMon=_y*100+_m,sYear=_y;
+   var seed=sDay*7+base;
    var secs=[{h:s.n,p:d.zod.core[s.k]||''}];
-   secs.push({h:d.ui.hdDaily,p:pick(d.zod.daily,seed+3)});
-   secs.push({h:d.ui.hdWeekly,p:pick(d.zod.weekly,seed+9)});
-   secs.push({h:d.ui.hdMonthly,p:pick(d.zod.monthly,seed+17)});
-   secs.push({h:d.ui.hdYearly,p:pick(d.zod.yearly,seed+23)});
+   secs.push({h:d.ui.hdDaily,p:pick(d.zod.daily,sDay*31+base+3)});
+   secs.push({h:d.ui.hdWeekly,p:pick(d.zod.weekly,sWeek*53+base+9)});
+   secs.push({h:d.ui.hdMonthly,p:pick(d.zod.monthly,sMon*29+base+17)});
+   secs.push({h:d.ui.hdYearly,p:pick(d.zod.yearly,sYear*19+base+23)});
    if(window.esNarrative)secs=secs.concat(window.esNarrative(seed+757,'','zodiac'));
    $$('.zcell',g).forEach(function(x){x.style.borderColor=''});
    b.style.borderColor='var(--gold)';
