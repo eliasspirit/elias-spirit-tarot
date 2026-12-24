@@ -1095,7 +1095,7 @@ function pickU(pool,seed,used){if(!pool||!pool.length)return '';var n=pool.lengt
  return pool[0]}
 function uniqFrom(pool,n,seed){var out=[],taken={};for(var i=0;i<pool.length&&out.length<n;i++){var idx=(Math.floor(Math.max(0,rnd(seed+i*31))*pool.length)+i)%pool.length;if(!taken[idx]){taken[idx]=1;out.push(pool[idx])}}return out}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function nm(txt,name){if(!name)return txt.replace(/,\s*\{name\}/g,'').replace(/\{name\}/g,'').replace(/\s{2,}/g,' ').replace(/\s+,/g,',');return txt.replace(/\{name\}/g,name)}
+function nm(txt,name){if(!name){var t=String(txt||'').replace(/\s*\{name\}/g,' ').replace(/(^|\s)يا(?=\s*[،.:!?؛])/g,'').replace(/\s+([،.:!?؛,])/g,'$1').replace(/,{2,}/g,',').replace(/\s{2,}/g,' ');return t.replace(/^\s+/,'')}return String(txt||'').replace(/\{name\}/g,name)}
 function scrollTop(){window.scrollTo({top:0,behavior:'smooth'})}
 /* ---------- language ---------- */
 function applyLang(){
